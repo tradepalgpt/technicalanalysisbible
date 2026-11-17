@@ -121,6 +121,126 @@
       "duration": "PT1M28S",
       "uploaded": "2026-11-18",
       "live": false
+    },
+    "/exponential-moving-average/": {
+      "provider": "file",
+      "file": "videos/exponential-moving-average/tabible-exponential-moving-average.mp4",
+      "captions": "videos/exponential-moving-average/tabible-exponential-moving-average.vtt",
+      "title": "Exponential moving average: how it works",
+      "description": "The exponential moving average explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M27S",
+      "uploaded": "2026-11-18",
+      "live": false
+    },
+    "/death-cross/": {
+      "provider": "file",
+      "file": "videos/death-cross/tabible-death-cross.mp4",
+      "captions": "videos/death-cross/tabible-death-cross.vtt",
+      "title": "Death cross: how it works",
+      "description": "The death cross explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M21S",
+      "uploaded": "2026-11-18",
+      "live": false
+    },
+    "/bollinger-squeeze/": {
+      "provider": "file",
+      "file": "videos/bollinger-squeeze/tabible-bollinger-squeeze.mp4",
+      "captions": "videos/bollinger-squeeze/tabible-bollinger-squeeze.vtt",
+      "title": "Bollinger squeeze: how it works",
+      "description": "The Bollinger squeeze explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M13S",
+      "uploaded": "2026-11-18",
+      "live": false
+    },
+    "/macd-histogram/": {
+      "provider": "file",
+      "file": "videos/macd-histogram/tabible-macd-histogram.mp4",
+      "captions": "videos/macd-histogram/tabible-macd-histogram.vtt",
+      "title": "MACD histogram: how it works",
+      "description": "The MACD histogram explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M26S",
+      "uploaded": "2026-11-18",
+      "live": false
+    },
+    "/divergence/": {
+      "provider": "file",
+      "file": "videos/divergence/tabible-divergence.mp4",
+      "captions": "videos/divergence/tabible-divergence.vtt",
+      "title": "Divergence: how it works",
+      "description": "Divergence between price and an oscillator explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M9S",
+      "uploaded": "2026-11-18",
+      "live": false
+    },
+    "/hammer/": {
+      "provider": "file",
+      "file": "videos/hammer/tabible-hammer.mp4",
+      "captions": "videos/hammer/tabible-hammer.vtt",
+      "title": "Hammer: how it works",
+      "description": "The hammer candlestick explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M25S",
+      "uploaded": "2026-11-18",
+      "live": false
+    },
+    "/hanging-man/": {
+      "provider": "file",
+      "file": "videos/hanging-man/tabible-hanging-man.mp4",
+      "captions": "videos/hanging-man/tabible-hanging-man.vtt",
+      "title": "Hanging man: how it works",
+      "description": "The hanging man candlestick explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M16S",
+      "uploaded": "2026-11-18",
+      "live": false
+    },
+    "/bullish-engulfing/": {
+      "provider": "file",
+      "file": "videos/bullish-engulfing/tabible-bullish-engulfing.mp4",
+      "captions": "videos/bullish-engulfing/tabible-bullish-engulfing.vtt",
+      "title": "Bullish engulfing: how it works",
+      "description": "The bullish engulfing pattern explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M24S",
+      "uploaded": "2026-11-18",
+      "live": false
+    },
+    "/bearish-engulfing/": {
+      "provider": "file",
+      "file": "videos/bearish-engulfing/tabible-bearish-engulfing.mp4",
+      "captions": "videos/bearish-engulfing/tabible-bearish-engulfing.vtt",
+      "title": "Bearish engulfing: how it works",
+      "description": "The bearish engulfing pattern explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M26S",
+      "uploaded": "2026-11-18",
+      "live": false
+    },
+    "/moving-average-crossover/": {
+      "provider": "file",
+      "file": "videos/moving-average-crossover/tabible-moving-average-crossover.mp4",
+      "captions": "videos/moving-average-crossover/tabible-moving-average-crossover.vtt",
+      "title": "Moving average crossover: how it works",
+      "description": "The moving average crossover explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M20S",
+      "uploaded": "2026-11-18",
+      "live": false
+    },
+    "/overbought-oversold/": {
+      "provider": "file",
+      "file": "videos/overbought-oversold/tabible-overbought-oversold.mp4",
+      "captions": "videos/overbought-oversold/tabible-overbought-oversold.vtt",
+      "title": "Overbought and oversold: how it works",
+      "description": "Overbought and oversold readings explained on real prices: what they are and how traders read it, by the textbook rules.",
+      "duration": "PT1M15S",
+      "uploaded": "2026-11-18",
+      "live": false
+    },
+    "/rsi-failure-swing/": {
+      "provider": "file",
+      "file": "videos/rsi-failure-swing/tabible-rsi-failure-swing.mp4",
+      "captions": "videos/rsi-failure-swing/tabible-rsi-failure-swing.vtt",
+      "title": "RSI failure swing: how it works",
+      "description": "The RSI failure swing explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M26S",
+      "uploaded": "2026-11-18",
+      "live": false
     }
   }
 }
