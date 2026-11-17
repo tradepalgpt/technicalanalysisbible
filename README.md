@@ -15,8 +15,8 @@ Free, ad-supported reference to technical indicators and trading methods. Own br
 - `shared/`: synced copy of `C:\shared-assets` (edit there, never here)
 - `scripts/`: generator (one dependency: marked)
 
-## Hosting (not done; needs Dean)
-Cloudflare Pages: build command `npm run build`, output `dist`. The country check for ads uses Cloudflare's `/cdn-cgi/trace`, so ads only appear once the site is on Cloudflare.
+## Hosting
+The site is built nightly on the TFT Hetzner server from GitHub (`deploy/server-build.sh`) and served by the shared Caddy (`deploy/tabible.caddy`, which also sets the security and cache headers; `src/_headers` is only used if the site ever moves to Cloudflare Pages). Assets are cached for a week, so every asset link carries a content hash (`?v=`). Videos are never on the server: they live on Cloudflare R2 and are listed in `data/videos.json` (see `scripts/video.mjs`).
 
 ## Before launch
 - Fill `risk_loss_pct` in `C:\shared-assets\ads\ic-markets.json` from IC Markets' current published figure

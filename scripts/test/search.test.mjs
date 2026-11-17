@@ -39,3 +39,9 @@ test('built search.json: every url exists, no scheduled posts, search page is no
   assert.match(html, /noindex/);
   assert.doesNotMatch(fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8'), /\/search\//);
 });
+
+test('"Short name (Long name)" titles rank first for either name', () => {
+  const r = [['MACD Histogram', '/macd-histogram/', 'guide', ''], ['MACD (Moving Average Convergence Divergence)', '/macd/', 'guide', '']];
+  assert.equal(tabRank(r, 'macd')[0][1], '/macd/');
+  assert.equal(tabRank(r, 'moving average convergence divergence')[0][1], '/macd/');
+});

@@ -1,5 +1,6 @@
 // Static site generator: content + catalogue -> dist/
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { marked } from 'marked';
 import { loadPosts, longDate } from './posts.mjs';
@@ -17,6 +18,20 @@ const pub = Object.fromEntries(items.map((i) => [i.data.slug, i]));
 const adCfg = readJSON(path.join(ROOT, 'shared', 'ads', 'ic-markets.json'));
 const adJs = fs.readFileSync(path.join(ROOT, 'shared', 'ads', 'partner-ad.js'), 'utf8');
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
+// Assets are cached for a week (Caddy and src/_headers), so every asset link carries a content hash:
+// a changed file gets a new address the same night, an unchanged one stays cached.
+const vHash = (text) => crypto.createHash('sha1').update(text).digest('hex').slice(0, 10);
+const SITE_CSS = fs.readFileSync(path.join(ROOT, 'shared', 'styles', 'tokens.css'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'src', 'site.css'), 'utf8');
+const CSS_V = vHash(SITE_CSS);
+const SEARCH_JS = fs.readFileSync(path.join(ROOT, 'src', 'search.js'), 'utf8');
+const SEARCH_JS_V = vHash(SEARCH_JS);
+// "Last reviewed" dates ("14 November 2026") are the honest dateModified; the build date is not.
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+function isoDate(text) {
+  const m = /^(\d{1,2}) ([A-Za-z]+) (\d{4})$/.exec(String(text || '').trim());
+  const mo = m ? MONTHS.indexOf(m[2].toLowerCase()) : -1;
+  return mo < 0 ? null : `${m[3]}-${String(mo + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+}
 // Scheduled posts: only those whose publish date has passed are built (scripts/posts.mjs).
 const POSTS = loadPosts();
 // Videos (data/videos.json): nothing shows until an entry has a YouTube id or a file URL.
@@ -76,7 +91,7 @@ function layout({ title, desc, path: p, body, jsonld = [], noindex = false, side
 <link rel="canonical" href="${abs(p)}">
 ${noindex ? '<meta name="robots" content="noindex, follow">' : ''}
 <meta property="og:type" content="article"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${abs(p)}"><meta property="og:site_name" content="${SITE.brand}">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=${CSS_V}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${jsonld.map(ld).join('\n')}
 </head>
@@ -210,7 +225,7 @@ for (const { data: d, body } of items) {
   const crumbs = [['Home', '/'], [typeName[primaryType], `/type/${primaryType}/`], [d.name, p]];
   const title = `${d.name}: what it is, formula, how to use it | ${SITE.brand}`;
   const jsonld = [
-    { '@context': 'https://schema.org', '@type': 'TechArticle', headline: d.name, description: quick, url: abs(p), dateModified: BUILD_DATE, inLanguage: 'en-GB',
+    { '@context': 'https://schema.org', '@type': 'TechArticle', headline: d.name, description: quick, url: abs(p), dateModified: isoDate(d.reviewed) || BUILD_DATE, inLanguage: 'en-GB',
       author: { '@type': 'Organization', name: SITE.brand, url: SITE.url }, publisher: { '@type': 'Organization', name: SITE.brand, url: SITE.url },
       about: { '@type': 'DefinedTerm', name: d.name, alternateName: d.aka, description: quick, inDefinedTermSet: abs('/a-z/') },
       ...(chart ? { image: { '@type': 'ImageObject', url: abs(`/charts/${chart.file}`), caption: chart.caption, width: chart.w, height: chart.h } } : {}) },
@@ -243,7 +258,7 @@ for (const { data: d, body } of compares) {
     + (cmpAnswers.length ? `<h3>Questions traders ask</h3><ul>${cmpAnswers.map((x) => `<li><a href="/answers/${x.data.slug}/">${esc(x.data.title)}</a></li>`).join('')}</ul>` : '')
     + `</section>`;
   const jsonld = [
-    { '@context': 'https://schema.org', '@type': 'TechArticle', headline: d.title, description: quick, url: abs(p), dateModified: BUILD_DATE, inLanguage: 'en-GB',
+    { '@context': 'https://schema.org', '@type': 'TechArticle', headline: d.title, description: quick, url: abs(p), dateModified: isoDate(d.reviewed) || BUILD_DATE, inLanguage: 'en-GB',
       author: { '@type': 'Organization', name: SITE.brand, url: SITE.url }, publisher: { '@type': 'Organization', name: SITE.brand, url: SITE.url },
       about: [d.a, d.b].map((s) => ({ '@type': 'DefinedTerm', name: bySlug[s]?.name || s, url: abs(`/${s}/`) })) },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
@@ -452,7 +467,7 @@ write('404.html', layout({ title: `Page not found | ${SITE.brand}`, desc: 'Page 
 
 // Assets, robots, sitemap, llms.txt, headers
 fs.mkdirSync(path.join(DIST, 'assets'), { recursive: true });
-fs.writeFileSync(path.join(DIST, 'assets', 'site.css'), fs.readFileSync(path.join(ROOT, 'shared', 'styles', 'tokens.css'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'src', 'site.css'), 'utf8'));
+fs.writeFileSync(path.join(DIST, 'assets', 'site.css'), SITE_CSS);
 fs.copyFileSync(path.join(ROOT, 'src', 'favicon.svg'), path.join(DIST, 'favicon.svg'));
 // ---------- search (to-do #488): live pages only, never scheduled posts ----------
 {
@@ -463,10 +478,11 @@ fs.copyFileSync(path.join(ROOT, 'src', 'favicon.svg'), path.join(DIST, 'favicon.
     ...POSTS.livePillars.map(({ data: d }) => [d.title, `/guide/${d.slug}/`, 'complete guide', '']),
     ...POSTS.liveAnswers.map(({ data: d }) => [d.title, `/answers/${d.slug}/`, 'answer', '']),
   ];
-  fs.writeFileSync(path.join(DIST, 'assets', 'search.json'), JSON.stringify(rows));
-  fs.copyFileSync(path.join(ROOT, 'src', 'search.js'), path.join(DIST, 'assets', 'search.js'));
+  const searchJson = JSON.stringify(rows);
+  fs.writeFileSync(path.join(DIST, 'assets', 'search.json'), searchJson);
+  fs.writeFileSync(path.join(DIST, 'assets', 'search.js'), SEARCH_JS);
   page('/search/', layout({ title: `Search | ${SITE.brand}`, desc: 'Search every guide, term, comparison and answer.', path: '/search/', noindex: true,
-    body: `${crumbsHtml([['Home', '/'], ['Search', '/search/']])}<h1>Search</h1><form class="search" role="search" action="/search/" onsubmit="return false"><label for="q">Search guides, terms and answers</label><input id="q" name="q" type="search" autocomplete="off" placeholder="For example RSI or head and shoulders"></form><p id="search-note" class="count" aria-live="polite"></p><ul id="results" class="list"></ul><noscript><p>Search needs JavaScript. Use the <a href="/a-z/">A to Z</a> or the <a href="/glossary/">glossary</a>.</p></noscript><script src="/assets/search.js" defer></script>` }), { index: false });
+    body: `${crumbsHtml([['Home', '/'], ['Search', '/search/']])}<h1>Search</h1><form class="search" role="search" action="/search/" onsubmit="return false"><label for="q">Search guides, terms and answers</label><input id="q" name="q" type="search" autocomplete="off" placeholder="For example RSI or head and shoulders"></form><p id="search-note" class="count" aria-live="polite"></p><ul id="results" class="list"></ul><noscript><p>Search needs JavaScript. Use the <a href="/a-z/">A to Z</a> or the <a href="/glossary/">glossary</a>.</p></noscript><script src="/assets/search.js?v=${SEARCH_JS_V}" data-index="/assets/search.json?v=${vHash(searchJson)}" defer></script>` }), { index: false });
 }
 if (fs.existsSync(CHART_DIR)) fs.cpSync(CHART_DIR, path.join(DIST, 'charts'), { recursive: true, filter: (f) => !f.endsWith('manifest.json') });
 fs.copyFileSync(path.join(ROOT, 'src', '_headers'), path.join(DIST, '_headers'));

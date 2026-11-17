@@ -9,7 +9,10 @@ function tabRank(rows, q) {
     // every typed word must start a word in the title or the other names (so "rsi" never matches "reversion")
     if (!words.every(function (w) { return all.some(function (t) { return t.indexOf(w) === 0; }); })) continue;
     var phrase = words.join(' ');
-    var exact = tt.join(' ') === phrase || at.join(' ') === phrase || (words.length === 1 && (at.indexOf(phrase) >= 0 || tt.indexOf(phrase) >= 0) && /\(/.test(rows[i][0]) && rows[i][0].toLowerCase().indexOf('(' + phrase + ')') >= 0);
+    // Exact: the whole title, an other name, or either half of "Short name (Long name)".
+    var title = rows[i][0].toLowerCase(), paren = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(title);
+    var halves = paren ? [toks(paren[1]).join(' '), toks(paren[2]).join(' ')] : [];
+    var exact = tt.join(' ') === phrase || at.join(' ') === phrase || halves.indexOf(phrase) >= 0;
     var score = exact ? 0 : tt[0] && tt[0].indexOf(words[0]) === 0 ? 1 : words.every(function (w) { return tt.some(function (t) { return t.indexOf(w) === 0; }); }) ? 2 : 3;
     var kind = rows[i][2] === 'guide' ? 0 : 1;
     out.push([score, kind, tt.length, i]);
@@ -18,6 +21,7 @@ function tabRank(rows, q) {
   return out.slice(0, 30).map(function (o) { return rows[o[3]]; });
 }
 if (typeof document !== 'undefined') (function () {
+  var me = document.currentScript, index = (me && me.dataset.index) || '/assets/search.json';
   var input = document.getElementById('q'), list = document.getElementById('results'), note = document.getElementById('search-note'), rows = null;
   if (!input) return;
   function show() {
@@ -35,7 +39,7 @@ if (typeof document !== 'undefined') (function () {
   }
   function load() {
     if (rows) return show();
-    fetch('/assets/search.json').then(function (r) { return r.json(); }).then(function (d) { rows = d; show(); })
+    fetch(index).then(function (r) { return r.json(); }).then(function (d) { rows = d; show(); })
       .catch(function () { note.textContent = 'Search could not load. Try the A to Z instead.'; });
   }
   input.addEventListener('input', load);
