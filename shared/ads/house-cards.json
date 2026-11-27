@@ -1,23 +1,39 @@
 {
-  "_note": "Our own projects, shown in ad slots by default (server-rendered, works with JavaScript off). The IC Markets ad replaces them only when it is allowed to show. Not adverts: no tracking, plain links.",
+  "_note": "Our own projects, shown in ad slots by default (server-rendered, works with JavaScript off). The IC Markets ad replaces them only when it is allowed to show. Not adverts: no tracking, plain links. Only cards without \"active\": false are shown. Dean 27 Nov: point only at what is live (the Substack); switch the TFT and community cards on when they launch.",
   "label": "Our projects",
   "cards": [
     {
+      "id": "holeyprofit",
+      "title": "HoleyProfit newsletter",
+      "body": "Market analysis with fibs, on Substack. Free to read.",
+      "cta": "Read the newsletter",
+      "url": "https://holeyprofitnewsletter.substack.com"
+    },
+    {
+      "id": "holeyprofit-learn",
+      "title": "Learn the method from zero",
+      "body": "Plain-English lessons on fibs and market swings, free by email.",
+      "cta": "Subscribe free",
+      "url": "https://holeyprofitnewsletter.substack.com/subscribe"
+    },
+    {
+      "id": "holeyprofit-archive",
+      "title": "Past calls, in the open",
+      "body": "Every dated post on Substack, hits and misses alike.",
+      "cta": "Browse the archive",
+      "url": "https://holeyprofitnewsletter.substack.com/archive"
+    },
+    {
       "id": "tft",
+      "active": false,
       "title": "Things for Traders",
       "body": "Free tracked signals with full, honest track records.",
       "cta": "See the signals",
       "url": "https://thingsfortraders.com"
     },
     {
-      "id": "holeyprofit",
-      "title": "HoleyProfit newsletter",
-      "body": "Long-form market analysis on Substack.",
-      "cta": "Read the newsletter",
-      "url": "https://holeyprofitnewsletter.substack.com"
-    },
-    {
       "id": "community",
+      "active": false,
       "title": "Trader community",
       "body": "Talk set-ups and signals with other traders on Discord.",
       "cta": "Join the community",

@@ -61,9 +61,12 @@ const link = (slug, text) => pub[slug] ? `<a href="/${slug}/">${esc(text ?? bySl
 // Ad slots are server-rendered with one of our own project cards (works with JavaScript off and when ads
 // are blocked or not allowed); partner-ad.js swaps in the IC Markets ad only when it may show.
 const HOUSE = JSON.parse(fs.readFileSync(path.join(ROOT, 'shared', 'ads', 'house-cards.json'), 'utf8'));
+// Only live projects are linked ("active": false hides a card until it launches; Dean 27 Nov).
+const HOUSE_CARDS = HOUSE.cards.filter((c) => c.active !== false);
+if (!HOUSE_CARDS.length) throw new Error('house-cards.json: no active card');
 let houseN = 0;
 function houseCard() {
-  const c = HOUSE.cards[houseN++ % HOUSE.cards.length];
+  const c = HOUSE_CARDS[houseN++ % HOUSE_CARDS.length];
   return `<div class="partner-ad__box"><span class="partner-ad__label">${esc(HOUSE.label)}</span>`
     + `<a class="partner-ad__link" href="${esc(c.url)}" target="_blank" rel="noopener"><strong>${esc(c.title)}</strong>`
     + `<span class="partner-ad__body">${esc(c.body)}</span><span class="partner-ad__cta">${esc(c.cta)} →</span></a></div>`;
