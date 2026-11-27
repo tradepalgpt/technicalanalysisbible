@@ -1,155 +1,1585 @@
 {
   "_about": "One video per page, keyed by page path. Hosting: Cloudflare R2 (Dean, 17 November 2026), set once in media_base; entries name only their files. A page shows nothing until its entry is ready AND not marked \"live\": false. Turn an entry on by deleting its \"live\": false line after the file is uploaded to R2. Never host the files on the site's own server. Fields: provider (file or youtube), file (path inside the bucket) or src (full https link), id (YouTube), poster, captions (.vtt), title, description, duration (PT1M20S), uploaded (YYYY-MM-DD), placement (beside = video above the chart, the default; replace = instead of the chart), live. Video files are made by the TFT studio (template ta_explainer). Checked by scripts/video.mjs at build time.",
-  "media_base": "https://media.technicalanalysisbible.com/",
+  "media_base": "https://pub-7ed07bcdaaf14dfea857fc7866c78237.r2.dev/",
   "videos": {
-    "/rsi/": {
+    "/abandoned-baby/": {
       "provider": "file",
-      "file": "videos/rsi/tabible-rsi.mp4",
-      "captions": "videos/rsi/tabible-rsi.vtt",
-      "title": "RSI: how it works",
-      "description": "The relative strength index explained on real prices: what it is and how traders read it, by the textbook rules.",
-      "duration": "PT1M19S",
-      "uploaded": "2026-11-18",
+      "file": "videos/abandoned-baby/tabible-abandoned-baby.mp4",
+      "captions": "videos/abandoned-baby/tabible-abandoned-baby.vtt",
+      "title": "Abandoned Baby: how it works",
+      "description": "Abandoned Baby explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
       "live": false
     },
-    "/macd/": {
+    "/abcd-pattern/": {
       "provider": "file",
-      "file": "videos/macd/tabible-macd.mp4",
-      "captions": "videos/macd/tabible-macd.vtt",
-      "title": "MACD: how it works",
-      "description": "The MACD indicator explained on real prices: what it is and how traders read it, by the textbook rules.",
-      "duration": "PT1M27S",
-      "uploaded": "2026-11-18",
+      "file": "videos/abcd-pattern/tabible-abcd-pattern.mp4",
+      "captions": "videos/abcd-pattern/tabible-abcd-pattern.vtt",
+      "title": "AB=CD Pattern: how it works",
+      "description": "AB=CD Pattern explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M5S",
+      "uploaded": "2026-11-27",
       "live": false
     },
-    "/simple-moving-average/": {
+    "/accelerator-oscillator/": {
       "provider": "file",
-      "file": "videos/simple-moving-average/tabible-simple-moving-average.mp4",
-      "captions": "videos/simple-moving-average/tabible-simple-moving-average.vtt",
-      "title": "Simple moving average: how it works",
-      "description": "The simple moving average explained on real prices: what it is and how traders read it, by the textbook rules.",
-      "duration": "PT1M26S",
-      "uploaded": "2026-11-18",
+      "file": "videos/accelerator-oscillator/tabible-accelerator-oscillator.mp4",
+      "captions": "videos/accelerator-oscillator/tabible-accelerator-oscillator.vtt",
+      "title": "Accelerator Oscillator: how it works",
+      "description": "Accelerator Oscillator explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT59S",
+      "uploaded": "2026-11-27",
       "live": false
     },
-    "/support-and-resistance/": {
+    "/accumulation-distribution/": {
       "provider": "file",
-      "file": "videos/support-and-resistance/tabible-support-and-resistance.mp4",
-      "captions": "videos/support-and-resistance/tabible-support-and-resistance.vtt",
-      "title": "Support and resistance: how it works",
-      "description": "Support and resistance levels explained on real prices: what they are and how traders read it, by the textbook rules.",
-      "duration": "PT1M13S",
-      "uploaded": "2026-11-18",
+      "file": "videos/accumulation-distribution/tabible-accumulation-distribution.mp4",
+      "captions": "videos/accumulation-distribution/tabible-accumulation-distribution.vtt",
+      "title": "Accumulation/Distribution Line: how it works",
+      "description": "Accumulation/Distribution Line explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M2S",
+      "uploaded": "2026-11-27",
       "live": false
     },
-    "/fibonacci-retracement/": {
+    "/adam-and-eve/": {
       "provider": "file",
-      "file": "videos/fibonacci-retracement/tabible-fibonacci-retracement.mp4",
-      "captions": "videos/fibonacci-retracement/tabible-fibonacci-retracement.vtt",
-      "title": "Fibonacci retracement: how it works",
-      "description": "Fibonacci retracement levels explained on real prices: what they are and how traders read it, by the textbook rules.",
-      "duration": "PT1M22S",
-      "uploaded": "2026-11-18",
+      "file": "videos/adam-and-eve/tabible-adam-and-eve.mp4",
+      "captions": "videos/adam-and-eve/tabible-adam-and-eve.vtt",
+      "title": "Adam and Eve: how it works",
+      "description": "Adam and Eve (double bottom variant) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT57S",
+      "uploaded": "2026-11-27",
       "live": false
     },
-    "/bollinger-bands/": {
+    "/advance-block/": {
       "provider": "file",
-      "file": "videos/bollinger-bands/tabible-bollinger-bands.mp4",
-      "captions": "videos/bollinger-bands/tabible-bollinger-bands.vtt",
-      "title": "Bollinger Bands: how it works",
-      "description": "Bollinger Bands explained on real prices: what they are and how traders read it, by the textbook rules.",
-      "duration": "PT1M25S",
-      "uploaded": "2026-11-18",
+      "file": "videos/advance-block/tabible-advance-block.mp4",
+      "captions": "videos/advance-block/tabible-advance-block.vtt",
+      "title": "Advance Block: how it works",
+      "description": "Advance Block explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
       "live": false
     },
-    "/doji/": {
+    "/adx/": {
       "provider": "file",
-      "file": "videos/doji/tabible-doji.mp4",
-      "captions": "videos/doji/tabible-doji.vtt",
-      "title": "Doji: how it works",
-      "description": "The doji candlestick explained on real prices: what it is and how traders read it, by the textbook rules.",
-      "duration": "PT1M15S",
-      "uploaded": "2026-11-18",
+      "file": "videos/adx/tabible-adx.mp4",
+      "captions": "videos/adx/tabible-adx.vtt",
+      "title": "Average Directional Index: how it works",
+      "description": "Average Directional Index (ADX) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M8S",
+      "uploaded": "2026-11-27",
       "live": false
     },
-    "/head-and-shoulders/": {
+    "/alma/": {
       "provider": "file",
-      "file": "videos/head-and-shoulders/tabible-head-and-shoulders.mp4",
-      "captions": "videos/head-and-shoulders/tabible-head-and-shoulders.vtt",
-      "title": "Head and shoulders: how it works",
-      "description": "The head and shoulders pattern explained on real prices: what it is and how traders read it, by the textbook rules.",
-      "duration": "PT1M20S",
-      "uploaded": "2026-11-18",
+      "file": "videos/alma/tabible-alma.mp4",
+      "captions": "videos/alma/tabible-alma.vtt",
+      "title": "Arnaud Legoux Moving Average: how it works",
+      "description": "Arnaud Legoux Moving Average (ALMA) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
       "live": false
     },
-    "/double-top/": {
+    "/anchored-vwap/": {
       "provider": "file",
-      "file": "videos/double-top/tabible-double-top.mp4",
-      "captions": "videos/double-top/tabible-double-top.vtt",
-      "title": "Double top: how it works",
-      "description": "The double top pattern explained on real prices: what it is and how traders read it, by the textbook rules.",
-      "duration": "PT1M23S",
-      "uploaded": "2026-11-18",
+      "file": "videos/anchored-vwap/tabible-anchored-vwap.mp4",
+      "captions": "videos/anchored-vwap/tabible-anchored-vwap.vtt",
+      "title": "Anchored VWAP: how it works",
+      "description": "Anchored VWAP explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M11S",
+      "uploaded": "2026-11-27",
       "live": false
     },
-    "/stochastic-oscillator/": {
+    "/andrews-pitchfork/": {
       "provider": "file",
-      "file": "videos/stochastic-oscillator/tabible-stochastic-oscillator.mp4",
-      "captions": "videos/stochastic-oscillator/tabible-stochastic-oscillator.vtt",
-      "title": "Stochastic oscillator: how it works",
-      "description": "The stochastic oscillator explained on real prices: what it is and how traders read it, by the textbook rules.",
-      "duration": "PT1M28S",
-      "uploaded": "2026-11-18",
+      "file": "videos/andrews-pitchfork/tabible-andrews-pitchfork.mp4",
+      "captions": "videos/andrews-pitchfork/tabible-andrews-pitchfork.vtt",
+      "title": "Andrews' Pitchfork: how it works",
+      "description": "Andrews' Pitchfork explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/apo/": {
+      "provider": "file",
+      "file": "videos/apo/tabible-apo.mp4",
+      "captions": "videos/apo/tabible-apo.vtt",
+      "title": "Absolute Price Oscillator: how it works",
+      "description": "Absolute Price Oscillator (APO) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M2S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/aroon-oscillator/": {
+      "provider": "file",
+      "file": "videos/aroon-oscillator/tabible-aroon-oscillator.mp4",
+      "captions": "videos/aroon-oscillator/tabible-aroon-oscillator.vtt",
+      "title": "Aroon Oscillator: how it works",
+      "description": "Aroon Oscillator explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT57S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/aroon/": {
+      "provider": "file",
+      "file": "videos/aroon/tabible-aroon.mp4",
+      "captions": "videos/aroon/tabible-aroon.vtt",
+      "title": "Aroon Indicator: how it works",
+      "description": "Aroon Indicator explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M8S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/ascending-triangle/": {
+      "provider": "file",
+      "file": "videos/ascending-triangle/tabible-ascending-triangle.mp4",
+      "captions": "videos/ascending-triangle/tabible-ascending-triangle.vtt",
+      "title": "Ascending Triangle: how it works",
+      "description": "Ascending Triangle explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT39S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/atr-stop/": {
+      "provider": "file",
+      "file": "videos/atr-stop/tabible-atr-stop.mp4",
+      "title": "ATR Stop: how it works",
+      "description": "ATR Stop explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT49S",
+      "uploaded": "2026-11-27",
       "live": false
     },
     "/atr/": {
       "provider": "file",
       "file": "videos/atr/tabible-atr.mp4",
-      "captions": "videos/atr/tabible-atr.vtt",
       "title": "ATR: how it works",
       "description": "The average true range explained on real prices: what it is and how traders read it, by the textbook rules.",
-      "duration": "PT1M21S",
-      "uploaded": "2026-11-18",
+      "duration": "PT59S",
+      "uploaded": "2026-11-27",
       "live": false
     },
-    "/golden-cross/": {
+    "/auction-market-theory/": {
       "provider": "file",
-      "file": "videos/golden-cross/tabible-golden-cross.mp4",
-      "captions": "videos/golden-cross/tabible-golden-cross.vtt",
-      "title": "Golden cross: how it works",
-      "description": "The golden cross explained on real prices: what it is and how traders read it, by the textbook rules.",
-      "duration": "PT1M28S",
-      "uploaded": "2026-11-18",
+      "file": "videos/auction-market-theory/tabible-auction-market-theory.mp4",
+      "captions": "videos/auction-market-theory/tabible-auction-market-theory.vtt",
+      "title": "Auction Market Theory: how it works",
+      "description": "Auction Market Theory explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
       "live": false
     },
-    "/exponential-moving-average/": {
+    "/average-daily-range/": {
       "provider": "file",
-      "file": "videos/exponential-moving-average/tabible-exponential-moving-average.mp4",
-      "captions": "videos/exponential-moving-average/tabible-exponential-moving-average.vtt",
-      "title": "Exponential moving average: how it works",
-      "description": "The exponential moving average explained on real prices: what it is and how traders read it, by the textbook rules.",
-      "duration": "PT1M27S",
-      "uploaded": "2026-11-18",
+      "file": "videos/average-daily-range/tabible-average-daily-range.mp4",
+      "captions": "videos/average-daily-range/tabible-average-daily-range.vtt",
+      "title": "Average Daily Range: how it works",
+      "description": "Average Daily Range (ADR) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M6S",
+      "uploaded": "2026-11-27",
       "live": false
     },
-    "/death-cross/": {
+    "/awesome-oscillator/": {
       "provider": "file",
-      "file": "videos/death-cross/tabible-death-cross.mp4",
-      "captions": "videos/death-cross/tabible-death-cross.vtt",
-      "title": "Death cross: how it works",
-      "description": "The death cross explained on real prices: what it is and how traders read it, by the textbook rules.",
-      "duration": "PT1M21S",
-      "uploaded": "2026-11-18",
+      "file": "videos/awesome-oscillator/tabible-awesome-oscillator.mp4",
+      "captions": "videos/awesome-oscillator/tabible-awesome-oscillator.vtt",
+      "title": "Awesome Oscillator: how it works",
+      "description": "Awesome Oscillator explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M2S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/balance-of-power/": {
+      "provider": "file",
+      "file": "videos/balance-of-power/tabible-balance-of-power.mp4",
+      "captions": "videos/balance-of-power/tabible-balance-of-power.vtt",
+      "title": "Balance of Power: how it works",
+      "description": "Balance of Power explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT59S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/bar-stop/": {
+      "provider": "file",
+      "file": "videos/bar-stop/tabible-bar-stop.mp4",
+      "captions": "videos/bar-stop/tabible-bar-stop.vtt",
+      "title": "Signal-Bar Stop: how it works",
+      "description": "Signal-Bar Stop (stop beyond the signal candle) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/bat-pattern/": {
+      "provider": "file",
+      "file": "videos/bat-pattern/tabible-bat-pattern.mp4",
+      "captions": "videos/bat-pattern/tabible-bat-pattern.vtt",
+      "title": "Bat Pattern: how it works",
+      "description": "Bat Pattern explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/bear-flag/": {
+      "provider": "file",
+      "file": "videos/bear-flag/tabible-bear-flag.mp4",
+      "captions": "videos/bear-flag/tabible-bear-flag.vtt",
+      "title": "Bear Flag: how it works",
+      "description": "Bear Flag explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT40S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/bearish-engulfing/": {
+      "provider": "file",
+      "file": "videos/bearish-engulfing/tabible-bearish-engulfing.mp4",
+      "title": "Bearish engulfing: how it works",
+      "description": "The bearish engulfing pattern explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M9S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/bearish-harami/": {
+      "provider": "file",
+      "file": "videos/bearish-harami/tabible-bearish-harami.mp4",
+      "captions": "videos/bearish-harami/tabible-bearish-harami.vtt",
+      "title": "Bearish Harami: how it works",
+      "description": "Bearish Harami explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M3S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/belt-hold/": {
+      "provider": "file",
+      "file": "videos/belt-hold/tabible-belt-hold.mp4",
+      "captions": "videos/belt-hold/tabible-belt-hold.vtt",
+      "title": "Belt Hold: how it works",
+      "description": "Belt Hold explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT59S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/beta/": {
+      "provider": "file",
+      "file": "videos/beta/tabible-beta.mp4",
+      "captions": "videos/beta/tabible-beta.vtt",
+      "title": "Beta: how it works",
+      "description": "Beta explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT51S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/bollinger-band-width/": {
+      "provider": "file",
+      "file": "videos/bollinger-band-width/tabible-bollinger-band-width.mp4",
+      "captions": "videos/bollinger-band-width/tabible-bollinger-band-width.vtt",
+      "title": "Bollinger Band Width: how it works",
+      "description": "Bollinger Band Width explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M5S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/bollinger-bands/": {
+      "provider": "file",
+      "file": "videos/bollinger-bands/tabible-bollinger-bands.mp4",
+      "title": "Bollinger Bands: how it works",
+      "description": "Bollinger Bands explained on real prices: what they are and how traders read it, by the textbook rules.",
+      "duration": "PT1M4S",
+      "uploaded": "2026-11-27",
       "live": false
     },
     "/bollinger-squeeze/": {
       "provider": "file",
       "file": "videos/bollinger-squeeze/tabible-bollinger-squeeze.mp4",
-      "captions": "videos/bollinger-squeeze/tabible-bollinger-squeeze.vtt",
       "title": "Bollinger squeeze: how it works",
       "description": "The Bollinger squeeze explained on real prices: what it is and how traders read it, by the textbook rules.",
-      "duration": "PT1M13S",
-      "uploaded": "2026-11-18",
+      "duration": "PT59S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/break-even-stop/": {
+      "provider": "file",
+      "file": "videos/break-even-stop/tabible-break-even-stop.mp4",
+      "captions": "videos/break-even-stop/tabible-break-even-stop.vtt",
+      "title": "Break-Even Stop: how it works",
+      "description": "Break-Even Stop explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M9S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/break-of-structure/": {
+      "provider": "file",
+      "file": "videos/break-of-structure/tabible-break-of-structure.mp4",
+      "captions": "videos/break-of-structure/tabible-break-of-structure.vtt",
+      "title": "Break of Structure: how it works",
+      "description": "Break of Structure (BOS) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT47S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/breakaway-gap/": {
+      "provider": "file",
+      "file": "videos/breakaway-gap/tabible-breakaway-gap.mp4",
+      "captions": "videos/breakaway-gap/tabible-breakaway-gap.vtt",
+      "title": "Breakaway Gap: how it works",
+      "description": "Breakaway Gap explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M6S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/breaker-block/": {
+      "provider": "file",
+      "file": "videos/breaker-block/tabible-breaker-block.mp4",
+      "captions": "videos/breaker-block/tabible-breaker-block.vtt",
+      "title": "Breaker Block: how it works",
+      "description": "Breaker Block explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M1S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/breakout-retest/": {
+      "provider": "file",
+      "file": "videos/breakout-retest/tabible-breakout-retest.mp4",
+      "captions": "videos/breakout-retest/tabible-breakout-retest.vtt",
+      "title": "Breakout and Retest: how it works",
+      "description": "Breakout and Retest explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT40S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/breakout-trading/": {
+      "provider": "file",
+      "file": "videos/breakout-trading/tabible-breakout-trading.mp4",
+      "title": "Breakout Trading: how it works",
+      "description": "Breakout Trading explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT48S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/broadening-formation/": {
+      "provider": "file",
+      "file": "videos/broadening-formation/tabible-broadening-formation.mp4",
+      "captions": "videos/broadening-formation/tabible-broadening-formation.vtt",
+      "title": "Expanding Triangle: how it works",
+      "description": "Expanding Triangle (Broadening) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/bull-flag/": {
+      "provider": "file",
+      "file": "videos/bull-flag/tabible-bull-flag.mp4",
+      "captions": "videos/bull-flag/tabible-bull-flag.vtt",
+      "title": "Bull Flag: how it works",
+      "description": "Bull Flag explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT41S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/bullish-engulfing/": {
+      "provider": "file",
+      "file": "videos/bullish-engulfing/tabible-bullish-engulfing.mp4",
+      "title": "Bullish engulfing: how it works",
+      "description": "The bullish engulfing pattern explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M7S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/bullish-harami/": {
+      "provider": "file",
+      "file": "videos/bullish-harami/tabible-bullish-harami.mp4",
+      "captions": "videos/bullish-harami/tabible-bullish-harami.vtt",
+      "title": "Bullish Harami: how it works",
+      "description": "Bullish Harami explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M2S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/bump-and-run/": {
+      "provider": "file",
+      "file": "videos/bump-and-run/tabible-bump-and-run.mp4",
+      "captions": "videos/bump-and-run/tabible-bump-and-run.vtt",
+      "title": "Bump and Run Reversal: how it works",
+      "description": "Bump and Run Reversal explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M1S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/butterfly-pattern/": {
+      "provider": "file",
+      "file": "videos/butterfly-pattern/tabible-butterfly-pattern.mp4",
+      "captions": "videos/butterfly-pattern/tabible-butterfly-pattern.vtt",
+      "title": "Butterfly Pattern: how it works",
+      "description": "Butterfly Pattern explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/camarilla-pivots/": {
+      "provider": "file",
+      "file": "videos/camarilla-pivots/tabible-camarilla-pivots.mp4",
+      "captions": "videos/camarilla-pivots/tabible-camarilla-pivots.vtt",
+      "title": "Camarilla Pivot Points: how it works",
+      "description": "Camarilla Pivot Points explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M4S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/candlestick-chart/": {
+      "provider": "file",
+      "file": "videos/candlestick-chart/tabible-candlestick-chart.mp4",
+      "captions": "videos/candlestick-chart/tabible-candlestick-chart.vtt",
+      "title": "Candlestick charts: how it works",
+      "description": "Candlestick charts (how to read) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT39S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/cci/": {
+      "provider": "file",
+      "file": "videos/cci/tabible-cci.mp4",
+      "captions": "videos/cci/tabible-cci.vtt",
+      "title": "Commodity Channel Index: how it works",
+      "description": "Commodity Channel Index (CCI) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M1S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/center-of-gravity/": {
+      "provider": "file",
+      "file": "videos/center-of-gravity/tabible-center-of-gravity.mp4",
+      "captions": "videos/center-of-gravity/tabible-center-of-gravity.vtt",
+      "title": "Center of Gravity: how it works",
+      "description": "Center of Gravity (Ehlers) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/chaikin-money-flow/": {
+      "provider": "file",
+      "file": "videos/chaikin-money-flow/tabible-chaikin-money-flow.mp4",
+      "captions": "videos/chaikin-money-flow/tabible-chaikin-money-flow.vtt",
+      "title": "Chaikin Money Flow: how it works",
+      "description": "Chaikin Money Flow (CMF) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M5S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/chaikin-oscillator/": {
+      "provider": "file",
+      "file": "videos/chaikin-oscillator/tabible-chaikin-oscillator.mp4",
+      "captions": "videos/chaikin-oscillator/tabible-chaikin-oscillator.vtt",
+      "title": "Chaikin Oscillator: how it works",
+      "description": "Chaikin Oscillator explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/chaikin-volatility/": {
+      "provider": "file",
+      "file": "videos/chaikin-volatility/tabible-chaikin-volatility.mp4",
+      "captions": "videos/chaikin-volatility/tabible-chaikin-volatility.vtt",
+      "title": "Chaikin Volatility: how it works",
+      "description": "Chaikin Volatility explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/chande-momentum-oscillator/": {
+      "provider": "file",
+      "file": "videos/chande-momentum-oscillator/tabible-chande-momentum-oscillator.mp4",
+      "captions": "videos/chande-momentum-oscillator/tabible-chande-momentum-oscillator.vtt",
+      "title": "Chande Momentum Oscillator: how it works",
+      "description": "Chande Momentum Oscillator (CMO) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/chandelier-exit/": {
+      "provider": "file",
+      "file": "videos/chandelier-exit/tabible-chandelier-exit.mp4",
+      "title": "Chandelier Exit: how it works",
+      "description": "Chandelier Exit explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT49S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/change-of-character/": {
+      "provider": "file",
+      "file": "videos/change-of-character/tabible-change-of-character.mp4",
+      "captions": "videos/change-of-character/tabible-change-of-character.vtt",
+      "title": "Change of Character: how it works",
+      "description": "Change of Character (CHoCH) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M2S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/choppiness-index/": {
+      "provider": "file",
+      "file": "videos/choppiness-index/tabible-choppiness-index.mp4",
+      "captions": "videos/choppiness-index/tabible-choppiness-index.vtt",
+      "title": "Choppiness Index: how it works",
+      "description": "Choppiness Index explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M1S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/common-gap/": {
+      "provider": "file",
+      "file": "videos/common-gap/tabible-common-gap.mp4",
+      "captions": "videos/common-gap/tabible-common-gap.vtt",
+      "title": "Common Gap: how it works",
+      "description": "Common Gap explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT59S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/confluence/": {
+      "provider": "file",
+      "file": "videos/confluence/tabible-confluence.mp4",
+      "captions": "videos/confluence/tabible-confluence.vtt",
+      "title": "Confluence: how it works",
+      "description": "Confluence explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT38S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/connors-rsi/": {
+      "provider": "file",
+      "file": "videos/connors-rsi/tabible-connors-rsi.mp4",
+      "captions": "videos/connors-rsi/tabible-connors-rsi.vtt",
+      "title": "Connors RSI: how it works",
+      "description": "Connors RSI explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/coppock-curve/": {
+      "provider": "file",
+      "file": "videos/coppock-curve/tabible-coppock-curve.mp4",
+      "captions": "videos/coppock-curve/tabible-coppock-curve.vtt",
+      "title": "Coppock Curve: how it works",
+      "description": "Coppock Curve explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/corrective-waves/": {
+      "provider": "file",
+      "file": "videos/corrective-waves/tabible-corrective-waves.mp4",
+      "captions": "videos/corrective-waves/tabible-corrective-waves.vtt",
+      "title": "Corrective Waves: how it works",
+      "description": "Corrective Waves (zigzag, flat, triangle) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M3S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/correlation-coefficient/": {
+      "provider": "file",
+      "file": "videos/correlation-coefficient/tabible-correlation-coefficient.mp4",
+      "captions": "videos/correlation-coefficient/tabible-correlation-coefficient.vtt",
+      "title": "Correlation Coefficient: how it works",
+      "description": "Correlation Coefficient explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT49S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/counterattack-lines/": {
+      "provider": "file",
+      "file": "videos/counterattack-lines/tabible-counterattack-lines.mp4",
+      "captions": "videos/counterattack-lines/tabible-counterattack-lines.vtt",
+      "title": "Counterattack Lines: how it works",
+      "description": "Counterattack Lines explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/crab-pattern/": {
+      "provider": "file",
+      "file": "videos/crab-pattern/tabible-crab-pattern.mp4",
+      "captions": "videos/crab-pattern/tabible-crab-pattern.vtt",
+      "title": "Crab Pattern: how it works",
+      "description": "Crab Pattern explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/cup-and-handle/": {
+      "provider": "file",
+      "file": "videos/cup-and-handle/tabible-cup-and-handle.mp4",
+      "captions": "videos/cup-and-handle/tabible-cup-and-handle.vtt",
+      "title": "Cup and Handle: how it works",
+      "description": "Cup and Handle explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT35S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/currency-strength-meter/": {
+      "provider": "file",
+      "file": "videos/currency-strength-meter/tabible-currency-strength-meter.mp4",
+      "captions": "videos/currency-strength-meter/tabible-currency-strength-meter.vtt",
+      "title": "Currency Strength Meter: how it works",
+      "description": "Currency Strength Meter explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT48S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/cyber-cycle/": {
+      "provider": "file",
+      "file": "videos/cyber-cycle/tabible-cyber-cycle.mp4",
+      "captions": "videos/cyber-cycle/tabible-cyber-cycle.vtt",
+      "title": "Cyber Cycle: how it works",
+      "description": "Cyber Cycle (Ehlers) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/cypher-pattern/": {
+      "provider": "file",
+      "file": "videos/cypher-pattern/tabible-cypher-pattern.mp4",
+      "captions": "videos/cypher-pattern/tabible-cypher-pattern.vtt",
+      "title": "Cypher Pattern: how it works",
+      "description": "Cypher Pattern explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT59S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/dark-cloud-cover/": {
+      "provider": "file",
+      "file": "videos/dark-cloud-cover/tabible-dark-cloud-cover.mp4",
+      "captions": "videos/dark-cloud-cover/tabible-dark-cloud-cover.vtt",
+      "title": "Dark Cloud Cover: how it works",
+      "description": "Dark Cloud Cover explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/death-cross/": {
+      "provider": "file",
+      "file": "videos/death-cross/tabible-death-cross.mp4",
+      "title": "Death cross: how it works",
+      "description": "The death cross explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M5S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/deliberation-pattern/": {
+      "provider": "file",
+      "file": "videos/deliberation-pattern/tabible-deliberation-pattern.mp4",
+      "captions": "videos/deliberation-pattern/tabible-deliberation-pattern.vtt",
+      "title": "Deliberation (Stalled) Pattern: how it works",
+      "description": "Deliberation (Stalled) Pattern explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/dema/": {
+      "provider": "file",
+      "file": "videos/dema/tabible-dema.mp4",
+      "captions": "videos/dema/tabible-dema.vtt",
+      "title": "Double EMA: how it works",
+      "description": "Double EMA (DEMA) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M1S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/demark-pivots/": {
+      "provider": "file",
+      "file": "videos/demark-pivots/tabible-demark-pivots.mp4",
+      "captions": "videos/demark-pivots/tabible-demark-pivots.vtt",
+      "title": "DeMark Pivot Points: how it works",
+      "description": "DeMark Pivot Points explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/descending-triangle/": {
+      "provider": "file",
+      "file": "videos/descending-triangle/tabible-descending-triangle.mp4",
+      "captions": "videos/descending-triangle/tabible-descending-triangle.vtt",
+      "title": "Descending Triangle: how it works",
+      "description": "Descending Triangle explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT39S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/detrended-price-oscillator/": {
+      "provider": "file",
+      "file": "videos/detrended-price-oscillator/tabible-detrended-price-oscillator.mp4",
+      "captions": "videos/detrended-price-oscillator/tabible-detrended-price-oscillator.vtt",
+      "title": "Detrended Price Oscillator: how it works",
+      "description": "Detrended Price Oscillator (DPO) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/diamond-pattern/": {
+      "provider": "file",
+      "file": "videos/diamond-pattern/tabible-diamond-pattern.mp4",
+      "captions": "videos/diamond-pattern/tabible-diamond-pattern.vtt",
+      "title": "Diamond Top / Bottom: how it works",
+      "description": "Diamond Top / Bottom explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT57S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/disparity-index/": {
+      "provider": "file",
+      "file": "videos/disparity-index/tabible-disparity-index.mp4",
+      "captions": "videos/disparity-index/tabible-disparity-index.vtt",
+      "title": "Disparity Index: how it works",
+      "description": "Disparity Index explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT57S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/displacement/": {
+      "provider": "file",
+      "file": "videos/displacement/tabible-displacement.mp4",
+      "captions": "videos/displacement/tabible-displacement.vtt",
+      "title": "Displacement: how it works",
+      "description": "Displacement explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/divergence/": {
+      "provider": "file",
+      "file": "videos/divergence/tabible-divergence.mp4",
+      "title": "Divergence: how it works",
+      "description": "Divergence between price and an oscillator explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT55S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/dmi/": {
+      "provider": "file",
+      "file": "videos/dmi/tabible-dmi.mp4",
+      "captions": "videos/dmi/tabible-dmi.vtt",
+      "title": "Directional Movement Index: how it works",
+      "description": "Directional Movement Index (DMI, +DI/-DI) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M2S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/doji/": {
+      "provider": "file",
+      "file": "videos/doji/tabible-doji.mp4",
+      "title": "Doji: how it works",
+      "description": "The doji candlestick explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/donchian-channels/": {
+      "provider": "file",
+      "file": "videos/donchian-channels/tabible-donchian-channels.mp4",
+      "captions": "videos/donchian-channels/tabible-donchian-channels.vtt",
+      "title": "Donchian Channels: how it works",
+      "description": "Donchian Channels explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M3S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/double-bottom/": {
+      "provider": "file",
+      "file": "videos/double-bottom/tabible-double-bottom.mp4",
+      "captions": "videos/double-bottom/tabible-double-bottom.vtt",
+      "title": "Double Bottom: how it works",
+      "description": "Double Bottom explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT40S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/double-top/": {
+      "provider": "file",
+      "file": "videos/double-top/tabible-double-top.mp4",
+      "title": "Double top: how it works",
+      "description": "The double top pattern explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M3S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/dow-theory/": {
+      "provider": "file",
+      "file": "videos/dow-theory/tabible-dow-theory.mp4",
+      "captions": "videos/dow-theory/tabible-dow-theory.vtt",
+      "title": "Dow Theory: how it works",
+      "description": "Dow Theory explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT43S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/dragonfly-doji/": {
+      "provider": "file",
+      "file": "videos/dragonfly-doji/tabible-dragonfly-doji.mp4",
+      "captions": "videos/dragonfly-doji/tabible-dragonfly-doji.vtt",
+      "title": "Dragonfly Doji: how it works",
+      "description": "Dragonfly Doji explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/ease-of-movement/": {
+      "provider": "file",
+      "file": "videos/ease-of-movement/tabible-ease-of-movement.mp4",
+      "captions": "videos/ease-of-movement/tabible-ease-of-movement.vtt",
+      "title": "Ease of Movement: how it works",
+      "description": "Ease of Movement explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT55S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/elder-impulse-system/": {
+      "provider": "file",
+      "file": "videos/elder-impulse-system/tabible-elder-impulse-system.mp4",
+      "captions": "videos/elder-impulse-system/tabible-elder-impulse-system.vtt",
+      "title": "Elder Impulse System: how it works",
+      "description": "Elder Impulse System explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/elder-ray-index/": {
+      "provider": "file",
+      "file": "videos/elder-ray-index/tabible-elder-ray-index.mp4",
+      "captions": "videos/elder-ray-index/tabible-elder-ray-index.vtt",
+      "title": "Elder-Ray Index: how it works",
+      "description": "Elder-Ray Index (Bull/Bear Power) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M1S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/elders-force-index/": {
+      "provider": "file",
+      "file": "videos/elders-force-index/tabible-elders-force-index.mp4",
+      "captions": "videos/elders-force-index/tabible-elders-force-index.vtt",
+      "title": "Elder's Force Index: how it works",
+      "description": "Elder's Force Index explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/elliott-wave/": {
+      "provider": "file",
+      "file": "videos/elliott-wave/tabible-elliott-wave.mp4",
+      "captions": "videos/elliott-wave/tabible-elliott-wave.vtt",
+      "title": "Elliott Wave Theory: how it works",
+      "description": "Elliott Wave Theory explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M12S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/equal-highs-lows/": {
+      "provider": "file",
+      "file": "videos/equal-highs-lows/tabible-equal-highs-lows.mp4",
+      "captions": "videos/equal-highs-lows/tabible-equal-highs-lows.vtt",
+      "title": "Equal Highs / Equal Lows: how it works",
+      "description": "Equal Highs / Equal Lows (liquidity pools) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M7S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/equivolume/": {
+      "provider": "file",
+      "file": "videos/equivolume/tabible-equivolume.mp4",
+      "captions": "videos/equivolume/tabible-equivolume.vtt",
+      "title": "Volume Bars / Equivolume: how it works",
+      "description": "Volume Bars / Equivolume explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT46S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/evening-doji-star/": {
+      "provider": "file",
+      "file": "videos/evening-doji-star/tabible-evening-doji-star.mp4",
+      "captions": "videos/evening-doji-star/tabible-evening-doji-star.vtt",
+      "title": "Evening Doji Star: how it works",
+      "description": "Evening Doji Star explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/evening-star/": {
+      "provider": "file",
+      "file": "videos/evening-star/tabible-evening-star.mp4",
+      "captions": "videos/evening-star/tabible-evening-star.vtt",
+      "title": "Evening Star: how it works",
+      "description": "Evening Star explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT37S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/exhaustion-gap/": {
+      "provider": "file",
+      "file": "videos/exhaustion-gap/tabible-exhaustion-gap.mp4",
+      "captions": "videos/exhaustion-gap/tabible-exhaustion-gap.vtt",
+      "title": "Exhaustion Gap: how it works",
+      "description": "Exhaustion Gap explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M1S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/exponential-moving-average/": {
+      "provider": "file",
+      "file": "videos/exponential-moving-average/tabible-exponential-moving-average.mp4",
+      "title": "Exponential moving average: how it works",
+      "description": "The exponential moving average explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M10S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/fair-value-gap/": {
+      "provider": "file",
+      "file": "videos/fair-value-gap/tabible-fair-value-gap.mp4",
+      "captions": "videos/fair-value-gap/tabible-fair-value-gap.vtt",
+      "title": "Fair Value Gap: how it works",
+      "description": "Fair Value Gap (FVG / imbalance) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT36S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/fakey-pattern/": {
+      "provider": "file",
+      "file": "videos/fakey-pattern/tabible-fakey-pattern.mp4",
+      "captions": "videos/fakey-pattern/tabible-fakey-pattern.vtt",
+      "title": "Fakey: how it works",
+      "description": "Fakey (false inside-bar break) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/falling-three-methods/": {
+      "provider": "file",
+      "file": "videos/falling-three-methods/tabible-falling-three-methods.mp4",
+      "captions": "videos/falling-three-methods/tabible-falling-three-methods.vtt",
+      "title": "Falling Three Methods: how it works",
+      "description": "Falling Three Methods explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M1S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/falling-wedge/": {
+      "provider": "file",
+      "file": "videos/falling-wedge/tabible-falling-wedge.mp4",
+      "captions": "videos/falling-wedge/tabible-falling-wedge.vtt",
+      "title": "Falling Wedge: how it works",
+      "description": "Falling Wedge explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT37S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/false-breakout/": {
+      "provider": "file",
+      "file": "videos/false-breakout/tabible-false-breakout.mp4",
+      "title": "False Breakout: how it works",
+      "description": "False Breakout (fakeout) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT49S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/fibonacci-arcs/": {
+      "provider": "file",
+      "file": "videos/fibonacci-arcs/tabible-fibonacci-arcs.mp4",
+      "captions": "videos/fibonacci-arcs/tabible-fibonacci-arcs.vtt",
+      "title": "Fibonacci Arcs: how it works",
+      "description": "Fibonacci Arcs explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT52S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/fibonacci-channel/": {
+      "provider": "file",
+      "file": "videos/fibonacci-channel/tabible-fibonacci-channel.mp4",
+      "captions": "videos/fibonacci-channel/tabible-fibonacci-channel.vtt",
+      "title": "Fibonacci Channel: how it works",
+      "description": "Fibonacci Channel explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/fibonacci-confluence/": {
+      "provider": "file",
+      "file": "videos/fibonacci-confluence/tabible-fibonacci-confluence.mp4",
+      "captions": "videos/fibonacci-confluence/tabible-fibonacci-confluence.vtt",
+      "title": "Fibonacci Confluence: how it works",
+      "description": "Fibonacci Confluence explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M1S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/fibonacci-extension/": {
+      "provider": "file",
+      "file": "videos/fibonacci-extension/tabible-fibonacci-extension.mp4",
+      "captions": "videos/fibonacci-extension/tabible-fibonacci-extension.vtt",
+      "title": "Fibonacci Extension: how it works",
+      "description": "Fibonacci Extension explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M5S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/fibonacci-fan/": {
+      "provider": "file",
+      "file": "videos/fibonacci-fan/tabible-fibonacci-fan.mp4",
+      "captions": "videos/fibonacci-fan/tabible-fibonacci-fan.vtt",
+      "title": "Fibonacci Fan: how it works",
+      "description": "Fibonacci Fan explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT59S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/fibonacci-pivot-points/": {
+      "provider": "file",
+      "file": "videos/fibonacci-pivot-points/tabible-fibonacci-pivot-points.mp4",
+      "captions": "videos/fibonacci-pivot-points/tabible-fibonacci-pivot-points.vtt",
+      "title": "Fibonacci Pivot Points: how it works",
+      "description": "Fibonacci Pivot Points explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M3S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/fibonacci-projection/": {
+      "provider": "file",
+      "file": "videos/fibonacci-projection/tabible-fibonacci-projection.mp4",
+      "captions": "videos/fibonacci-projection/tabible-fibonacci-projection.vtt",
+      "title": "Fibonacci Projection: how it works",
+      "description": "Fibonacci Projection (expansion) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/fibonacci-retracement/": {
+      "provider": "file",
+      "file": "videos/fibonacci-retracement/tabible-fibonacci-retracement.mp4",
+      "title": "Fibonacci retracement: how it works",
+      "description": "Fibonacci retracement levels explained on real prices: what they are and how traders read it, by the textbook rules.",
+      "duration": "PT53S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/fibonacci-time-zones/": {
+      "provider": "file",
+      "file": "videos/fibonacci-time-zones/tabible-fibonacci-time-zones.mp4",
+      "captions": "videos/fibonacci-time-zones/tabible-fibonacci-time-zones.vtt",
+      "title": "Fibonacci Time Zones: how it works",
+      "description": "Fibonacci Time Zones explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT48S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/fisher-transform/": {
+      "provider": "file",
+      "file": "videos/fisher-transform/tabible-fisher-transform.mp4",
+      "captions": "videos/fisher-transform/tabible-fisher-transform.vtt",
+      "title": "Fisher Transform: how it works",
+      "description": "Fisher Transform explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/force-index/": {
+      "provider": "file",
+      "file": "videos/force-index/tabible-force-index.mp4",
+      "captions": "videos/force-index/tabible-force-index.vtt",
+      "title": "Force Index: how it works",
+      "description": "Force Index explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M2S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/frama/": {
+      "provider": "file",
+      "file": "videos/frama/tabible-frama.mp4",
+      "captions": "videos/frama/tabible-frama.vtt",
+      "title": "Fractal Adaptive Moving Average: how it works",
+      "description": "Fractal Adaptive Moving Average (FRAMA) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT57S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/gann-fan/": {
+      "provider": "file",
+      "file": "videos/gann-fan/tabible-gann-fan.mp4",
+      "captions": "videos/gann-fan/tabible-gann-fan.vtt",
+      "title": "Gann Angles / Fan: how it works",
+      "description": "Gann Angles / Fan explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/gann-square-of-nine/": {
+      "provider": "file",
+      "file": "videos/gann-square-of-nine/tabible-gann-square-of-nine.mp4",
+      "captions": "videos/gann-square-of-nine/tabible-gann-square-of-nine.vtt",
+      "title": "Gann Levels / Square of Nine: how it works",
+      "description": "Gann Levels / Square of Nine explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT49S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/gann-theory/": {
+      "provider": "file",
+      "file": "videos/gann-theory/tabible-gann-theory.mp4",
+      "captions": "videos/gann-theory/tabible-gann-theory.vtt",
+      "title": "Gann Theory: how it works",
+      "description": "Gann Theory (overview) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT53S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/gap-fill/": {
+      "provider": "file",
+      "file": "videos/gap-fill/tabible-gap-fill.mp4",
+      "captions": "videos/gap-fill/tabible-gap-fill.vtt",
+      "title": "Gap Fill: how it works",
+      "description": "Gap Fill explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M1S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/gap-three-methods/": {
+      "provider": "file",
+      "file": "videos/gap-three-methods/tabible-gap-three-methods.mp4",
+      "captions": "videos/gap-three-methods/tabible-gap-three-methods.vtt",
+      "title": "Upside / Downside Gap Three Methods: how it works",
+      "description": "Upside / Downside Gap Three Methods explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT53S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/gartley-pattern/": {
+      "provider": "file",
+      "file": "videos/gartley-pattern/tabible-gartley-pattern.mp4",
+      "captions": "videos/gartley-pattern/tabible-gartley-pattern.vtt",
+      "title": "Gartley Pattern: how it works",
+      "description": "Gartley Pattern explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/gator-oscillator/": {
+      "provider": "file",
+      "file": "videos/gator-oscillator/tabible-gator-oscillator.mp4",
+      "captions": "videos/gator-oscillator/tabible-gator-oscillator.vtt",
+      "title": "Gator Oscillator: how it works",
+      "description": "Gator Oscillator explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/golden-cross/": {
+      "provider": "file",
+      "file": "videos/golden-cross/tabible-golden-cross.mp4",
+      "title": "Golden cross: how it works",
+      "description": "The golden cross explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M5S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/golden-ratio/": {
+      "provider": "file",
+      "file": "videos/golden-ratio/tabible-golden-ratio.mp4",
+      "captions": "videos/golden-ratio/tabible-golden-ratio.vtt",
+      "title": "Golden Ratio: how it works",
+      "description": "Golden Ratio (0.618 / 1.618) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/gravestone-doji/": {
+      "provider": "file",
+      "file": "videos/gravestone-doji/tabible-gravestone-doji.mp4",
+      "captions": "videos/gravestone-doji/tabible-gravestone-doji.vtt",
+      "title": "Gravestone Doji: how it works",
+      "description": "Gravestone Doji explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M1S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/guppy-multiple-moving-average/": {
+      "provider": "file",
+      "file": "videos/guppy-multiple-moving-average/tabible-guppy-multiple-moving-average.mp4",
+      "captions": "videos/guppy-multiple-moving-average/tabible-guppy-multiple-moving-average.vtt",
+      "title": "Guppy Multiple Moving Average: how it works",
+      "description": "Guppy Multiple Moving Average (GMMA) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/hammer/": {
+      "provider": "file",
+      "file": "videos/hammer/tabible-hammer.mp4",
+      "title": "Hammer: how it works",
+      "description": "The hammer candlestick explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M8S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/hanging-man/": {
+      "provider": "file",
+      "file": "videos/hanging-man/tabible-hanging-man.mp4",
+      "title": "Hanging man: how it works",
+      "description": "The hanging man candlestick explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M2S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/harami-cross/": {
+      "provider": "file",
+      "file": "videos/harami-cross/tabible-harami-cross.mp4",
+      "captions": "videos/harami-cross/tabible-harami-cross.vtt",
+      "title": "Harami Cross: how it works",
+      "description": "Harami Cross explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/harmonic-patterns/": {
+      "provider": "file",
+      "file": "videos/harmonic-patterns/tabible-harmonic-patterns.mp4",
+      "captions": "videos/harmonic-patterns/tabible-harmonic-patterns.vtt",
+      "title": "Harmonic Patterns: how it works",
+      "description": "Harmonic Patterns (overview) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M1S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/head-and-shoulders/": {
+      "provider": "file",
+      "file": "videos/head-and-shoulders/tabible-head-and-shoulders.mp4",
+      "title": "Head and shoulders: how it works",
+      "description": "The head and shoulders pattern explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M4S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/heikin-ashi/": {
+      "provider": "file",
+      "file": "videos/heikin-ashi/tabible-heikin-ashi.mp4",
+      "captions": "videos/heikin-ashi/tabible-heikin-ashi.vtt",
+      "title": "Heikin-Ashi trend reading: how it works",
+      "description": "Heikin-Ashi trend reading explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M2S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/hidden-divergence/": {
+      "provider": "file",
+      "file": "videos/hidden-divergence/tabible-hidden-divergence.mp4",
+      "captions": "videos/hidden-divergence/tabible-hidden-divergence.vtt",
+      "title": "Hidden Divergence: how it works",
+      "description": "Hidden Divergence explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT40S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/historical-volatility/": {
+      "provider": "file",
+      "file": "videos/historical-volatility/tabible-historical-volatility.mp4",
+      "captions": "videos/historical-volatility/tabible-historical-volatility.vtt",
+      "title": "Historical Volatility: how it works",
+      "description": "Historical Volatility explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/homing-pigeon/": {
+      "provider": "file",
+      "file": "videos/homing-pigeon/tabible-homing-pigeon.mp4",
+      "captions": "videos/homing-pigeon/tabible-homing-pigeon.vtt",
+      "title": "Homing Pigeon: how it works",
+      "description": "Homing Pigeon explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT54S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/hull-moving-average/": {
+      "provider": "file",
+      "file": "videos/hull-moving-average/tabible-hull-moving-average.mp4",
+      "captions": "videos/hull-moving-average/tabible-hull-moving-average.vtt",
+      "title": "Hull Moving Average: how it works",
+      "description": "Hull Moving Average explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M1S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/ichimoku-cloud/": {
+      "provider": "file",
+      "file": "videos/ichimoku-cloud/tabible-ichimoku-cloud.mp4",
+      "captions": "videos/ichimoku-cloud/tabible-ichimoku-cloud.vtt",
+      "title": "Ichimoku Cloud: how it works",
+      "description": "Ichimoku Cloud explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M6S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/impulse-wave/": {
+      "provider": "file",
+      "file": "videos/impulse-wave/tabible-impulse-wave.mp4",
+      "captions": "videos/impulse-wave/tabible-impulse-wave.vtt",
+      "title": "Impulse Wave: how it works",
+      "description": "Impulse Wave explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/initial-balance/": {
+      "provider": "file",
+      "file": "videos/initial-balance/tabible-initial-balance.mp4",
+      "captions": "videos/initial-balance/tabible-initial-balance.vtt",
+      "title": "Initial Balance: how it works",
+      "description": "Initial Balance explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT53S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/inside-bar/": {
+      "provider": "file",
+      "file": "videos/inside-bar/tabible-inside-bar.mp4",
+      "captions": "videos/inside-bar/tabible-inside-bar.vtt",
+      "title": "Inside Bar: how it works",
+      "description": "Inside Bar explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT36S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/intermarket-analysis/": {
+      "provider": "file",
+      "file": "videos/intermarket-analysis/tabible-intermarket-analysis.mp4",
+      "captions": "videos/intermarket-analysis/tabible-intermarket-analysis.vtt",
+      "title": "Intermarket Analysis: how it works",
+      "description": "Intermarket Analysis explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT42S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/inverse-cup-and-handle/": {
+      "provider": "file",
+      "file": "videos/inverse-cup-and-handle/tabible-inverse-cup-and-handle.mp4",
+      "captions": "videos/inverse-cup-and-handle/tabible-inverse-cup-and-handle.vtt",
+      "title": "Inverse Cup and Handle: how it works",
+      "description": "Inverse Cup and Handle explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/inverse-fisher-transform/": {
+      "provider": "file",
+      "file": "videos/inverse-fisher-transform/tabible-inverse-fisher-transform.mp4",
+      "captions": "videos/inverse-fisher-transform/tabible-inverse-fisher-transform.vtt",
+      "title": "Inverse Fisher Transform: how it works",
+      "description": "Inverse Fisher Transform explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT59S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/inverse-head-and-shoulders/": {
+      "provider": "file",
+      "file": "videos/inverse-head-and-shoulders/tabible-inverse-head-and-shoulders.mp4",
+      "captions": "videos/inverse-head-and-shoulders/tabible-inverse-head-and-shoulders.vtt",
+      "title": "Inverse Head and Shoulders: how it works",
+      "description": "Inverse Head and Shoulders explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT40S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/inverted-hammer/": {
+      "provider": "file",
+      "file": "videos/inverted-hammer/tabible-inverted-hammer.mp4",
+      "captions": "videos/inverted-hammer/tabible-inverted-hammer.vtt",
+      "title": "Inverted Hammer: how it works",
+      "description": "Inverted Hammer explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/island-reversal/": {
+      "provider": "file",
+      "file": "videos/island-reversal/tabible-island-reversal.mp4",
+      "captions": "videos/island-reversal/tabible-island-reversal.vtt",
+      "title": "Island Reversal: how it works",
+      "description": "Island Reversal explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/kagi-chart/": {
+      "provider": "file",
+      "file": "videos/kagi-chart/tabible-kagi-chart.mp4",
+      "captions": "videos/kagi-chart/tabible-kagi-chart.vtt",
+      "title": "Kagi Chart: how it works",
+      "description": "Kagi Chart explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT52S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/kama/": {
+      "provider": "file",
+      "file": "videos/kama/tabible-kama.mp4",
+      "captions": "videos/kama/tabible-kama.vtt",
+      "title": "Kaufman Adaptive Moving Average: how it works",
+      "description": "Kaufman Adaptive Moving Average (KAMA) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M1S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/kase-devstop/": {
+      "provider": "file",
+      "file": "videos/kase-devstop/tabible-kase-devstop.mp4",
+      "captions": "videos/kase-devstop/tabible-kase-devstop.vtt",
+      "title": "Kase DevStop: how it works",
+      "description": "Kase DevStop explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/keltner-channels/": {
+      "provider": "file",
+      "file": "videos/keltner-channels/tabible-keltner-channels.mp4",
+      "title": "Keltner Channels: how it works",
+      "description": "Keltner Channels explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT51S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/key-levels/": {
+      "provider": "file",
+      "file": "videos/key-levels/tabible-key-levels.mp4",
+      "captions": "videos/key-levels/tabible-key-levels.vtt",
+      "title": "Horizontal Ray / Key Level: how it works",
+      "description": "Horizontal Ray / Key Level explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M2S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/kicker-pattern/": {
+      "provider": "file",
+      "file": "videos/kicker-pattern/tabible-kicker-pattern.mp4",
+      "captions": "videos/kicker-pattern/tabible-kicker-pattern.vtt",
+      "title": "Kicker Pattern: how it works",
+      "description": "Kicker Pattern explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/klinger-oscillator/": {
+      "provider": "file",
+      "file": "videos/klinger-oscillator/tabible-klinger-oscillator.mp4",
+      "captions": "videos/klinger-oscillator/tabible-klinger-oscillator.vtt",
+      "title": "Klinger Oscillator: how it works",
+      "description": "Klinger Oscillator explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT55S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/know-sure-thing/": {
+      "provider": "file",
+      "file": "videos/know-sure-thing/tabible-know-sure-thing.mp4",
+      "captions": "videos/know-sure-thing/tabible-know-sure-thing.vtt",
+      "title": "Know Sure Thing: how it works",
+      "description": "Know Sure Thing (KST) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/ladder-bottom/": {
+      "provider": "file",
+      "file": "videos/ladder-bottom/tabible-ladder-bottom.mp4",
+      "captions": "videos/ladder-bottom/tabible-ladder-bottom.vtt",
+      "title": "Ladder Bottom: how it works",
+      "description": "Ladder Bottom explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M1S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/laguerre-rsi/": {
+      "provider": "file",
+      "file": "videos/laguerre-rsi/tabible-laguerre-rsi.mp4",
+      "captions": "videos/laguerre-rsi/tabible-laguerre-rsi.vtt",
+      "title": "Laguerre RSI: how it works",
+      "description": "Laguerre RSI explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT55S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/line-chart/": {
+      "provider": "file",
+      "file": "videos/line-chart/tabible-line-chart.mp4",
+      "captions": "videos/line-chart/tabible-line-chart.vtt",
+      "title": "Line Chart: how it works",
+      "description": "Line Chart explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT41S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/linear-regression-channel/": {
+      "provider": "file",
+      "file": "videos/linear-regression-channel/tabible-linear-regression-channel.mp4",
+      "captions": "videos/linear-regression-channel/tabible-linear-regression-channel.vtt",
+      "title": "Linear Regression Channel: how it works",
+      "description": "Linear Regression Channel explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/linear-regression-slope/": {
+      "provider": "file",
+      "file": "videos/linear-regression-slope/tabible-linear-regression-slope.mp4",
+      "captions": "videos/linear-regression-slope/tabible-linear-regression-slope.vtt",
+      "title": "Linear Regression Slope: how it works",
+      "description": "Linear Regression Slope explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/linear-regression/": {
+      "provider": "file",
+      "file": "videos/linear-regression/tabible-linear-regression.mp4",
+      "captions": "videos/linear-regression/tabible-linear-regression.vtt",
+      "title": "Linear Regression Line: how it works",
+      "description": "Linear Regression Line explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT57S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/liquidity-sweep/": {
+      "provider": "file",
+      "file": "videos/liquidity-sweep/tabible-liquidity-sweep.mp4",
+      "captions": "videos/liquidity-sweep/tabible-liquidity-sweep.vtt",
+      "title": "Liquidity Sweep: how it works",
+      "description": "Liquidity Sweep (stop hunt) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT47S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/log-scale/": {
+      "provider": "file",
+      "file": "videos/log-scale/tabible-log-scale.mp4",
+      "captions": "videos/log-scale/tabible-log-scale.vtt",
+      "title": "Logarithmic vs Linear Scale: how it works",
+      "description": "Logarithmic vs Linear Scale explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT49S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/long-legged-doji/": {
+      "provider": "file",
+      "file": "videos/long-legged-doji/tabible-long-legged-doji.mp4",
+      "captions": "videos/long-legged-doji/tabible-long-legged-doji.vtt",
+      "title": "Long-Legged Doji: how it works",
+      "description": "Long-Legged Doji explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/lsma/": {
+      "provider": "file",
+      "file": "videos/lsma/tabible-lsma.mp4",
+      "captions": "videos/lsma/tabible-lsma.vtt",
+      "title": "Least Squares Moving Average: how it works",
+      "description": "Least Squares Moving Average (LSMA) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
       "live": false
     },
     "/macd-histogram/": {
@@ -158,78 +1588,720 @@
       "captions": "videos/macd-histogram/tabible-macd-histogram.vtt",
       "title": "MACD histogram: how it works",
       "description": "The MACD histogram explained on real prices: what it is and how traders read it, by the textbook rules.",
-      "duration": "PT1M26S",
-      "uploaded": "2026-11-18",
+      "duration": "PT57S",
+      "uploaded": "2026-11-27",
       "live": false
     },
-    "/divergence/": {
+    "/macd/": {
       "provider": "file",
-      "file": "videos/divergence/tabible-divergence.mp4",
-      "captions": "videos/divergence/tabible-divergence.vtt",
-      "title": "Divergence: how it works",
-      "description": "Divergence between price and an oscillator explained on real prices: what it is and how traders read it, by the textbook rules.",
-      "duration": "PT1M9S",
-      "uploaded": "2026-11-18",
+      "file": "videos/macd/tabible-macd.mp4",
+      "title": "MACD: how it works",
+      "description": "The MACD indicator explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M3S",
+      "uploaded": "2026-11-27",
       "live": false
     },
-    "/hammer/": {
+    "/mama/": {
       "provider": "file",
-      "file": "videos/hammer/tabible-hammer.mp4",
-      "captions": "videos/hammer/tabible-hammer.vtt",
-      "title": "Hammer: how it works",
-      "description": "The hammer candlestick explained on real prices: what it is and how traders read it, by the textbook rules.",
-      "duration": "PT1M25S",
-      "uploaded": "2026-11-18",
+      "file": "videos/mama/tabible-mama.mp4",
+      "captions": "videos/mama/tabible-mama.vtt",
+      "title": "MESA Adaptive Moving Average: how it works",
+      "description": "MESA Adaptive Moving Average (MAMA) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT48S",
+      "uploaded": "2026-11-27",
       "live": false
     },
-    "/hanging-man/": {
+    "/market-cycles/": {
       "provider": "file",
-      "file": "videos/hanging-man/tabible-hanging-man.mp4",
-      "captions": "videos/hanging-man/tabible-hanging-man.vtt",
-      "title": "Hanging man: how it works",
-      "description": "The hanging man candlestick explained on real prices: what it is and how traders read it, by the textbook rules.",
-      "duration": "PT1M16S",
-      "uploaded": "2026-11-18",
+      "file": "videos/market-cycles/tabible-market-cycles.mp4",
+      "captions": "videos/market-cycles/tabible-market-cycles.vtt",
+      "title": "Market Cycles: how it works",
+      "description": "Market Cycles explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M2S",
+      "uploaded": "2026-11-27",
       "live": false
     },
-    "/bullish-engulfing/": {
+    "/market-profile/": {
       "provider": "file",
-      "file": "videos/bullish-engulfing/tabible-bullish-engulfing.mp4",
-      "captions": "videos/bullish-engulfing/tabible-bullish-engulfing.vtt",
-      "title": "Bullish engulfing: how it works",
-      "description": "The bullish engulfing pattern explained on real prices: what it is and how traders read it, by the textbook rules.",
-      "duration": "PT1M24S",
-      "uploaded": "2026-11-18",
+      "file": "videos/market-profile/tabible-market-profile.mp4",
+      "captions": "videos/market-profile/tabible-market-profile.vtt",
+      "title": "Market Profile: how it works",
+      "description": "Market Profile (TPO) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
       "live": false
     },
-    "/bearish-engulfing/": {
+    "/market-structure-shift/": {
       "provider": "file",
-      "file": "videos/bearish-engulfing/tabible-bearish-engulfing.mp4",
-      "captions": "videos/bearish-engulfing/tabible-bearish-engulfing.vtt",
-      "title": "Bearish engulfing: how it works",
-      "description": "The bearish engulfing pattern explained on real prices: what it is and how traders read it, by the textbook rules.",
-      "duration": "PT1M26S",
-      "uploaded": "2026-11-18",
+      "file": "videos/market-structure-shift/tabible-market-structure-shift.mp4",
+      "captions": "videos/market-structure-shift/tabible-market-structure-shift.vtt",
+      "title": "Market Structure Shift: how it works",
+      "description": "Market Structure Shift (MSS) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/market-structure/": {
+      "provider": "file",
+      "file": "videos/market-structure/tabible-market-structure.mp4",
+      "captions": "videos/market-structure/tabible-market-structure.vtt",
+      "title": "Market Structure: how it works",
+      "description": "Market Structure (higher highs, higher lows) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT40S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/marubozu/": {
+      "provider": "file",
+      "file": "videos/marubozu/tabible-marubozu.mp4",
+      "captions": "videos/marubozu/tabible-marubozu.vtt",
+      "title": "Marubozu: how it works",
+      "description": "Marubozu explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/mass-index/": {
+      "provider": "file",
+      "file": "videos/mass-index/tabible-mass-index.mp4",
+      "captions": "videos/mass-index/tabible-mass-index.vtt",
+      "title": "Mass Index: how it works",
+      "description": "Mass Index explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT57S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/mat-hold/": {
+      "provider": "file",
+      "file": "videos/mat-hold/tabible-mat-hold.mp4",
+      "captions": "videos/mat-hold/tabible-mat-hold.vtt",
+      "title": "Mat Hold: how it works",
+      "description": "Mat Hold explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M4S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/mcginley-dynamic/": {
+      "provider": "file",
+      "file": "videos/mcginley-dynamic/tabible-mcginley-dynamic.mp4",
+      "captions": "videos/mcginley-dynamic/tabible-mcginley-dynamic.vtt",
+      "title": "McGinley Dynamic: how it works",
+      "description": "McGinley Dynamic explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/mean-reversion/": {
+      "provider": "file",
+      "file": "videos/mean-reversion/tabible-mean-reversion.mp4",
+      "title": "Mean Reversion: how it works",
+      "description": "Mean Reversion explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT48S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/measured-move/": {
+      "provider": "file",
+      "file": "videos/measured-move/tabible-measured-move.mp4",
+      "captions": "videos/measured-move/tabible-measured-move.vtt",
+      "title": "Measured Move: how it works",
+      "description": "Measured Move explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT41S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/mitigation-block/": {
+      "provider": "file",
+      "file": "videos/mitigation-block/tabible-mitigation-block.mp4",
+      "captions": "videos/mitigation-block/tabible-mitigation-block.vtt",
+      "title": "Mitigation Block: how it works",
+      "description": "Mitigation Block explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/momentum-indicator/": {
+      "provider": "file",
+      "file": "videos/momentum-indicator/tabible-momentum-indicator.mp4",
+      "captions": "videos/momentum-indicator/tabible-momentum-indicator.vtt",
+      "title": "Momentum Indicator: how it works",
+      "description": "Momentum Indicator explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M1S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/money-flow-index/": {
+      "provider": "file",
+      "file": "videos/money-flow-index/tabible-money-flow-index.mp4",
+      "captions": "videos/money-flow-index/tabible-money-flow-index.vtt",
+      "title": "Money Flow Index: how it works",
+      "description": "Money Flow Index (MFI) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M6S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/morning-doji-star/": {
+      "provider": "file",
+      "file": "videos/morning-doji-star/tabible-morning-doji-star.mp4",
+      "captions": "videos/morning-doji-star/tabible-morning-doji-star.vtt",
+      "title": "Morning Doji Star: how it works",
+      "description": "Morning Doji Star explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT57S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/morning-star/": {
+      "provider": "file",
+      "file": "videos/morning-star/tabible-morning-star.mp4",
+      "captions": "videos/morning-star/tabible-morning-star.vtt",
+      "title": "Morning Star: how it works",
+      "description": "Morning Star explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT43S",
+      "uploaded": "2026-11-27",
       "live": false
     },
     "/moving-average-crossover/": {
       "provider": "file",
       "file": "videos/moving-average-crossover/tabible-moving-average-crossover.mp4",
-      "captions": "videos/moving-average-crossover/tabible-moving-average-crossover.vtt",
       "title": "Moving average crossover: how it works",
       "description": "The moving average crossover explained on real prices: what it is and how traders read it, by the textbook rules.",
-      "duration": "PT1M20S",
-      "uploaded": "2026-11-18",
+      "duration": "PT1M4S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/moving-average-envelope/": {
+      "provider": "file",
+      "file": "videos/moving-average-envelope/tabible-moving-average-envelope.mp4",
+      "captions": "videos/moving-average-envelope/tabible-moving-average-envelope.vtt",
+      "title": "Moving Average Envelope: how it works",
+      "description": "Moving Average Envelope explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M3S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/moving-average-exit/": {
+      "provider": "file",
+      "file": "videos/moving-average-exit/tabible-moving-average-exit.mp4",
+      "captions": "videos/moving-average-exit/tabible-moving-average-exit.vtt",
+      "title": "Moving Average Exit: how it works",
+      "description": "Moving Average Exit explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT59S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/moving-average-ribbon/": {
+      "provider": "file",
+      "file": "videos/moving-average-ribbon/tabible-moving-average-ribbon.mp4",
+      "captions": "videos/moving-average-ribbon/tabible-moving-average-ribbon.vtt",
+      "title": "Moving Average Ribbon: how it works",
+      "description": "Moving Average Ribbon explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT59S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/multiple-time-frame-analysis/": {
+      "provider": "file",
+      "file": "videos/multiple-time-frame-analysis/tabible-multiple-time-frame-analysis.mp4",
+      "captions": "videos/multiple-time-frame-analysis/tabible-multiple-time-frame-analysis.vtt",
+      "title": "Multiple Time Frame Analysis: how it works",
+      "description": "Multiple Time Frame Analysis explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT43S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/murrey-math-lines/": {
+      "provider": "file",
+      "file": "videos/murrey-math-lines/tabible-murrey-math-lines.mp4",
+      "captions": "videos/murrey-math-lines/tabible-murrey-math-lines.vtt",
+      "title": "Murrey Math Lines: how it works",
+      "description": "Murrey Math Lines explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT50S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/negative-volume-index/": {
+      "provider": "file",
+      "file": "videos/negative-volume-index/tabible-negative-volume-index.mp4",
+      "captions": "videos/negative-volume-index/tabible-negative-volume-index.vtt",
+      "title": "Negative Volume Index: how it works",
+      "description": "Negative Volume Index explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT57S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/normalized-atr/": {
+      "provider": "file",
+      "file": "videos/normalized-atr/tabible-normalized-atr.mp4",
+      "captions": "videos/normalized-atr/tabible-normalized-atr.vtt",
+      "title": "Normalized ATR: how it works",
+      "description": "Normalized ATR (NATR) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT57S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/nr7/": {
+      "provider": "file",
+      "file": "videos/nr7/tabible-nr7.mp4",
+      "captions": "videos/nr7/tabible-nr7.vtt",
+      "title": "Inside Range / NR4 and NR7: how it works",
+      "description": "Inside Range / NR4 and NR7 explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/ohlc-bar-chart/": {
+      "provider": "file",
+      "file": "videos/ohlc-bar-chart/tabible-ohlc-bar-chart.mp4",
+      "captions": "videos/ohlc-bar-chart/tabible-ohlc-bar-chart.vtt",
+      "title": "Bar Chart: how it works",
+      "description": "Bar Chart (OHLC) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT51S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/on-balance-volume/": {
+      "provider": "file",
+      "file": "videos/on-balance-volume/tabible-on-balance-volume.mp4",
+      "captions": "videos/on-balance-volume/tabible-on-balance-volume.vtt",
+      "title": "On-Balance Volume: how it works",
+      "description": "On-Balance Volume (OBV) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M3S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/on-neck-in-neck/": {
+      "provider": "file",
+      "file": "videos/on-neck-in-neck/tabible-on-neck-in-neck.mp4",
+      "captions": "videos/on-neck-in-neck/tabible-on-neck-in-neck.vtt",
+      "title": "On-Neck / In-Neck: how it works",
+      "description": "On-Neck / In-Neck explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT57S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/opening-range-breakout/": {
+      "provider": "file",
+      "file": "videos/opening-range-breakout/tabible-opening-range-breakout.mp4",
+      "captions": "videos/opening-range-breakout/tabible-opening-range-breakout.vtt",
+      "title": "Opening Range Breakout: how it works",
+      "description": "Opening Range Breakout explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/optimal-trade-entry/": {
+      "provider": "file",
+      "file": "videos/optimal-trade-entry/tabible-optimal-trade-entry.mp4",
+      "captions": "videos/optimal-trade-entry/tabible-optimal-trade-entry.vtt",
+      "title": "Optimal Trade Entry: how it works",
+      "description": "Optimal Trade Entry (OTE) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT59S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/order-block/": {
+      "provider": "file",
+      "file": "videos/order-block/tabible-order-block.mp4",
+      "captions": "videos/order-block/tabible-order-block.vtt",
+      "title": "Order Block: how it works",
+      "description": "Order Block explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT36S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/outside-bar/": {
+      "provider": "file",
+      "file": "videos/outside-bar/tabible-outside-bar.mp4",
+      "captions": "videos/outside-bar/tabible-outside-bar.vtt",
+      "title": "Outside Bar: how it works",
+      "description": "Outside Bar explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
       "live": false
     },
     "/overbought-oversold/": {
       "provider": "file",
       "file": "videos/overbought-oversold/tabible-overbought-oversold.mp4",
-      "captions": "videos/overbought-oversold/tabible-overbought-oversold.vtt",
       "title": "Overbought and oversold: how it works",
       "description": "Overbought and oversold readings explained on real prices: what they are and how traders read it, by the textbook rules.",
-      "duration": "PT1M15S",
-      "uploaded": "2026-11-18",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/parabolic-sar/": {
+      "provider": "file",
+      "file": "videos/parabolic-sar/tabible-parabolic-sar.mp4",
+      "captions": "videos/parabolic-sar/tabible-parabolic-sar.vtt",
+      "title": "Parabolic SAR: how it works",
+      "description": "Parabolic SAR explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M1S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/pennant/": {
+      "provider": "file",
+      "file": "videos/pennant/tabible-pennant.mp4",
+      "captions": "videos/pennant/tabible-pennant.vtt",
+      "title": "Pennant: how it works",
+      "description": "Pennant explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT39S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/percent-b/": {
+      "provider": "file",
+      "file": "videos/percent-b/tabible-percent-b.mp4",
+      "captions": "videos/percent-b/tabible-percent-b.vtt",
+      "title": "%B: how it works",
+      "description": "%B (Bollinger) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M7S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/piercing-line/": {
+      "provider": "file",
+      "file": "videos/piercing-line/tabible-piercing-line.mp4",
+      "captions": "videos/piercing-line/tabible-piercing-line.vtt",
+      "title": "Piercing Line: how it works",
+      "description": "Piercing Line explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT59S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/pin-bar/": {
+      "provider": "file",
+      "file": "videos/pin-bar/tabible-pin-bar.mp4",
+      "captions": "videos/pin-bar/tabible-pin-bar.vtt",
+      "title": "Pin Bar: how it works",
+      "description": "Pin Bar explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT40S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/pivot-points/": {
+      "provider": "file",
+      "file": "videos/pivot-points/tabible-pivot-points.mp4",
+      "captions": "videos/pivot-points/tabible-pivot-points.vtt",
+      "title": "Pivot Points: how it works",
+      "description": "Pivot Points (standard) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M6S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/point-and-figure/": {
+      "provider": "file",
+      "file": "videos/point-and-figure/tabible-point-and-figure.mp4",
+      "captions": "videos/point-and-figure/tabible-point-and-figure.vtt",
+      "title": "Point and Figure Chart: how it works",
+      "description": "Point and Figure Chart explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT51S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/point-of-control/": {
+      "provider": "file",
+      "file": "videos/point-of-control/tabible-point-of-control.mp4",
+      "captions": "videos/point-of-control/tabible-point-of-control.vtt",
+      "title": "Point of Control: how it works",
+      "description": "Point of Control (POC) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT49S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/position-sizing/": {
+      "provider": "file",
+      "file": "videos/position-sizing/tabible-position-sizing.mp4",
+      "captions": "videos/position-sizing/tabible-position-sizing.vtt",
+      "title": "Position Sizing: how it works",
+      "description": "Position Sizing explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT42S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/positive-volume-index/": {
+      "provider": "file",
+      "file": "videos/positive-volume-index/tabible-positive-volume-index.mp4",
+      "captions": "videos/positive-volume-index/tabible-positive-volume-index.vtt",
+      "title": "Positive Volume Index: how it works",
+      "description": "Positive Volume Index explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/power-of-three/": {
+      "provider": "file",
+      "file": "videos/power-of-three/tabible-power-of-three.mp4",
+      "captions": "videos/power-of-three/tabible-power-of-three.vtt",
+      "title": "Power of Three: how it works",
+      "description": "Power of Three (AMD) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT57S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/ppo/": {
+      "provider": "file",
+      "file": "videos/ppo/tabible-ppo.mp4",
+      "captions": "videos/ppo/tabible-ppo.vtt",
+      "title": "Percentage Price Oscillator: how it works",
+      "description": "Percentage Price Oscillator (PPO) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/premium-discount/": {
+      "provider": "file",
+      "file": "videos/premium-discount/tabible-premium-discount.mp4",
+      "captions": "videos/premium-discount/tabible-premium-discount.vtt",
+      "title": "Premium and Discount Zones: how it works",
+      "description": "Premium and Discount Zones explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT59S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/previous-day-high-low/": {
+      "provider": "file",
+      "file": "videos/previous-day-high-low/tabible-previous-day-high-low.mp4",
+      "title": "Previous Day High/Low: how it works",
+      "description": "Previous Day High/Low explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT51S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/price-action/": {
+      "provider": "file",
+      "file": "videos/price-action/tabible-price-action.mp4",
+      "captions": "videos/price-action/tabible-price-action.vtt",
+      "title": "Price Action Trading: how it works",
+      "description": "Price Action Trading (overview) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT43S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/price-gaps/": {
+      "provider": "file",
+      "file": "videos/price-gaps/tabible-price-gaps.mp4",
+      "captions": "videos/price-gaps/tabible-price-gaps.vtt",
+      "title": "Gap: how it works",
+      "description": "Gap (as a level) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT38S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/price-volume-trend/": {
+      "provider": "file",
+      "file": "videos/price-volume-trend/tabible-price-volume-trend.mp4",
+      "captions": "videos/price-volume-trend/tabible-price-volume-trend.vtt",
+      "title": "Price Volume Trend: how it works",
+      "description": "Price Volume Trend explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/profit-target/": {
+      "provider": "file",
+      "file": "videos/profit-target/tabible-profit-target.mp4",
+      "captions": "videos/profit-target/tabible-profit-target.vtt",
+      "title": "Profit Target: how it works",
+      "description": "Profit Target (R-multiple targets) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT44S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/pullback-trading/": {
+      "provider": "file",
+      "file": "videos/pullback-trading/tabible-pullback-trading.mp4",
+      "title": "Pullback: how it works",
+      "description": "Pullback (retracement entry) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT47S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/quasimodo-pattern/": {
+      "provider": "file",
+      "file": "videos/quasimodo-pattern/tabible-quasimodo-pattern.mp4",
+      "captions": "videos/quasimodo-pattern/tabible-quasimodo-pattern.vtt",
+      "title": "Quasimodo: how it works",
+      "description": "Quasimodo (Over-and-Under) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/rainbow-oscillator/": {
+      "provider": "file",
+      "file": "videos/rainbow-oscillator/tabible-rainbow-oscillator.mp4",
+      "captions": "videos/rainbow-oscillator/tabible-rainbow-oscillator.vtt",
+      "title": "Rainbow Oscillator: how it works",
+      "description": "Rainbow Oscillator explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT57S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/random-walk-index/": {
+      "provider": "file",
+      "file": "videos/random-walk-index/tabible-random-walk-index.mp4",
+      "captions": "videos/random-walk-index/tabible-random-walk-index.vtt",
+      "title": "Random Walk Index: how it works",
+      "description": "Random Walk Index explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/range-bars/": {
+      "provider": "file",
+      "file": "videos/range-bars/tabible-range-bars.mp4",
+      "captions": "videos/range-bars/tabible-range-bars.vtt",
+      "title": "Range Bars: how it works",
+      "description": "Range Bars explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT52S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/range-trading/": {
+      "provider": "file",
+      "file": "videos/range-trading/tabible-range-trading.mp4",
+      "title": "Range Trading: how it works",
+      "description": "Range Trading explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT45S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/rate-of-change/": {
+      "provider": "file",
+      "file": "videos/rate-of-change/tabible-rate-of-change.mp4",
+      "captions": "videos/rate-of-change/tabible-rate-of-change.vtt",
+      "title": "Rate of Change: how it works",
+      "description": "Rate of Change (ROC) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/rectangle-pattern/": {
+      "provider": "file",
+      "file": "videos/rectangle-pattern/tabible-rectangle-pattern.mp4",
+      "captions": "videos/rectangle-pattern/tabible-rectangle-pattern.vtt",
+      "title": "Rectangle: how it works",
+      "description": "Rectangle (trading range) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/relative-strength-comparative/": {
+      "provider": "file",
+      "file": "videos/relative-strength-comparative/tabible-relative-strength-comparative.mp4",
+      "captions": "videos/relative-strength-comparative/tabible-relative-strength-comparative.vtt",
+      "title": "Relative Strength: how it works",
+      "description": "Relative Strength (comparative) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT44S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/relative-vigor-index/": {
+      "provider": "file",
+      "file": "videos/relative-vigor-index/tabible-relative-vigor-index.mp4",
+      "captions": "videos/relative-vigor-index/tabible-relative-vigor-index.vtt",
+      "title": "Relative Vigor Index: how it works",
+      "description": "Relative Vigor Index (RVI) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT48S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/relative-volatility-index/": {
+      "provider": "file",
+      "file": "videos/relative-volatility-index/tabible-relative-volatility-index.mp4",
+      "captions": "videos/relative-volatility-index/tabible-relative-volatility-index.vtt",
+      "title": "Relative Volatility Index: how it works",
+      "description": "Relative Volatility Index explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT57S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/relative-volume/": {
+      "provider": "file",
+      "file": "videos/relative-volume/tabible-relative-volume.mp4",
+      "captions": "videos/relative-volume/tabible-relative-volume.vtt",
+      "title": "Relative Volume: how it works",
+      "description": "Relative Volume (RVOL) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/renko-chart/": {
+      "provider": "file",
+      "file": "videos/renko-chart/tabible-renko-chart.mp4",
+      "captions": "videos/renko-chart/tabible-renko-chart.vtt",
+      "title": "Renko Chart: how it works",
+      "description": "Renko Chart explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT51S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/rising-three-methods/": {
+      "provider": "file",
+      "file": "videos/rising-three-methods/tabible-rising-three-methods.mp4",
+      "captions": "videos/rising-three-methods/tabible-rising-three-methods.vtt",
+      "title": "Rising Three Methods: how it works",
+      "description": "Rising Three Methods explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/rising-wedge/": {
+      "provider": "file",
+      "file": "videos/rising-wedge/tabible-rising-wedge.mp4",
+      "captions": "videos/rising-wedge/tabible-rising-wedge.vtt",
+      "title": "Rising Wedge: how it works",
+      "description": "Rising Wedge explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT38S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/risk-reward-ratio/": {
+      "provider": "file",
+      "file": "videos/risk-reward-ratio/tabible-risk-reward-ratio.mp4",
+      "captions": "videos/risk-reward-ratio/tabible-risk-reward-ratio.vtt",
+      "title": "Risk-Reward Ratio: how it works",
+      "description": "Risk-Reward Ratio explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT45S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/role-reversal/": {
+      "provider": "file",
+      "file": "videos/role-reversal/tabible-role-reversal.mp4",
+      "title": "Role Reversal: how it works",
+      "description": "Role Reversal (support becomes resistance) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT51S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/round-numbers/": {
+      "provider": "file",
+      "file": "videos/round-numbers/tabible-round-numbers.mp4",
+      "captions": "videos/round-numbers/tabible-round-numbers.vtt",
+      "title": "Round Numbers: how it works",
+      "description": "Round Numbers (psychological levels) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M1S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/rounding-bottom/": {
+      "provider": "file",
+      "file": "videos/rounding-bottom/tabible-rounding-bottom.mp4",
+      "captions": "videos/rounding-bottom/tabible-rounding-bottom.vtt",
+      "title": "Rounding Bottom: how it works",
+      "description": "Rounding Bottom (Saucer) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/rounding-top/": {
+      "provider": "file",
+      "file": "videos/rounding-top/tabible-rounding-top.mp4",
+      "captions": "videos/rounding-top/tabible-rounding-top.vtt",
+      "title": "Rounding Top: how it works",
+      "description": "Rounding Top explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT57S",
+      "uploaded": "2026-11-27",
       "live": false
     },
     "/rsi-failure-swing/": {
@@ -238,8 +2310,862 @@
       "captions": "videos/rsi-failure-swing/tabible-rsi-failure-swing.vtt",
       "title": "RSI failure swing: how it works",
       "description": "The RSI failure swing explained on real prices: what it is and how traders read it, by the textbook rules.",
-      "duration": "PT1M26S",
-      "uploaded": "2026-11-18",
+      "duration": "PT1M8S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/rsi/": {
+      "provider": "file",
+      "file": "videos/rsi/tabible-rsi.mp4",
+      "title": "RSI: how it works",
+      "description": "The relative strength index explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT55S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/runaway-gap/": {
+      "provider": "file",
+      "file": "videos/runaway-gap/tabible-runaway-gap.mp4",
+      "captions": "videos/runaway-gap/tabible-runaway-gap.vtt",
+      "title": "Runaway (Measuring) Gap: how it works",
+      "description": "Runaway (Measuring) Gap explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/scaling-out/": {
+      "provider": "file",
+      "file": "videos/scaling-out/tabible-scaling-out.mp4",
+      "captions": "videos/scaling-out/tabible-scaling-out.vtt",
+      "title": "Scaling Out: how it works",
+      "description": "Scaling Out (partial exits) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/schaff-trend-cycle/": {
+      "provider": "file",
+      "file": "videos/schaff-trend-cycle/tabible-schaff-trend-cycle.mp4",
+      "captions": "videos/schaff-trend-cycle/tabible-schaff-trend-cycle.vtt",
+      "title": "Schaff Trend Cycle: how it works",
+      "description": "Schaff Trend Cycle explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/schiff-pitchfork/": {
+      "provider": "file",
+      "file": "videos/schiff-pitchfork/tabible-schiff-pitchfork.mp4",
+      "captions": "videos/schiff-pitchfork/tabible-schiff-pitchfork.vtt",
+      "title": "Schiff Pitchfork: how it works",
+      "description": "Schiff Pitchfork explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M1S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/seasonality/": {
+      "provider": "file",
+      "file": "videos/seasonality/tabible-seasonality.mp4",
+      "captions": "videos/seasonality/tabible-seasonality.vtt",
+      "title": "Seasonality: how it works",
+      "description": "Seasonality explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT47S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/separating-lines/": {
+      "provider": "file",
+      "file": "videos/separating-lines/tabible-separating-lines.mp4",
+      "captions": "videos/separating-lines/tabible-separating-lines.vtt",
+      "title": "Separating Lines: how it works",
+      "description": "Separating Lines explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT54S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/session-open/": {
+      "provider": "file",
+      "file": "videos/session-open/tabible-session-open.mp4",
+      "captions": "videos/session-open/tabible-session-open.vtt",
+      "title": "Daily Open / Session Open: how it works",
+      "description": "Daily Open / Session Open explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT49S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/shark-pattern/": {
+      "provider": "file",
+      "file": "videos/shark-pattern/tabible-shark-pattern.mp4",
+      "captions": "videos/shark-pattern/tabible-shark-pattern.vtt",
+      "title": "Shark Pattern: how it works",
+      "description": "Shark Pattern explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/shooting-star/": {
+      "provider": "file",
+      "file": "videos/shooting-star/tabible-shooting-star.mp4",
+      "captions": "videos/shooting-star/tabible-shooting-star.vtt",
+      "title": "Shooting Star: how it works",
+      "description": "Shooting Star explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT43S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/simple-moving-average/": {
+      "provider": "file",
+      "file": "videos/simple-moving-average/tabible-simple-moving-average.mp4",
+      "title": "Simple moving average: how it works",
+      "description": "The simple moving average explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M2S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/smart-money-concepts/": {
+      "provider": "file",
+      "file": "videos/smart-money-concepts/tabible-smart-money-concepts.mp4",
+      "captions": "videos/smart-money-concepts/tabible-smart-money-concepts.vtt",
+      "title": "Smart Money Concepts: how it works",
+      "description": "Smart Money Concepts explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT39S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/smoothed-moving-average/": {
+      "provider": "file",
+      "file": "videos/smoothed-moving-average/tabible-smoothed-moving-average.mp4",
+      "captions": "videos/smoothed-moving-average/tabible-smoothed-moving-average.vtt",
+      "title": "Smoothed Moving Average: how it works",
+      "description": "Smoothed Moving Average (SMMA / RMA) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT59S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/speed-resistance-lines/": {
+      "provider": "file",
+      "file": "videos/speed-resistance-lines/tabible-speed-resistance-lines.mp4",
+      "captions": "videos/speed-resistance-lines/tabible-speed-resistance-lines.vtt",
+      "title": "Speed Resistance Lines: how it works",
+      "description": "Speed Resistance Lines explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/spinning-top/": {
+      "provider": "file",
+      "file": "videos/spinning-top/tabible-spinning-top.mp4",
+      "captions": "videos/spinning-top/tabible-spinning-top.vtt",
+      "title": "Spinning Top: how it works",
+      "description": "Spinning Top explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT59S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/standard-deviation/": {
+      "provider": "file",
+      "file": "videos/standard-deviation/tabible-standard-deviation.mp4",
+      "captions": "videos/standard-deviation/tabible-standard-deviation.vtt",
+      "title": "Standard Deviation: how it works",
+      "description": "Standard Deviation explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/starc-bands/": {
+      "provider": "file",
+      "file": "videos/starc-bands/tabible-starc-bands.mp4",
+      "captions": "videos/starc-bands/tabible-starc-bands.vtt",
+      "title": "Starc Bands: how it works",
+      "description": "Starc Bands explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/stick-sandwich/": {
+      "provider": "file",
+      "file": "videos/stick-sandwich/tabible-stick-sandwich.mp4",
+      "captions": "videos/stick-sandwich/tabible-stick-sandwich.vtt",
+      "title": "Stick Sandwich: how it works",
+      "description": "Stick Sandwich explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT52S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/stochastic-momentum-index/": {
+      "provider": "file",
+      "file": "videos/stochastic-momentum-index/tabible-stochastic-momentum-index.mp4",
+      "captions": "videos/stochastic-momentum-index/tabible-stochastic-momentum-index.vtt",
+      "title": "Stochastic Momentum Index: how it works",
+      "description": "Stochastic Momentum Index (SMI) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/stochastic-oscillator/": {
+      "provider": "file",
+      "file": "videos/stochastic-oscillator/tabible-stochastic-oscillator.mp4",
+      "title": "Stochastic oscillator: how it works",
+      "description": "The stochastic oscillator explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M6S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/stochastic-rsi/": {
+      "provider": "file",
+      "file": "videos/stochastic-rsi/tabible-stochastic-rsi.mp4",
+      "captions": "videos/stochastic-rsi/tabible-stochastic-rsi.vtt",
+      "title": "Stochastic RSI: how it works",
+      "description": "Stochastic RSI explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/stop-loss/": {
+      "provider": "file",
+      "file": "videos/stop-loss/tabible-stop-loss.mp4",
+      "captions": "videos/stop-loss/tabible-stop-loss.vtt",
+      "title": "Stop Loss: how it works",
+      "description": "Stop Loss (placement basics) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M12S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/structure-stop/": {
+      "provider": "file",
+      "file": "videos/structure-stop/tabible-structure-stop.mp4",
+      "captions": "videos/structure-stop/tabible-structure-stop.vtt",
+      "title": "Swing High/Low Stop: how it works",
+      "description": "Swing High/Low Stop (structure stop) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT46S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/supertrend/": {
+      "provider": "file",
+      "file": "videos/supertrend/tabible-supertrend.mp4",
+      "captions": "videos/supertrend/tabible-supertrend.vtt",
+      "title": "Supertrend: how it works",
+      "description": "Supertrend explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M10S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/supply-and-demand-zones/": {
+      "provider": "file",
+      "file": "videos/supply-and-demand-zones/tabible-supply-and-demand-zones.mp4",
+      "captions": "videos/supply-and-demand-zones/tabible-supply-and-demand-zones.vtt",
+      "title": "Supply and Demand Zones: how it works",
+      "description": "Supply and Demand Zones explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT38S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/support-and-resistance/": {
+      "provider": "file",
+      "file": "videos/support-and-resistance/tabible-support-and-resistance.mp4",
+      "title": "Support and resistance: how it works",
+      "description": "Support and resistance levels explained on real prices: what they are and how traders read it, by the textbook rules.",
+      "duration": "PT53S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/swing-highs-lows/": {
+      "provider": "file",
+      "file": "videos/swing-highs-lows/tabible-swing-highs-lows.mp4",
+      "captions": "videos/swing-highs-lows/tabible-swing-highs-lows.vtt",
+      "title": "Swing Highs and Swing Lows: how it works",
+      "description": "Swing Highs and Swing Lows explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT37S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/symmetrical-triangle/": {
+      "provider": "file",
+      "file": "videos/symmetrical-triangle/tabible-symmetrical-triangle.mp4",
+      "captions": "videos/symmetrical-triangle/tabible-symmetrical-triangle.vtt",
+      "title": "Symmetrical Triangle: how it works",
+      "description": "Symmetrical Triangle explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT45S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/t3-moving-average/": {
+      "provider": "file",
+      "file": "videos/t3-moving-average/tabible-t3-moving-average.mp4",
+      "captions": "videos/t3-moving-average/tabible-t3-moving-average.vtt",
+      "title": "T3 Moving Average: how it works",
+      "description": "T3 Moving Average (Tillson) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT54S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/tasuki-gap/": {
+      "provider": "file",
+      "file": "videos/tasuki-gap/tabible-tasuki-gap.mp4",
+      "captions": "videos/tasuki-gap/tabible-tasuki-gap.vtt",
+      "title": "Tasuki Gap: how it works",
+      "description": "Tasuki Gap explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT55S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/td-sequential/": {
+      "provider": "file",
+      "file": "videos/td-sequential/tabible-td-sequential.mp4",
+      "captions": "videos/td-sequential/tabible-td-sequential.vtt",
+      "title": "Tom DeMark Sequential: how it works",
+      "description": "Tom DeMark Sequential (TD Sequential) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M1S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/tema/": {
+      "provider": "file",
+      "file": "videos/tema/tabible-tema.mp4",
+      "captions": "videos/tema/tabible-tema.vtt",
+      "title": "Triple EMA: how it works",
+      "description": "Triple EMA (TEMA) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/three-drives/": {
+      "provider": "file",
+      "file": "videos/three-drives/tabible-three-drives.mp4",
+      "captions": "videos/three-drives/tabible-three-drives.vtt",
+      "title": "Three Drives Pattern: how it works",
+      "description": "Three Drives Pattern explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT57S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/three-inside-up-down/": {
+      "provider": "file",
+      "file": "videos/three-inside-up-down/tabible-three-inside-up-down.mp4",
+      "captions": "videos/three-inside-up-down/tabible-three-inside-up-down.vtt",
+      "title": "Three Inside Up / Down: how it works",
+      "description": "Three Inside Up / Down explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT52S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/three-line-break/": {
+      "provider": "file",
+      "file": "videos/three-line-break/tabible-three-line-break.mp4",
+      "captions": "videos/three-line-break/tabible-three-line-break.vtt",
+      "title": "Three Line Break: how it works",
+      "description": "Three Line Break explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT49S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/three-outside-up-down/": {
+      "provider": "file",
+      "file": "videos/three-outside-up-down/tabible-three-outside-up-down.mp4",
+      "captions": "videos/three-outside-up-down/tabible-three-outside-up-down.vtt",
+      "title": "Three Outside Up / Down: how it works",
+      "description": "Three Outside Up / Down explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT53S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/three-pushes/": {
+      "provider": "file",
+      "file": "videos/three-pushes/tabible-three-pushes.mp4",
+      "captions": "videos/three-pushes/tabible-three-pushes.vtt",
+      "title": "Wedge Pullback / Three Pushes: how it works",
+      "description": "Wedge Pullback / Three Pushes explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/time-frames/": {
+      "provider": "file",
+      "file": "videos/time-frames/tabible-time-frames.mp4",
+      "captions": "videos/time-frames/tabible-time-frames.vtt",
+      "title": "Time Frames: how it works",
+      "description": "Time Frames (choosing one) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/time-stop/": {
+      "provider": "file",
+      "file": "videos/time-stop/tabible-time-stop.mp4",
+      "captions": "videos/time-stop/tabible-time-stop.vtt",
+      "title": "Time Stop: how it works",
+      "description": "Time Stop explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT59S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/trailing-stop/": {
+      "provider": "file",
+      "file": "videos/trailing-stop/tabible-trailing-stop.mp4",
+      "title": "Trailing Stop: how it works",
+      "description": "Trailing Stop explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT49S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/trend-channel/": {
+      "provider": "file",
+      "file": "videos/trend-channel/tabible-trend-channel.mp4",
+      "captions": "videos/trend-channel/tabible-trend-channel.vtt",
+      "title": "Trend Channel: how it works",
+      "description": "Trend Channel explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT45S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/trend-exhaustion/": {
+      "provider": "file",
+      "file": "videos/trend-exhaustion/tabible-trend-exhaustion.mp4",
+      "captions": "videos/trend-exhaustion/tabible-trend-exhaustion.vtt",
+      "title": "Trend Exhaustion: how it works",
+      "description": "Trend Exhaustion explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/trend-following/": {
+      "provider": "file",
+      "file": "videos/trend-following/tabible-trend-following.mp4",
+      "title": "Trend Following: how it works",
+      "description": "Trend Following explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT45S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/trend-intensity-index/": {
+      "provider": "file",
+      "file": "videos/trend-intensity-index/tabible-trend-intensity-index.mp4",
+      "captions": "videos/trend-intensity-index/tabible-trend-intensity-index.vtt",
+      "title": "Trend Intensity Index: how it works",
+      "description": "Trend Intensity Index explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT52S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/trendline/": {
+      "provider": "file",
+      "file": "videos/trendline/tabible-trendline.mp4",
+      "captions": "videos/trendline/tabible-trendline.vtt",
+      "title": "Trendline: how it works",
+      "description": "Trendline explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT42S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/triple-bottom/": {
+      "provider": "file",
+      "file": "videos/triple-bottom/tabible-triple-bottom.mp4",
+      "captions": "videos/triple-bottom/tabible-triple-bottom.vtt",
+      "title": "Triple Bottom: how it works",
+      "description": "Triple Bottom explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT59S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/triple-top/": {
+      "provider": "file",
+      "file": "videos/triple-top/tabible-triple-top.mp4",
+      "captions": "videos/triple-top/tabible-triple-top.vtt",
+      "title": "Triple Top: how it works",
+      "description": "Triple Top explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT59S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/trix/": {
+      "provider": "file",
+      "file": "videos/trix/tabible-trix.mp4",
+      "captions": "videos/trix/tabible-trix.vtt",
+      "title": "TRIX: how it works",
+      "description": "TRIX explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/true-strength-index/": {
+      "provider": "file",
+      "file": "videos/true-strength-index/tabible-true-strength-index.mp4",
+      "captions": "videos/true-strength-index/tabible-true-strength-index.vtt",
+      "title": "True Strength Index: how it works",
+      "description": "True Strength Index (TSI) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT59S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/ttm-squeeze/": {
+      "provider": "file",
+      "file": "videos/ttm-squeeze/tabible-ttm-squeeze.mp4",
+      "captions": "videos/ttm-squeeze/tabible-ttm-squeeze.vtt",
+      "title": "Squeeze Momentum: how it works",
+      "description": "Squeeze Momentum (TTM Squeeze) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M8S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/turtle-trading/": {
+      "provider": "file",
+      "file": "videos/turtle-trading/tabible-turtle-trading.mp4",
+      "captions": "videos/turtle-trading/tabible-turtle-trading.vtt",
+      "title": "Turtle Trading Rules: how it works",
+      "description": "Turtle Trading Rules explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/tweezer-bottoms/": {
+      "provider": "file",
+      "file": "videos/tweezer-bottoms/tabible-tweezer-bottoms.mp4",
+      "captions": "videos/tweezer-bottoms/tabible-tweezer-bottoms.vtt",
+      "title": "Tweezer Bottoms: how it works",
+      "description": "Tweezer Bottoms explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT59S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/tweezer-tops/": {
+      "provider": "file",
+      "file": "videos/tweezer-tops/tabible-tweezer-tops.mp4",
+      "captions": "videos/tweezer-tops/tabible-tweezer-tops.vtt",
+      "title": "Tweezer Tops: how it works",
+      "description": "Tweezer Tops explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT59S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/twiggs-money-flow/": {
+      "provider": "file",
+      "file": "videos/twiggs-money-flow/tabible-twiggs-money-flow.mp4",
+      "captions": "videos/twiggs-money-flow/tabible-twiggs-money-flow.vtt",
+      "title": "Twiggs Money Flow: how it works",
+      "description": "Twiggs Money Flow explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT57S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/two-legged-pullback/": {
+      "provider": "file",
+      "file": "videos/two-legged-pullback/tabible-two-legged-pullback.mp4",
+      "captions": "videos/two-legged-pullback/tabible-two-legged-pullback.vtt",
+      "title": "Two-Legged Pullback: how it works",
+      "description": "Two-Legged Pullback (ABC) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M6S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/ulcer-index/": {
+      "provider": "file",
+      "file": "videos/ulcer-index/tabible-ulcer-index.mp4",
+      "captions": "videos/ulcer-index/tabible-ulcer-index.vtt",
+      "title": "Ulcer Index: how it works",
+      "description": "Ulcer Index explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/ultimate-oscillator/": {
+      "provider": "file",
+      "file": "videos/ultimate-oscillator/tabible-ultimate-oscillator.mp4",
+      "captions": "videos/ultimate-oscillator/tabible-ultimate-oscillator.vtt",
+      "title": "Ultimate Oscillator: how it works",
+      "description": "Ultimate Oscillator explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/v-reversal/": {
+      "provider": "file",
+      "file": "videos/v-reversal/tabible-v-reversal.mp4",
+      "captions": "videos/v-reversal/tabible-v-reversal.vtt",
+      "title": "V-Top / V-Bottom: how it works",
+      "description": "V-Top / V-Bottom (spike) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT57S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/value-area/": {
+      "provider": "file",
+      "file": "videos/value-area/tabible-value-area.mp4",
+      "captions": "videos/value-area/tabible-value-area.vtt",
+      "title": "Value Area: how it works",
+      "description": "Value Area (VAH/VAL) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/vertical-horizontal-filter/": {
+      "provider": "file",
+      "file": "videos/vertical-horizontal-filter/tabible-vertical-horizontal-filter.mp4",
+      "captions": "videos/vertical-horizontal-filter/tabible-vertical-horizontal-filter.vtt",
+      "title": "Vertical Horizontal Filter: how it works",
+      "description": "Vertical Horizontal Filter (VHF) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT54S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/volatility-contraction-pattern/": {
+      "provider": "file",
+      "file": "videos/volatility-contraction-pattern/tabible-volatility-contraction-pattern.mp4",
+      "captions": "videos/volatility-contraction-pattern/tabible-volatility-contraction-pattern.vtt",
+      "title": "Volatility Contraction Pattern: how it works",
+      "description": "Volatility Contraction Pattern (VCP) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT59S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/volatility-stop/": {
+      "provider": "file",
+      "file": "videos/volatility-stop/tabible-volatility-stop.mp4",
+      "captions": "videos/volatility-stop/tabible-volatility-stop.vtt",
+      "title": "Volatility Stop: how it works",
+      "description": "Volatility Stop explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M1S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/volume-climax/": {
+      "provider": "file",
+      "file": "videos/volume-climax/tabible-volume-climax.mp4",
+      "captions": "videos/volume-climax/tabible-volume-climax.vtt",
+      "title": "Volume Climax: how it works",
+      "description": "Volume Climax explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M1S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/volume-oscillator/": {
+      "provider": "file",
+      "file": "videos/volume-oscillator/tabible-volume-oscillator.mp4",
+      "captions": "videos/volume-oscillator/tabible-volume-oscillator.vtt",
+      "title": "Volume Oscillator: how it works",
+      "description": "Volume Oscillator explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/volume-profile/": {
+      "provider": "file",
+      "file": "videos/volume-profile/tabible-volume-profile.mp4",
+      "captions": "videos/volume-profile/tabible-volume-profile.vtt",
+      "title": "Volume Profile: how it works",
+      "description": "Volume Profile explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT53S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/volume-spread-analysis/": {
+      "provider": "file",
+      "file": "videos/volume-spread-analysis/tabible-volume-spread-analysis.mp4",
+      "captions": "videos/volume-spread-analysis/tabible-volume-spread-analysis.vtt",
+      "title": "Volume Spread Analysis: how it works",
+      "description": "Volume Spread Analysis (VSA) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT59S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/volume-weighted-macd/": {
+      "provider": "file",
+      "file": "videos/volume-weighted-macd/tabible-volume-weighted-macd.mp4",
+      "captions": "videos/volume-weighted-macd/tabible-volume-weighted-macd.vtt",
+      "title": "Volume-Weighted MACD: how it works",
+      "description": "Volume-Weighted MACD explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/volume/": {
+      "provider": "file",
+      "file": "videos/volume/tabible-volume.mp4",
+      "captions": "videos/volume/tabible-volume.vtt",
+      "title": "Volume: how it works",
+      "description": "Volume (reading volume) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M8S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/vortex-indicator/": {
+      "provider": "file",
+      "file": "videos/vortex-indicator/tabible-vortex-indicator.mp4",
+      "captions": "videos/vortex-indicator/tabible-vortex-indicator.vtt",
+      "title": "Vortex Indicator: how it works",
+      "description": "Vortex Indicator explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/vwap-bands/": {
+      "provider": "file",
+      "file": "videos/vwap-bands/tabible-vwap-bands.mp4",
+      "captions": "videos/vwap-bands/tabible-vwap-bands.vtt",
+      "title": "VWAP Bands: how it works",
+      "description": "VWAP Bands explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT48S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/vwap/": {
+      "provider": "file",
+      "file": "videos/vwap/tabible-vwap.mp4",
+      "captions": "videos/vwap/tabible-vwap.vtt",
+      "title": "VWAP: how it works",
+      "description": "VWAP explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT55S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/vwma/": {
+      "provider": "file",
+      "file": "videos/vwma/tabible-vwma.mp4",
+      "captions": "videos/vwma/tabible-vwma.vtt",
+      "title": "Volume-Weighted Moving Average: how it works",
+      "description": "Volume-Weighted Moving Average (VWMA) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M1S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/wavetrend-oscillator/": {
+      "provider": "file",
+      "file": "videos/wavetrend-oscillator/tabible-wavetrend-oscillator.mp4",
+      "captions": "videos/wavetrend-oscillator/tabible-wavetrend-oscillator.vtt",
+      "title": "WaveTrend Oscillator: how it works",
+      "description": "WaveTrend Oscillator explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/weekly-monthly-open/": {
+      "provider": "file",
+      "file": "videos/weekly-monthly-open/tabible-weekly-monthly-open.mp4",
+      "captions": "videos/weekly-monthly-open/tabible-weekly-monthly-open.vtt",
+      "title": "Weekly and Monthly Open: how it works",
+      "description": "Weekly and Monthly Open explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT57S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/weighted-moving-average/": {
+      "provider": "file",
+      "file": "videos/weighted-moving-average/tabible-weighted-moving-average.mp4",
+      "captions": "videos/weighted-moving-average/tabible-weighted-moving-average.vtt",
+      "title": "Weighted Moving Average: how it works",
+      "description": "Weighted Moving Average (WMA) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT57S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/williams-accumulation-distribution/": {
+      "provider": "file",
+      "file": "videos/williams-accumulation-distribution/tabible-williams-accumulation-distribution.mp4",
+      "captions": "videos/williams-accumulation-distribution/tabible-williams-accumulation-distribution.vtt",
+      "title": "Williams Accumulation/Distribution: how it works",
+      "description": "Williams Accumulation/Distribution explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/williams-alligator/": {
+      "provider": "file",
+      "file": "videos/williams-alligator/tabible-williams-alligator.mp4",
+      "captions": "videos/williams-alligator/tabible-williams-alligator.vtt",
+      "title": "Alligator: how it works",
+      "description": "Alligator (Williams) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M3S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/williams-fractals/": {
+      "provider": "file",
+      "file": "videos/williams-fractals/tabible-williams-fractals.mp4",
+      "captions": "videos/williams-fractals/tabible-williams-fractals.vtt",
+      "title": "Fractals: how it works",
+      "description": "Fractals (Williams) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M4S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/williams-r/": {
+      "provider": "file",
+      "file": "videos/williams-r/tabible-williams-r.mp4",
+      "captions": "videos/williams-r/tabible-williams-r.vtt",
+      "title": "Williams %R: how it works",
+      "description": "Williams %R explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/wolfe-waves/": {
+      "provider": "file",
+      "file": "videos/wolfe-waves/tabible-wolfe-waves.mp4",
+      "captions": "videos/wolfe-waves/tabible-wolfe-waves.vtt",
+      "title": "Wolfe Waves: how it works",
+      "description": "Wolfe Waves explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT56S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/woodie-pivots/": {
+      "provider": "file",
+      "file": "videos/woodie-pivots/tabible-woodie-pivots.mp4",
+      "captions": "videos/woodie-pivots/tabible-woodie-pivots.vtt",
+      "title": "Woodie Pivot Points: how it works",
+      "description": "Woodie Pivot Points explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M0S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/wyckoff-accumulation/": {
+      "provider": "file",
+      "file": "videos/wyckoff-accumulation/tabible-wyckoff-accumulation.mp4",
+      "captions": "videos/wyckoff-accumulation/tabible-wyckoff-accumulation.vtt",
+      "title": "Wyckoff Accumulation: how it works",
+      "description": "Wyckoff Accumulation explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M12S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/wyckoff-distribution/": {
+      "provider": "file",
+      "file": "videos/wyckoff-distribution/tabible-wyckoff-distribution.mp4",
+      "captions": "videos/wyckoff-distribution/tabible-wyckoff-distribution.vtt",
+      "title": "Wyckoff Distribution: how it works",
+      "description": "Wyckoff Distribution explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT1M14S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/wyckoff-method/": {
+      "provider": "file",
+      "file": "videos/wyckoff-method/tabible-wyckoff-method.mp4",
+      "captions": "videos/wyckoff-method/tabible-wyckoff-method.vtt",
+      "title": "Wyckoff Method: how it works",
+      "description": "Wyckoff Method explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT38S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/wyckoff-spring-upthrust/": {
+      "provider": "file",
+      "file": "videos/wyckoff-spring-upthrust/tabible-wyckoff-spring-upthrust.mp4",
+      "captions": "videos/wyckoff-spring-upthrust/tabible-wyckoff-spring-upthrust.vtt",
+      "title": "Spring and Upthrust: how it works",
+      "description": "Spring and Upthrust (Wyckoff) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT58S",
+      "uploaded": "2026-11-27",
+      "live": false
+    },
+    "/zlema/": {
+      "provider": "file",
+      "file": "videos/zlema/tabible-zlema.mp4",
+      "captions": "videos/zlema/tabible-zlema.vtt",
+      "title": "Zero-Lag EMA: how it works",
+      "description": "Zero-Lag EMA (ZLEMA) explained on real prices: what it is and how traders read it, by the textbook rules.",
+      "duration": "PT55S",
+      "uploaded": "2026-11-27",
       "live": false
     }
   }
