@@ -66,10 +66,13 @@ test('text is escaped', () => {
   assert.doesNotMatch(videoHtml({ ...yt, title: '<b>x</b>' }), /<b>/);
 });
 
-test('the shipped data file shows no video until an upload is confirmed (entries stay live:false)', () => {
+test('the shipped data file loads clean; every shown video is on R2 with captions (uploads confirmed 28 Nov)', () => {
   const { videos, errors } = loadVideos(path.resolve(import.meta.dirname, '..', '..'));
   assert.deepEqual(errors, []);
-  assert.deepEqual(videos, {});
+  for (const [page, v] of Object.entries(videos)) {
+    assert.match(v.src, /^https:\/\/[^/]+\/videos\/[a-z0-9-]+\/tabible-[a-z0-9-]+\.mp4$/, page);
+    assert.match(v.captions || '', /\.vtt$/, `${page} has no captions`);
+  }
 });
 
 test('R2: media_base + file names make full links; live:false keeps an entry hidden', () => {
