@@ -52,6 +52,7 @@ function write(rel, html) {
   fs.mkdirSync(path.dirname(p), { recursive: true });
   fs.writeFileSync(p, html);
 }
+const LASTMOD = {};   // url -> date for posts (publish date), so the sitemap shows when each post went out
 function page(urlPath, html, { index = true } = {}) {
   write(urlPath === '/' ? 'index.html' : path.join(urlPath, 'index.html'), html);
   if (index) sitemap.push(urlPath);
@@ -96,6 +97,7 @@ ${noindex ? '<meta name="robots" content="noindex, follow">' : ''}
 <meta property="og:type" content="article"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${abs(p)}"><meta property="og:site_name" content="${SITE.brand}">
 <link rel="stylesheet" href="/assets/site.css?v=${CSS_V}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+${POSTS.liveAnswers.length || POSTS.livePillars.length ? `<link rel="alternate" type="application/rss+xml" title="${SITE.brand}: new answers and guides" href="/feed.xml">` : ''}
 ${jsonld.map(ld).join('\n')}
 </head>
 <body>
@@ -109,7 +111,7 @@ ${sidebar ? `<aside class="side">${adSlot('300x600', 'sticky')}</aside>` : ''}
 <footer class="foot"><div class="wrap">
 <p class="risk"><strong>Risk warning:</strong> ${RISK_NOTE} <a href="/risk-warning/">Read the full risk warning</a>.</p>
 <p>${SITE.brand} is free and supported by advertising. Some links are affiliate links: we may earn a commission at no cost to you. As an Amazon Associate we earn from qualifying purchases. <a href="/advertising-disclosure/">How we make money</a>.</p>
-<nav>${AMZ_BOOKS.length ? '<a href="/reading/">Reading list</a> · ' : ''}<a href="/methods/">Methods</a> · <a href="/about/">About</a> · <a href="/how-we-write/">How we write</a> · <a href="/risk-warning/">Risk warning</a> · <a href="/advertising-disclosure/">Advertising</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></nav>
+<nav>${POSTS.liveAnswers.length || POSTS.livePillars.length ? '<a href="/feed.xml">RSS feed</a> · ' : ''}${AMZ_BOOKS.length ? '<a href="/reading/">Reading list</a> · ' : ''}<a href="/methods/">Methods</a> · <a href="/about/">About</a> · <a href="/how-we-write/">How we write</a> · <a href="/risk-warning/">Risk warning</a> · <a href="/advertising-disclosure/">Advertising</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></nav>
 <p class="small">© ${new Date().getFullYear()} ${SITE.brand}</p>
 </div></footer>
 <script>${adJs}</script>${body.includes('data-yt=') ? `
@@ -437,7 +439,7 @@ if (POSTS.liveAnswers.length) {
   const groups = [...new Set(POSTS.liveAnswers.map((a) => a.data.pillar))];
   page('/answers/', layout({ title: `Trading questions answered | ${SITE.brand}`, desc: 'Short, direct answers to the questions traders ask about indicators, patterns and methods, with our own charts and data.', path: '/answers/',
     jsonld: [crumbsLd([['Home', '/'], ['Answers', '/answers/']])],
-    body: `${crumbsHtml([['Home', '/'], ['Answers', '/answers/']])}<h1>Questions answered</h1><p class="lead">One question per page, answered in the first two sentences.</p>${groups.map((g) => `<h2>${esc(livePillar[g]?.data.title || g)}</h2><ul class="list">${POSTS.liveAnswers.filter((a) => a.data.pillar === g).reverse().map((a) => `<li><a href="/answers/${a.data.slug}/">${esc(a.data.title)}</a> <small>${esc(longDate(a.data.publish))}</small></li>`).join('')}</ul>`).join('')}` }));
+    body: `${crumbsHtml([['Home', '/'], ['Answers', '/answers/']])}<h1>Questions answered</h1><p class="lead">One question per page, answered in the first two sentences. New answers go out several times a week: <a href="/feed.xml">follow by RSS</a>.</p>${groups.map((g) => `<h2>${esc(livePillar[g]?.data.title || g)}</h2><ul class="list">${POSTS.liveAnswers.filter((a) => a.data.pillar === g).reverse().map((a) => `<li><a href="/answers/${a.data.slug}/">${esc(a.data.title)}</a> <small>${esc(longDate(a.data.publish))}</small></li>`).join('')}</ul>`).join('')}` }));
 }
 
 // Home
@@ -450,7 +452,7 @@ page('/', layout({ title: `${SITE.brand}: every technical indicator and trading 
   body: `<section class="hero"><h1>Every technical indicator and trading method, explained</h1><p class="lead">A free reference to ${cat.items.length} indicators, chart patterns, candlesticks and methods. Every guide answers the same questions in the same place: what it is, the formula, how to read it, when it works and the mistakes to avoid.</p></section>
 <form class="search" role="search" action="/search/"><label for="q">Search the guides</label><input id="q" name="q" type="search" placeholder="For example RSI or head and shoulders"></form>
 ${POSTS.livePillars.length ? `<h2>Complete guides</h2><ul class="list">${POSTS.livePillars.map((x) => `<li><a href="/guide/${x.data.slug}/">${esc(x.data.title)}</a></li>`).join('')}</ul>` : ''}
-${POSTS.liveAnswers.length ? `<h2>Latest answers</h2><ul class="list">${POSTS.liveAnswers.slice(-6).reverse().map((a) => `<li><a href="/answers/${a.data.slug}/">${esc(a.data.title)}</a></li>`).join('')}</ul><p><a href="/answers/">All answers</a></p>` : ''}
+${POSTS.liveAnswers.length ? `<h2>Latest answers</h2><ul class="list">${POSTS.liveAnswers.slice(-6).reverse().map((a) => `<li><a href="/answers/${a.data.slug}/">${esc(a.data.title)}</a> <small>${esc(longDate(a.data.publish))}</small></li>`).join('')}</ul><p><a href="/answers/">All answers</a> · <a href="/feed.xml">Follow new posts by RSS</a></p>` : ''}
 <h2>Browse by market</h2><ul class="cards">${Object.values(STATES).map(([s, n]) => `<li><a href="/market/${s}/"><b>${n}</b> <small>${cat.items.filter((i) => i.states.includes(s)).length} guides</small></a></li>`).join('')}</ul>
 <h2>Browse by use</h2><ul class="cards">${Object.values(PURPOSES).map(([s, n]) => `<li><a href="/use/${s}/"><b>${n}</b> <small>${cat.items.filter((i) => i.purposes.includes(s)).length} guides</small></a></li>`).join('')}</ul>
 <h2>Browse by type</h2><ul class="cards">${cat.types.map((t) => `<li><a href="/type/${t.slug}/"><b>${esc(t.name)}</b> <small>${cat.items.filter((i) => i.types.includes(t.slug)).length} guides</small></a></li>`).join('')}</ul>
@@ -490,6 +492,24 @@ fs.copyFileSync(path.join(ROOT, 'src', 'favicon.svg'), path.join(DIST, 'favicon.
 if (fs.existsSync(CHART_DIR)) fs.cpSync(CHART_DIR, path.join(DIST, 'charts'), { recursive: true, filter: (f) => !f.endsWith('manifest.json') });
 fs.copyFileSync(path.join(ROOT, 'src', '_headers'), path.join(DIST, '_headers'));
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /search/\nDisallow: /*?*\n\n# AI search tools are welcome to read and quote this site.\nUser-agent: GPTBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`);
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((u) => `<url><loc>${abs(u)}</loc><lastmod>${BUILD_DATE}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+// RSS feed of live answers and complete guides, newest first (only posts whose publish date has passed)
+const feedPosts = [...POSTS.liveAnswers.map((a) => ({ ...a.data, url: `/answers/${a.data.slug}/` })), ...POSTS.livePillars.map((x) => ({ ...x.data, url: `/guide/${x.data.slug}/` }))]
+  .sort((a, b) => b.publish.localeCompare(a.publish) || a.slug.localeCompare(b.slug));
+for (const f of feedPosts) if (sitemap.includes(f.url)) LASTMOD[f.url] = f.publish;
+const rfc822 = (iso) => new Date(iso + 'T07:00:00Z').toUTCString();
+if (feedPosts.length) write('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>${esc(SITE.brand)}: new answers and guides</title>
+<link>${abs('/')}</link>
+<description>New plain-English answers and complete guides on technical indicators, chart patterns and candlesticks.</description>
+<language>en-gb</language>
+<lastBuildDate>${rfc822(feedPosts[0].publish)}</lastBuildDate>
+<atom:link href="${abs('/feed.xml')}" rel="self" type="application/rss+xml"/>
+${feedPosts.slice(0, 50).map((f) => `<item><title>${esc(f.title)}</title><link>${abs(f.url)}</link><guid isPermaLink="true">${abs(f.url)}</guid><pubDate>${rfc822(f.publish)}</pubDate><description>${esc(f.description || '')}</description></item>`).join('\n')}
+</channel>
+</rss>
+`);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((u) => `<url><loc>${abs(u)}</loc><lastmod>${LASTMOD[u] || BUILD_DATE}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 write('llms.txt', `# ${SITE.brand}\n\n> A free, plain-English reference to technical indicators, chart patterns, candlesticks and trading methods. Every guide uses the same sections: quick answer, at a glance, what it is, formula, how to read it, best market states, settings, common mistakes, pairs well with, related, sources, FAQ.\n\n## Browse\n- [A to Z](${abs('/a-z/')})\n- [By market state](${abs('/market/')})\n- [By use](${abs('/use/')})\n- [By type](${abs('/type/')})\n\n${POSTS.livePillars.length ? `## Complete guides\n${POSTS.livePillars.map((x) => `- [${x.data.title}](${abs(`/guide/${x.data.slug}/`)})`).join('\n')}\n\n` : ''}${POSTS.liveAnswers.length ? `## Answers\n${POSTS.liveAnswers.map((x) => `- [${x.data.title}](${abs(`/answers/${x.data.slug}/`)})`).join('\n')}\n\n` : ''}## Guides\n${latest.map((d) => `- [${d.name}](${abs(`/${d.slug}/`)})`).join('\n')}\n\n## Notes\n- Educational only, not financial advice. See ${abs('/risk-warning/')}\n`);
 console.log(`build: ${sitemap.length} indexable pages, ${items.length} guides -> dist/`);
