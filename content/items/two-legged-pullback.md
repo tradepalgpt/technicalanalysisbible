@@ -51,6 +51,8 @@ An uptrend version, in order:
 
 The mirror image applies in a downtrend.
 
+A swing is only known after price has reversed far enough to confirm it. A signal that waits for that confirmation comes later than the signal bar in step 5 and later than the entry in the example below.
+
 **Worked example.** An uptrend peaks at 120. Leg A drops to 112. Leg B bounces to 116. Leg C falls to 111.5. The total pullback from 120 to 111.5 is 8.5 points. If the trend leg before the high started at 100, that is a 20-point run, so the pullback retraced about 42%, within the common 38% to 62% zone. A bullish signal bar at 111.5 with a stop below 111 risks about half a point against a possible move back toward 120.
 
 ## How to read it

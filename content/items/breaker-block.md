@@ -43,7 +43,7 @@ The term comes from retail teaching associated with Michael Huddleston (known as
 
 For a bearish breaker (bullish ones are the mirror image):
 
-1. **Find a bullish order block** in an uptrend, typically the last down candle before a rally.
+1. **Find a bullish order block** in an uptrend, typically the last down candle before a rally. This is the failed order block reading. The rally should close above the last swing high, so the order block itself comes with a break of structure.
 2. **Wait for failure.** Price closes below the block and breaks a recent swing low.
 3. **Mark the block.** The zone runs from the high to the low of that candle, or from the open to the low, depending on the teacher.
 4. **Wait for the retest.** Price rallies back up into the zone from below.

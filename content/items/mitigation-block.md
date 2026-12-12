@@ -60,7 +60,7 @@ The bullish case is the mirror: a failure to make a new low, a break above the l
 - The zone is 114 to 117.
 - If price returns to the zone, a short entry is considered, with the stop just above the zone's high at 117, for example at 118.
 
-The exact candle chosen differs between teachers, and some use the whole body, some include wicks.
+The exact candle chosen differs between teachers, and some use the whole body, some include wicks. Published definitions also differ on where the zone sits. This site uses the candle just before the break.
 
 ## How to read it
 

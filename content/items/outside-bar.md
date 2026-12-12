@@ -46,7 +46,7 @@ The test is two comparisons on the current bar:
 1. High is greater than the previous bar's high.
 2. Low is less than the previous bar's low.
 
-Some traders add rules: a minimum size (such as a range larger than the average true range, [ATR](/atr/)), or a close in the top or bottom third of the bar.
+Some traders add rules: a minimum size (such as a range larger than the average true range, [ATR](/atr/)), or a close in the top or bottom third of the bar. The two comparisons are the definition. The size and close-in-a-third rules are trader education, not taken from the sources below.
 
 **Worked example.** The previous bar has a high of 105 and a low of 100. The next bar trades from 98 to 108, closing at 107. The high (108) is above 105 and the low (98) is below 100, so it is an outside bar. It closes in the top fifth of its range (107 within 98 to 108), so it leans bullish. A trader might buy above 108 with a stop below 98, risking 10 points, or below the 100 low for a tighter stop. Stop choice changes the trade a lot.
 

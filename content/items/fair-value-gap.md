@@ -53,6 +53,8 @@ A trader using the idea might watch for price to pull back into the 102 to 105 a
 
 ## How to read it
 
+**Structure break.** The gap itself is the three-candle rule above. Asking for a break of a swing high or low as well is an extra filter, not part of the ICT definition.
+
 **Size of the gap.** Larger gaps relative to recent candle sizes are taken more seriously. Tiny gaps are common and often ignored.
 
 **Fill level.** Traders differ on what counts as filled. Some say any touch, some say the midpoint, some say a full close through the gap. Pick one rule and keep to it.
