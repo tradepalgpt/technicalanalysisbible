@@ -43,6 +43,56 @@ export function neutralName(name) {
     .replace(/\bbullish\b/gi, 'upward').replace(/\bbearish\b/gi, 'downward');
 }
 
+// Plain-English readings for the "In short" summary (Dean 12 Dec): what each true condition is commonly taken to mean,
+// told as a common reading, never as a rule or a forecast. Checked against SCAN_BANNED by the tests.
+export const MEAN = {
+  trend_up_ma: 'Price is above its rising 50-day and 200-day averages. This is commonly read as an uptrend.',
+  trend_down_ma: 'Price is below its falling 50-day and 200-day averages. This is commonly read as a downtrend.',
+  weekly_trend_up: 'The weekly average and weekly momentum are both rising, which Elder reads as the weekly tide running up.',
+  weekly_trend_down: 'The weekly average and weekly momentum are both falling, which Elder reads as the weekly tide running down.',
+  adx_trending: 'ADX is 25 or more, commonly associated with a market that is trending rather than drifting.',
+  adx_no_trend: 'ADX is below 20, commonly associated with a weak trend or a sideways range.',
+  di_up: 'The +DI line is above the -DI line: recent moves up have been larger than recent moves down.',
+  di_down: 'The -DI line is above the +DI line: recent moves down have been larger than recent moves up.',
+  rsi_oversold: 'RSI has dipped below 30 ("oversold"). Basic theory has it that the fall may be stretched, though prices can stay oversold for a long time.',
+  rsi_overbought: 'RSI has risen above 70 ("overbought"). Basic theory has it that the rise may be stretched, though prices can stay overbought for a long time.',
+  rsi_low_40: 'RSI has touched 40 or below. In an uptrend, Brown treats this area as the usual floor of a pullback.',
+  rsi_high_60: 'RSI has touched 60 or above. In a downtrend, Brown treats this area as the usual ceiling of a bounce.',
+  stoch_oversold: 'The stochastic is below 20, commonly read as price sitting near the bottom of its recent range.',
+  stoch_overbought: 'The stochastic is above 80, commonly read as price sitting near the top of its recent range.',
+  macd_above_trigger: 'MACD is above its average line, commonly read as momentum turning up.',
+  macd_below_trigger: 'MACD is below its average line, commonly read as momentum turning down.',
+  macd_hist_rising: 'The MACD histogram is rising, commonly read as upward momentum building or downward momentum fading.',
+  macd_hist_falling: 'The MACD histogram is falling, commonly read as downward momentum building or upward momentum fading.',
+  divergence_up: 'Price made a lower low but RSI did not. Basic theory has it that the fall may be losing force.',
+  divergence_down: 'Price made a higher high but RSI did not. Basic theory has it that the rise may be losing force.',
+  divergence_rsi_low: 'That divergence began with RSI at 30 or below, the setting the textbooks describe for it.',
+  divergence_rsi_high: 'That divergence began with RSI at 70 or above, the setting the textbooks describe for it.',
+  bb_close_above_upper: 'The close is above the upper Bollinger Band, an unusually large move up for this market. Bollinger notes this can be a stretched move or the start of a run.',
+  bb_close_below_lower: 'The close is below the lower Bollinger Band, an unusually large move down for this market. Bollinger notes this can be a stretched move or the start of a run.',
+  bb_squeeze_recent: 'The Bollinger Bands have recently been at their narrowest in about six months. A squeeze is commonly associated with a quiet spell that may come before a bigger move, in either direction.',
+  donchian_high_break: 'The close is above the highest high of the 20 days before: the classic channel breakout up.',
+  donchian_low_break: 'The close is below the lowest low of the 20 days before: the classic channel breakout down.',
+  above_prev_high: 'The latest high is above the high of the day before.',
+  below_prev_low: 'The latest low is below the low of the day before.',
+  volume_high: 'Volume is at least 1.5 times its recent average, commonly read as more interest behind the latest move.',
+  obv_rising: 'On-balance volume is above its average, commonly read as volume favouring up days.',
+  obv_falling: 'On-balance volume is below its average, commonly read as volume favouring down days.',
+  at_support: 'Price is near a support zone, a level where falls have stopped before. Basic theory has it that it may hold again, though levels do break.',
+  at_resistance: 'Price is near a resistance zone, a level where rises have stopped before. Basic theory has it that it may hold again, though levels do break.',
+  broke_resistance: 'Price recently closed above a resistance zone. Basic theory has it that old resistance may now act as support.',
+  broke_support: 'Price recently closed below a support zone. Basic theory has it that old support may now act as resistance.',
+  doji: 'A doji formed: the open and close were almost equal. It is commonly read as indecision, with no side on its own.',
+  reversal_candle_up: 'A reversal candle formed after a decline. These are commonly associated with a fall pausing or turning, more so at a support level.',
+  reversal_candle_down: 'A reversal candle formed after an advance. These are commonly associated with a rise pausing or turning, more so at a resistance level.',
+  candle_confirmed_up: 'A reversal candle or doji was followed by a close above its high, the confirmation Nison looks for.',
+  candle_confirmed_down: 'A reversal candle or doji was followed by a close below its low, the confirmation Nison looks for.',
+  pattern_break_up: 'A chart pattern was completed by a close above its boundary. Basic theory has it that the move may carry on upward.',
+  pattern_break_down: 'A chart pattern was completed by a close below its boundary. Basic theory has it that the move may carry on downward.',
+  break_volume_up: 'That upside break came on heavy volume, which the textbooks look for to back up a break.',
+  break_volume_down: 'That downside break came on heavy volume, which the textbooks look for to back up a break.',
+};
+
 const FAMILY = {
   trend: 'Trend', 'trend-strength': 'Trend strength', momentum: 'Momentum', volatility: 'Volatility', breakout: 'Breakouts',
   volume: 'Volume', levels: 'Support and resistance', candle: 'Candlesticks', 'chart-pattern': 'Chart patterns',
@@ -80,6 +130,7 @@ export function scannerPage(ctx) {
   };
 
   const conds = scan.conditions || [];
+  for (const c of conds) if (!MEAN[c.id]) problems.push(`condition ${c.id}: no plain-English reading in MEAN`);
   const known = new Set(conds.map((c) => c.id));
   for (const c of conds) addLinks(c.guide);
   const recipes = (scan.recipes || []).filter((r) => r.enabled !== false);
@@ -93,7 +144,9 @@ export function scannerPage(ctx) {
     bmap[b.id] = (b.conditions || []).filter((id) => known.has(id));
   }
   const D = {
-    c: conds.map((c) => ({ i: c.id, l: neutralName(c.label), s: c.side, g: c.guide })),
+    c: conds.map((c) => ({ i: c.id, l: neutralName(c.label), s: c.side, g: c.guide, f: c.family })),
+    w: Object.fromEntries(conds.filter((c) => MEAN[c.id]).map((c) => [c.id, MEAN[c.id]])),
+    fn: FAMILY,
     L,
     b: bmap,
     off: (scan.recipes || []).filter((r) => r.enabled === false).map((r) => neutralName(r.name)),
@@ -136,7 +189,7 @@ ${st.scanStale ? `<p class="scan-stale" role="status" data-stale="true"><strong>
 <div id="scan-form" class="scan">
 <p class="scan-skip"><a href="#choose">Choose conditions one by one</a></p>
 <p class="scan-pick"><label for="scan-market">Market</label> <select id="scan-market" name="m">${markets.map((m, i) => `<option value="${esc(m.symbol)}"${i === mi ? ' selected' : ''}>${esc(m.name)}</option>`).join('')}</select></p>
-<div id="scan-bundles" class="scan-bundles" hidden><p>Tick a group of conditions at once:</p>${bundles.map((b) => `<button type="button" data-bundle="${esc(b.id)}">${esc(b.name)}</button>`).join(' ')} <button type="button" data-clear>Clear all ticks</button></div>
+<div id="scan-bundles" class="scan-bundles" hidden><p>Tick a group of conditions at once. A highlighted group is on; press it again to untick it.</p>${bundles.map((b) => `<button type="button" aria-pressed="false" data-bundle="${esc(b.id)}">${esc(b.name)}</button>`).join(' ')} <button type="button" data-clear>Clear all ticks</button></div>
 <noscript><p>JavaScript is off, so this shows ${esc(markets[mi]?.name || 'the first market')} with the ${esc(defBundle?.name || 'first')} group ticked. Turn JavaScript on to pick another market or other conditions.</p></noscript>
 <section class="scan-results" aria-labelledby="results">
 <h2 id="results">Results</h2>

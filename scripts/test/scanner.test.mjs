@@ -99,7 +99,7 @@ test('every control is labelled; groups come from bundles.json; works with JavaS
 });
 
 test('scanner JavaScript stays small and makes no requests', () => {
-  assert.ok(Buffer.byteLength(JS) < 10 * 1024, `src/scanner.js is ${Buffer.byteLength(JS)} bytes`);
+  assert.ok(Buffer.byteLength(JS) < 12 * 1024, `src/scanner.js is ${Buffer.byteLength(JS)} bytes`);
   assert.doesNotMatch(JS, /fetch\(|XMLHttpRequest|import\(|https?:\/\//);
 });
 
@@ -245,4 +245,29 @@ test('history: 30 or more matches show figures for the matches and random days; 
 test('banned list covers edge, win rate and outperform on this page', () => {
   for (const w of ['edge', 'win rate', 'outperform', 'outperformed']) assert.match(`a ${w} here`, SCAN_BANNED);
   assert.doesNotMatch('knowledge of ledger', SCAN_BANNED);
+});
+
+test('plain-English summary: every condition has a reading, softened, and true ones are shown first', { skip }, () => {
+  const h = read(), D = data(h);
+  for (const c of D.c) assert.ok(D.w[c.i], `no reading for ${c.i}`);
+  for (const t of Object.values(D.w)) assert.match(t, /commonly|Basic theory|reads as|treats|textbooks|Nison|Bollinger|classic|^The latest|larger than|lean|setting/, `reading sounds like a rule: ${t}`);
+  const all = allRenders(D);
+  assert.match(all, /<h3>In short<\/h3>/);
+  assert.match(all, /These are common readings, not rules/);
+  assert.ok(all.indexOf('In short') < all.indexOf('Your chosen conditions'));
+});
+
+test('true, not-true and not-judged ticks are separate groups; only "True" starts open', { skip }, () => {
+  const D = data(read());
+  const all = allRenders(D);
+  assert.match(all, /<details class="group scan-grp" data-k="c-yes" open><summary>True /);
+  assert.doesNotMatch(all, /data-k="c-no" open/);
+  assert.doesNotMatch(all, /data-k="r-zero" open/);
+});
+
+test('group buttons carry an on/off state the browser updates', { skip }, () => {
+  const h = read();
+  assert.match(h, /<button type="button" aria-pressed="false" data-bundle=/);
+  assert.match(JS, /aria-pressed/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'src', 'site.css'), 'utf8'), /aria-pressed=true/);
 });

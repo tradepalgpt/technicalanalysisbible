@@ -20,31 +20,49 @@ function scanRender(D, mi, on) {
         + Math.round(z[2] * 100) + '%; random days: ' + Math.round(z[4] * 100) + '%.</li>';
     }).join('') + '</ul><p><small>' + e(D.hl) + ' <a href="/methods/#scanner-history">How this history is measured</a>.</small></p></div>';
   }
+  function grp(k, t, n, body, op) { return n ? '<details class="group scan-grp" data-k="' + k + '"' + (op ? ' open' : '') + '><summary>' + t + ' <small>' + n + '</small></summary>' + body + '</details>' : ''; }
   var ST = { yes: ['st-yes', 'Yes'], no: ['st-no', 'No'], na: ['st-na', 'Not judged'] };
   if (!m) return '<p>Results are not available for this market.</p>';
   o.push('<p class="scan-for"><b>' + e(m.n) + '</b>: daily bars to the close of ' + day(m.a) + '.</p>');
+
+  // 0. In short: the common reading of every true condition, by family, in plain words (Dean 12 Dec).
+  var fam = [], by = {}, cnt = { yes: 0, up: 0, down: 0, context: 0 };
+  D.c.forEach(function (c) {
+    var v = m.c[c.i];
+    if (!v || v[0] !== 'yes') return;
+    cnt.yes++; cnt[c.s] = (cnt[c.s] || 0) + 1;
+    if (!by[c.f]) { by[c.f] = []; fam.push(c.f); }
+    if ((D.w || {})[c.i]) by[c.f].push(D.w[c.i]);
+  });
+  var tu = m.c.trend_up_ma, td = m.c.trend_down_ma;
+  if (tu && td && tu[0] === 'no' && td[0] === 'no') { if (!by.trend) { by.trend = []; fam.unshift('trend'); } by.trend.unshift('The 50-day and 200-day averages do not line up either way, commonly read as no clear long-term trend.'); }
+  o.push('<div class="scan-sum"><h3>In short</h3><p class="scan-sub">The usual textbook reading of each condition that is true for ' + e(m.n) + ', in plain words. These are common readings, not rules, and they say nothing certain about what happens next.</p>');
+  o.push(fam.length ? '<ul>' + fam.map(function (f) { return '<li><b>' + e((D.fn || {})[f] || f) + ':</b> ' + e(by[f].join(' ')) + '</li>'; }).join('') + '</ul>' : '<p>None of the conditions we check is true on this bar.</p>');
+  o.push('<p>Of the ' + D.c.length + ' conditions we check, ' + cnt.yes + ' ' + (cnt.yes === 1 ? 'is' : 'are') + ' true: ' + cnt.up + ' lean up, ' + cnt.down + ' lean down and ' + cnt.context + ' lean neither way.'
+    + (cnt.up && cnt.down ? ' Signs pointing both ways are normal; the checklists below show how they fit together.' : '') + '</p></div>');
 
   // 1. The conditions the reader chose, one by one.
   var ids = D.c.filter(function (c) { return on[c.i]; }).map(function (c) { return c.i; });
   o.push('<h3>Your chosen conditions</h3>');
   if (!ids.length) o.push('<p>No conditions chosen. Tick some below, or pick a group above.</p>');
   else {
-    var n = { yes: 0, na: 0, up: 0, down: 0, context: 0 }, li = [];
+    var n = { yes: 0, na: 0, up: 0, down: 0, context: 0 }, li = { yes: [], no: [], na: [] };
     ids.forEach(function (id) {
       var v = m.c[id] || ['na', 'Not available for this market.'], s = v[0], st = ST[s] || ST.na;
       if (s === 'yes') { n.yes++; n[C[id].s] = (n[C[id].s] || 0) + 1; }
       if (s !== 'yes' && s !== 'no') n.na++;
-      li.push('<li class="' + st[0] + '"><span class="scan-st">' + st[1] + '</span> ' + e(lab(id)) + ' <small>(' + e(C[id].s) + ')</small>'
+      li[s === 'yes' || s === 'no' ? s : 'na'].push('<li class="' + st[0] + '"><span class="scan-st">' + st[1] + '</span> ' + e(lab(id)) + ' <small>(' + e(C[id].s) + ')</small>'
         + (v[1] ? '<br><small>' + e(v[1]) + (v[2] ? ' True since ' + day(v[2]) + '.' : '') + '</small>' : '') + lk(C[id].g) + '</li>');
     });
     o.push('<p>' + n.yes + ' of your ' + ids.length + ' chosen conditions ' + (n.yes === 1 ? 'is' : 'are') + ' true: '
       + n.up + ' up, ' + n.down + ' down, ' + n.context + ' context.' + (n.na ? ' ' + n.na + ' could not be judged.' : '') + '</p>');
-    o.push('<ul class="scan-list">' + li.join('') + '</ul>');
+    function ul(a) { return '<ul class="scan-list">' + a.join('') + '</ul>'; }
+    o.push(grp('c-yes', 'True', li.yes.length, ul(li.yes), 1) + grp('c-no', 'Not true', li.no.length, ul(li.no)) + grp('c-na', 'Could not be judged', li.na.length, ul(li.na)));
   }
 
   // 2. Textbook checklists that use any chosen condition: parts ticked out of parts, and what goes against, never netted.
   o.push('<h3>Checklists that use your conditions</h3>');
-  var shown = 0;
+  var shown = 0, keep = o, ck = [], zero = [];
   D.r.forEach(function (r) {
     ['long', 'short'].forEach(function (k) {
       var F = r.f[k];
@@ -53,6 +71,7 @@ function scanRender(D, mi, on) {
       if (!uses) return;
       shown++;
       var R = m.r[r.i] && m.r[r.i][k];
+      o = R && R.met ? ck : zero;
       o.push('<div class="scan-check"><h4>' + e(F.n) + ' checklist: ' + (R ? e(R.met) + ' of ' + e(R.of) + ' ticked' : 'not available') + '</h4>');
       o.push('<p class="scan-sub">' + (R && R.match && !(R.met === 0 && R.match === 'partial') ? e(R.match.charAt(0).toUpperCase() + R.match.slice(1)) + '. ' : '') + e(F.t) + '. From ' + e(r.s) + '.'
         + (R && R.judged < R.of ? ' ' + (R.of - R.judged) + ' could not be judged.' : '')
@@ -68,6 +87,8 @@ function scanRender(D, mi, on) {
         + (ag.length ? e(ag.map(lab).join('; ')) + '.' : 'none.') + '</p>' + hist(F.h) + '</div>');
     });
   });
+  o = keep;
+  o.push(ck.join('') + grp('r-zero', 'Checklists with nothing ticked', zero.filter(function (x) { return x.indexOf('<div class="scan-check">') === 0; }).length, zero.join('')));
   if (!shown) o.push('<p>None of the checklists uses the conditions you chose. Try one of the groups above.</p>');
   if (D.off.length) o.push('<p class="scan-sub">Switched off while their detectors are checked: ' + e(D.off.join('; ')) + '.</p>');
 
@@ -87,8 +108,17 @@ if (typeof document !== 'undefined') (function () {
   var boxes = form.querySelectorAll('input[type=checkbox]');
   function chosen() { var on = {}; for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) on[boxes[i].value] = 1; return on; }
   var status = document.getElementById('scan-status'), opening = false;
+  var mem = {}, btn = document.querySelectorAll('#scan-bundles button[data-bundle]');
+  function ids(b) { return (D.b[b.getAttribute('data-bundle')] || []).filter(function (id) { var x = document.getElementById('c-' + id); return x && !x.disabled; }); }
+  out.addEventListener('toggle', function (ev) { var k = ev.target.getAttribute && ev.target.getAttribute('data-k'); if (k) mem[k] = ev.target.open; }, true);
   function show() {
     out.innerHTML = scanRender(D, sel.selectedIndex, chosen());
+    var g = out.querySelectorAll('details[data-k]');
+    for (var j = 0; j < g.length; j++) { var k = g[j].getAttribute('data-k'); if (k in mem) g[j].open = mem[k]; }
+    for (j = 0; j < btn.length; j++) {
+      var a = ids(btn[j]), all = a.length > 0 && a.every(function (id) { return document.getElementById('c-' + id).checked; });
+      btn[j].setAttribute('aria-pressed', all ? 'true' : 'false');
+    }
     var groups = form.querySelectorAll('details[data-fam]');
     for (var i = 0; i < groups.length; i++) {
       var n = groups[i].querySelectorAll('input:checked').length;
@@ -103,10 +133,10 @@ if (typeof document !== 'undefined') (function () {
   row.addEventListener('click', function (ev) {
     var b = ev.target.closest('button');
     if (!b) return;
-    var ids = b.hasAttribute('data-clear') ? [] : (D.b[b.getAttribute('data-bundle')] || []);
+    var clr = b.hasAttribute('data-clear'), set = clr ? [] : ids(b), to = b.getAttribute('aria-pressed') !== 'true';
     for (var i = 0; i < boxes.length; i++) {
-      if (b.hasAttribute('data-clear')) boxes[i].checked = false;
-      else if (ids.indexOf(boxes[i].value) >= 0 && !boxes[i].disabled) boxes[i].checked = true;
+      if (clr) boxes[i].checked = false;
+      else if (set.indexOf(boxes[i].value) >= 0) boxes[i].checked = to;
     }
     opening = true; show(); opening = false;
   });

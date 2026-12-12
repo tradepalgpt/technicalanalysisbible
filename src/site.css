@@ -139,3 +139,9 @@ details.group>ul{margin:0;padding:4px 14px 12px 32px}
 .scan-box{display:flex;gap:8px;align-items:flex-start;padding:4px 0}
 .scan-box input{width:20px;height:20px;margin-top:4px;flex:none}
 .scan-hist{font-size:.92rem;margin:.5em 0}.scan-hist ul{margin:.3em 0 .3em 1.2em;padding:0}
+.scan-bundles button[aria-pressed=true]{background:var(--accent-weak);border:2px solid var(--accent);font-weight:600}
+.scan-bundles button[aria-pressed=true]::before{content:"\2713\00a0"}
+.scan-bundles button:hover{border-color:var(--accent)}
+.scan-sum{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);background:var(--surface);padding:4px 14px;margin:12px 0}
+.scan-sum h3{margin:.5em 0 .2em}.scan-sum ul{margin:.3em 0;padding-left:1.2em}.scan-sum li{margin:.35em 0}
+.scan-grp>.scan-list,.scan-grp>.scan-check{margin:0 14px 10px}
