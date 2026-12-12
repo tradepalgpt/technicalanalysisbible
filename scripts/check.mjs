@@ -2,6 +2,7 @@
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { loadPosts, VALUE_ITEMS, PILLAR_MIN_WORDS, ANSWER_WORDS, ANSWERS_PER_WEEK_MAX, TODAY, isDate, isoWeek } from './posts.mjs';
+import { loadScanner, staleness, SCAN_DIR, STALE_DAYS } from './scanner.mjs';
 import { ROOT, loadCatalogue, loadItems, loadDir, COMPARE_SECTIONS, GLOSSARY_SECTIONS, REQUIRED_SECTIONS, BANNED_PHRASES, STATE_BY_SLUG, PURPOSE_BY_SLUG } from './lib.mjs';
 
 const cat = loadCatalogue();
@@ -171,6 +172,22 @@ for (const { file: f, data: d, body } of loadDir('glossary')) {
   for (const [w, n] of Object.entries(perWeek)) if (n > ANSWERS_PER_WEEK_MAX) E('schedule', `${n} answers in ${w} (max ${ANSWERS_PER_WEEK_MAX}: keep the drip steady)`);
   const future = answers.filter((a) => isDate(a.data.publish) && a.data.publish > TODAY).map((a) => a.data.publish).sort();
   console.log(`posts: ${pillars.length} pillars, ${answers.length} answers (${future.length} scheduled${future.length ? `, last ${future.at(-1)}` : ''})`);
+}
+
+// ---------- scanner data (goal #45): committed each night; stale or odd data is a warning, never an error ----------
+{
+  const s = loadScanner(SCAN_DIR(ROOT));
+  const f = 'data/scanner/scanner.json';
+  if (!s) W(f, 'missing: the /scanner/ page will not be built');
+  else {
+    const st = staleness(s.scan.generated, TODAY);
+    if (st.stale) W(f, `generated ${st.date}, ${st.days} days before ${TODAY} (limit ${STALE_DAYS}): the page will say "Data last updated" and be marked stale`);
+    const old = (s.scan.markets || []).filter((m) => !(Math.round((Date.parse(st.date) - Date.parse(m.as_of)) / 86400000) <= 7));
+    if (old.length) W(f, `prices end more than 7 days before the scan ran (${st.date}) for ${old.map((m) => `${m.symbol} ${m.as_of}`).join(', ')}`);
+    const known = new Set((s.scan.conditions || []).map((c) => c.id));
+    for (const b of s.bundles) for (const id of b.conditions || []) if (!known.has(id)) W('data/scanner/bundles.json', `bundle ${b.id}: unknown condition "${id}"`);
+    for (const c of s.scan.conditions || []) if (!bySlug[c.guide]) W(f, `condition ${c.id}: guide "${c.guide}" is not in the catalogue`);
+  }
 }
 
 for (const w of warns) console.warn('warn  ' + w);
