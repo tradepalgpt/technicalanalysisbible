@@ -8,7 +8,7 @@ export const SCAN_DIR = (root) => path.join(root, 'data', 'scanner');
 export const STALE_DAYS = 3;
 export const PRICE_STALE_DAYS = 5;
 // Words that must never appear in the scanner page text or its JavaScript.
-export const SCAN_BANNED = /\b(buy|buys|buying|sell|sells|selling|signals?|strong|strongly|stronger|bullish|bearish|opportunit(?:y|ies)|high-probability)\b/i;
+export const SCAN_BANNED = /\b(buy|buys|buying|sell|sells|selling|signals?|strong|strongly|stronger|bullish|bearish|opportunit(?:y|ies)|high-probability|edge|win rate|outperform(?:s|ed|ing)?)\b/i;
 
 // The scan and the editable bundles, or null when the scan file is missing (the page is then skipped).
 export function loadScanner(dir) {
@@ -48,6 +48,15 @@ const FAMILY = {
   volume: 'Volume', levels: 'Support and resistance', candle: 'Candlesticks', 'chart-pattern': 'Chart patterns',
 };
 const STATUS = { new: 'new: first seen in the last 3 bars', recent: 'recent: first seen 4 to 10 bars ago', withdrawn: 'withdrawn: shown before, no longer found' };
+
+// History for one checklist side, as the page shows it: matches, and (30 or more) per horizon the median move
+// and share above zero for the matches and for random days. Null when the file has no history block.
+export function histOf(h) {
+  if (!h || !h.sample || typeof h.sample.matches !== 'number') return null;
+  const hz = h.status === 'shown' ? (h.horizons || []).filter((x) => x.baseline_random && x.median_atr != null && x.baseline_random.median_atr != null)
+    .map((x) => [x.bars, x.median_atr, x.share_above_zero, x.baseline_random.median_atr, x.baseline_random.share_above_zero]) : [];
+  return { n: h.sample.matches, k: h.sample.markets, hz: h.status === 'shown' && hz.length ? hz : [] };
+}
 
 // Builds the page body and the data the browser script reads.
 // ctx: { scan, bundles, today, pub, bySlug, answersByGuide, pillarsByGuide, esc, longDate, riskNote, render }
@@ -90,7 +99,7 @@ export function scannerPage(ctx) {
     off: (scan.recipes || []).filter((r) => r.enabled === false).map((r) => neutralName(r.name)),
     r: recipes.map((r) => ({ i: r.id, s: r.source || 'the textbooks', g: r.guides || [], f: Object.fromEntries(Object.entries(r.forms || {}).map(([k, f]) => [k, {
       n: neutralName(f.checklist || f.name || r.name), t: neutralName(f.name || r.name),
-      p: (f.parts || []).map((p) => [p.id, neutralName(p.label), p.any_of || []]), x: f.conflicts || [] }])) })),
+      p: (f.parts || []).map((p) => [p.id, neutralName(p.label), p.any_of || []]), x: f.conflicts || [], h: histOf(f.history) }])) })),
     m: markets.map((m) => ({ s: m.symbol, n: m.name, a: m.as_of,
       c: Object.fromEntries(Object.entries(m.conditions || {}).map(([id, v]) => [id, [v.state, v.state === 'na' ? v.why || 'Not available.' : v.detail || '', v.state === 'yes' ? v.since || '' : '']])),
       p: [...(m.patterns || [])].sort((a, b) => String(b.first_seen || '').localeCompare(String(a.first_seen || ''))).map((p) => [neutralName(p.name), p.slug, p.direction, p.first_seen, p.lag_bars ?? 0, STATUS[p.status] || p.status, p.note || '', p.start || '', p.end || '']),
@@ -117,6 +126,7 @@ export function scannerPage(ctx) {
       + `</fieldset></details>`;
   }).join('');
 
+  D.hl = scan.history?.page_line || '';
   const json = JSON.stringify(D).replace(/</g, '\\u003c');
   const body = `<h1>Scanner: textbook checklists for 10 US stocks and funds</h1>
 <p class="lead">Pick a market and the conditions you want to check. The page shows the textbook checklists they belong to, how many boxes each one has ticked on the latest daily bar, what goes against it, and any candlestick patterns found recently.</p>
@@ -146,6 +156,7 @@ ${boxes}
 <li>Conditions that go against a checklist are listed beside it, always. They are never subtracted from the count.</li>
 <li>Everything here describes past prices: completed daily bars only, to the close of ${latest ? esc(longDate(latest)) : 'the latest bar'}, scanned on ${esc(longDate(st.date))}. Detector quality scores are not used.</li>
 <li>Read more about our data and detectors on the <a href="/methods/">methods page</a>.</li>
+<li>How the history under each checklist is measured (first-seen dates, no overlap, random days): <a href="/methods/#scanner-history">the scanner history on the methods page</a>.</li>
 </ul>
 </section>`;
   return { body, json, stale: st, latest, problems };

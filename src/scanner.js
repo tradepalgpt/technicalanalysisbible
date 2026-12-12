@@ -10,6 +10,16 @@ function scanRender(D, mi, on) {
   function lk(slug) { return D.L[slug] ? '<span class="scan-links">' + D.L[slug] + '</span>' : ''; }
   function lab(id) { return C[id] ? C[id].l : id; }
   function bars(n) { return n + (n === 1 ? ' bar' : ' bars'); }
+  function sg(x) { return (x > 0 ? '+' : '') + x.toFixed(2); }
+  function hist(h) {
+    if (!h) return '<p class="scan-hist">Past full matches: history not available.</p>';
+    var t = 'Past full matches on these ' + h.k + ' markets: ' + h.n + '.';
+    if (!h.hz.length) return '<p class="scan-hist">' + t + ' Too few to show figures.</p>';
+    return '<div class="scan-hist"><p><b>Exploratory: what happened on our sample, not a tested result.</b> ' + t + '</p><ul>' + h.hz.map(function (z) {
+      return '<li>After ' + z[0] + ' bars, the median move was ' + sg(z[1]) + ' ATR; random days on the same markets: ' + sg(z[3]) + ' ATR. Share of moves above zero: '
+        + Math.round(z[2] * 100) + '%; random days: ' + Math.round(z[4] * 100) + '%.</li>';
+    }).join('') + '</ul><p><small>' + e(D.hl) + ' <a href="/methods/#scanner-history">How this history is measured</a>.</small></p></div>';
+  }
   var ST = { yes: ['st-yes', 'Yes'], no: ['st-no', 'No'], na: ['st-na', 'Not judged'] };
   if (!m) return '<p>Results are not available for this market.</p>';
   o.push('<p class="scan-for"><b>' + e(m.n) + '</b>: daily bars to the close of ' + day(m.a) + '.</p>');
@@ -55,7 +65,7 @@ function scanRender(D, mi, on) {
       }).join('') + '</ul>');
       var ag = R.against || [], judgedX = F.x.filter(function (id) { return m.c[id] && m.c[id][0] !== 'na'; }), nj = F.x.length - judgedX.length;
       o.push('<p class="scan-against"><b>Against (' + ag.length + ' of ' + judgedX.length + ' checks true' + (nj ? '; ' + nj + ' not judged' : '') + '):</b> '
-        + (ag.length ? e(ag.map(lab).join('; ')) + '.' : 'none.') + '</p></div>');
+        + (ag.length ? e(ag.map(lab).join('; ')) + '.' : 'none.') + '</p>' + hist(F.h) + '</div>');
     });
   });
   if (!shown) o.push('<p>None of the checklists uses the conditions you chose. Try one of the groups above.</p>');

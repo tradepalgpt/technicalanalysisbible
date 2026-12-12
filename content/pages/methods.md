@@ -46,6 +46,19 @@ Random entries are taken on any day, not only after a fall. So a pattern that fi
 - **Freak trades:** every figure is also shown with the single best trade removed.
 - **Daily-bar limits:** on a daily chart we cannot always tell whether the stop or the target was hit first inside one day. We assume the stop, and report how often that happened.
 
+<h2 id="scanner-history">The scanner history</h2>
+
+The scanner page shows how often each textbook checklist was fully ticked in the past, and what the price did next. This is how that is measured.
+
+- **Full match:** a day when every part of the checklist was ticked. A part counts only from the day it could first be seen. A pattern counts from the day it was first seen, and a swing from the day it was confirmed. Nothing is read with hindsight.
+- **No overlap:** after a full match in a market, any later match of the same checklist and side in that market within 20 bars is skipped. So no move is counted twice.
+- **The move:** from the next day's open to the close 5, 10 and 20 bars later, with a small spread charged both ways. It is shown in ATR, the average true range of the 14 bars before the match. For the down side, a fall counts as a positive move.
+- **Random days:** the same markets, the same calendar quarters and the same number of days, drawn at random 2,000 times. We show the median move and the share of moves above zero for both.
+- **Too few:** with fewer than 30 full matches we show the count only.
+- **The sample:** 10 large US stocks and funds, daily bars, March 2022 to October 2025. It is a mostly rising period. The most recent year is kept back and was not read.
+
+This is exploratory. It says what happened on our sample, not what will happen. Many checklist, side and horizon variants were looked at, so some will look better or worse than random by luck. Lower-than-random results are shown the same way as the others.
+
 ## How to read our labels
 
 | Label | What it means |

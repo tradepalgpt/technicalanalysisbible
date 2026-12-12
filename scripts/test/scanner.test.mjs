@@ -204,3 +204,45 @@ test('page: skip link to the tick boxes, and visible "(coming soon)" beside unpu
   assert.doesNotMatch(h, /set-up/i);
   for (const l of Object.values(data(read()).L)) if (l.includes('class="soon"')) assert.match(l, /\(coming soon\)<\/span>/);
 });
+
+// ---- history under each checklist (goal #45) ----
+test('history: 30 or more matches show figures for the matches and random days; fewer show only the count; no ranking or colour', { skip }, () => {
+  const h = read(), D = data(h);
+  const scan = loadScanner(path.join(ROOT, 'data', 'scanner')).scan;
+  const all = Object.fromEntries(D.c.map((c) => [c.i, 1]));
+  let big = 0, small = 0;
+  for (const r of scan.recipes.filter((x) => x.enabled !== false)) for (const [k, f] of Object.entries(r.forms)) {
+    const hist = f.history, n = hist?.sample?.matches;
+    const dr = D.r.find((x) => x.i === r.id).f[k];
+    assert.ok(dr.h, `${r.id} ${k}: history missing in page data`);
+    assert.equal(dr.h.n, n);
+    const html = scanRender(D, 0, all);
+    const block = html.slice(html.indexOf(`<h4>${dr.n} checklist:`));
+    const para = block.slice(0, block.indexOf('</div>'));
+    if (n >= 30) {
+      big++;
+      assert.equal(dr.h.hz.length, 3);
+      assert.ok(para.includes('Exploratory: what happened on our sample, not a tested result.'));
+      assert.ok(para.includes(`Past full matches on these 10 markets: ${n}.`));
+      for (const x of hist.horizons) {
+        const sg = (v) => (v > 0 ? '+' : '') + v.toFixed(2);
+        assert.ok(para.includes(`After ${x.bars} bars, the median move was ${sg(x.median_atr)} ATR; random days on the same markets: ${sg(x.baseline_random.median_atr)} ATR. Share of moves above zero: ${Math.round(x.share_above_zero * 100)}%; random days: ${Math.round(x.baseline_random.share_above_zero * 100)}%.`), `${r.id} ${k} ${x.bars}`);
+      }
+      assert.ok(para.includes('href="/methods/#scanner-history"'));
+    } else {
+      small++;
+      assert.equal(dr.h.hz.length, 0);
+      assert.ok(para.includes(`Past full matches on these 10 markets: ${n}. Too few to show figures.`));
+      assert.ok(!/ATR|Exploratory/.test(para.slice(para.indexOf('scan-hist'))), 'figures shown under 30');
+    }
+  }
+  assert.ok(big >= 1 && small >= 1);
+  // Server-rendered and browser output agree (same function; the default view already compared above). History carries no colour classes.
+  assert.doesNotMatch(allRenders(D).match(/<(?:div|p) class="scan-hist"[\s\S]*?(?=<h4|<h3|$)/g).join(''), /st-yes|st-no|class="[^"]*(?:good|bad|rank|best|worst)/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'content', 'pages', 'methods.md'), 'utf8'), /<h2 id="scanner-history">The scanner history/);
+});
+
+test('banned list covers edge, win rate and outperform on this page', () => {
+  for (const w of ['edge', 'win rate', 'outperform', 'outperformed']) assert.match(`a ${w} here`, SCAN_BANNED);
+  assert.doesNotMatch('knowledge of ledger', SCAN_BANNED);
+});

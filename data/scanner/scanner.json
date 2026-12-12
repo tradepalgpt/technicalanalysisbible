@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "generated": "2026-12-12T02:12:05Z",
+ "generated": "2026-12-12T03:28:25Z",
  "engine": {
-  "indicator_lab": "9987885",
-  "backtest_core": null,
+  "indicator_lab": "73bfa79",
+  "backtest_core": "494c53f",
   "scanner": "1.0.0"
  },
  "bars": "daily, completed bars only",
@@ -956,7 +956,206 @@
       "candle_confirmed_down"
      ],
      "history": {
-      "status": "not_run"
+      "status": "too_few",
+      "kind": "full match",
+      "label": "exploratory, not a tested result",
+      "sample": {
+       "markets": 10,
+       "from": "2022-03-14",
+       "to": "2025-10-29",
+       "matches": 23,
+       "skipped_overlap": 2,
+       "months_with_a_match": 14,
+       "markets_with_a_match": 9,
+       "first_match": "2022-03-17",
+       "last_match": "2025-10-02"
+      },
+      "variants_looked_at": 108,
+      "horizons": [],
+      "line": "Seen 23 times in our sample. Too few to describe.",
+      "near_match": {
+       "status": "shown",
+       "kind": "near match",
+       "label": "exploratory, not a tested result",
+       "sample": {
+        "markets": 10,
+        "from": "2022-03-14",
+        "to": "2025-10-29",
+        "matches": 353,
+        "skipped_overlap": 1170,
+        "months_with_a_match": 44,
+        "markets_with_a_match": 10,
+        "first_match": "2022-03-15",
+        "last_match": "2025-10-24"
+       },
+       "variants_looked_at": 108,
+       "horizons": [
+        {
+         "bars": 5,
+         "n": 348,
+         "median_pct": 0.22,
+         "p25_pct": -1.86,
+         "p75_pct": 2.57,
+         "p10_pct": -5.31,
+         "p90_pct": 5.21,
+         "median_atr": 0.12,
+         "p25_atr": -0.88,
+         "p75_atr": 1.17,
+         "p10_atr": -2.07,
+         "p90_atr": 1.93,
+         "share_above_zero": 0.53,
+         "baseline_random": {
+          "n": 702198,
+          "median_pct": 0.47,
+          "median_atr": 0.22,
+          "p25_pct": -1.92,
+          "p75_pct": 2.67,
+          "p25_atr": -0.86,
+          "p75_atr": 1.2,
+          "share_above_zero": 0.56
+         },
+         "vs_random_median_pct": -0.25,
+         "vs_random_median_atr": -0.1,
+         "baseline_context": {
+          "n": 695953,
+          "median_pct": 0.05,
+          "median_atr": 0.03,
+          "p25_pct": -2.14,
+          "p75_pct": 1.98,
+          "p25_atr": -1.02,
+          "p75_atr": 0.99,
+          "share_above_zero": 0.51
+         },
+         "vs_context_median_pct": 0.17,
+         "vs_context_median_atr": 0.1
+        },
+        {
+         "bars": 10,
+         "n": 348,
+         "median_pct": 0.99,
+         "p25_pct": -2.63,
+         "p75_pct": 4.47,
+         "p10_pct": -6.32,
+         "p90_pct": 7.81,
+         "median_atr": 0.46,
+         "p25_atr": -1.06,
+         "p75_atr": 1.81,
+         "p10_atr": -2.57,
+         "p90_atr": 3.13,
+         "share_above_zero": 0.58,
+         "baseline_random": {
+          "n": 698415,
+          "median_pct": 0.92,
+          "median_atr": 0.42,
+          "p25_pct": -2.73,
+          "p75_pct": 4.09,
+          "p25_atr": -1.16,
+          "p75_atr": 1.84,
+          "share_above_zero": 0.57
+         },
+         "vs_random_median_pct": 0.07,
+         "vs_random_median_atr": 0.04,
+         "baseline_context": {
+          "n": 695953,
+          "median_pct": -0.08,
+          "median_atr": -0.03,
+          "p25_pct": -3.67,
+          "p75_pct": 3.03,
+          "p25_atr": -1.69,
+          "p75_atr": 1.51,
+          "share_above_zero": 0.49
+         },
+         "vs_context_median_pct": 1.08,
+         "vs_context_median_atr": 0.5
+        },
+        {
+         "bars": 20,
+         "n": 345,
+         "median_pct": 1.82,
+         "p25_pct": -3.07,
+         "p75_pct": 6.48,
+         "p10_pct": -8.23,
+         "p90_pct": 11.38,
+         "median_atr": 0.84,
+         "p25_atr": -1.4,
+         "p75_atr": 2.89,
+         "p10_atr": -2.99,
+         "p90_atr": 4.74,
+         "share_above_zero": 0.61,
+         "baseline_random": {
+          "n": 690723,
+          "median_pct": 1.79,
+          "median_atr": 0.79,
+          "p25_pct": -3.83,
+          "p75_pct": 6.11,
+          "p25_atr": -1.63,
+          "p75_atr": 2.84,
+          "share_above_zero": 0.59
+         },
+         "vs_random_median_pct": 0.04,
+         "vs_random_median_atr": 0.05,
+         "baseline_context": {
+          "n": 691491,
+          "median_pct": -0.38,
+          "median_atr": -0.18,
+          "p25_pct": -6.36,
+          "p75_pct": 4.28,
+          "p25_atr": -2.89,
+          "p75_atr": 2.34,
+          "share_above_zero": 0.48
+         },
+         "vs_context_median_pct": 2.2,
+         "vs_context_median_atr": 1.02
+        }
+       ],
+       "line": "Past near matches on these 10 markets: 353. After 10 bars, the median move was +0.5 ATR; random days on the same markets: +0.4 ATR; random days with the first part ticked: -0.0 ATR."
+      },
+      "ladder": [
+       {
+        "parts": 1,
+        "bars": 10,
+        "n": 180,
+        "skipped_overlap": 56,
+        "median_pct": 1.01,
+        "median_atr": 0.59,
+        "p25_atr": -0.67,
+        "p75_atr": 1.84
+       },
+       {
+        "parts": 2,
+        "bars": 10,
+        "n": 35,
+        "skipped_overlap": 4,
+        "median_pct": -2.09,
+        "median_atr": -0.77,
+        "p25_atr": -2.19,
+        "p75_atr": 0.73
+       },
+       {
+        "parts": 3,
+        "bars": 10,
+        "n": 23,
+        "skipped_overlap": 2,
+        "status": "too_few"
+       }
+      ],
+      "parts": [
+       "tide",
+       "wave",
+       "entry"
+      ],
+      "any_of": [
+       [
+        "weekly_trend_up"
+       ],
+       [
+        "stoch_oversold",
+        "rsi_low_40"
+       ],
+       [
+        "above_prev_high"
+       ]
+      ]
      }
     },
     "short": {
@@ -992,7 +1191,206 @@
       "candle_confirmed_up"
      ],
      "history": {
-      "status": "not_run"
+      "status": "too_few",
+      "kind": "full match",
+      "label": "exploratory, not a tested result",
+      "sample": {
+       "markets": 10,
+       "from": "2022-03-14",
+       "to": "2025-10-29",
+       "matches": 16,
+       "skipped_overlap": 0,
+       "months_with_a_match": 12,
+       "markets_with_a_match": 9,
+       "first_match": "2023-01-10",
+       "last_match": "2025-08-01"
+      },
+      "variants_looked_at": 108,
+      "horizons": [],
+      "line": "Seen 16 times in our sample. Too few to describe.",
+      "near_match": {
+       "status": "shown",
+       "kind": "near match",
+       "label": "exploratory, not a tested result",
+       "sample": {
+        "markets": 10,
+        "from": "2022-03-14",
+        "to": "2025-10-29",
+        "matches": 370,
+        "skipped_overlap": 1204,
+        "months_with_a_match": 44,
+        "markets_with_a_match": 10,
+        "first_match": "2022-03-14",
+        "last_match": "2025-10-24"
+       },
+       "variants_looked_at": 108,
+       "horizons": [
+        {
+         "bars": 5,
+         "n": 369,
+         "median_pct": -0.71,
+         "p25_pct": -3.13,
+         "p75_pct": 1.25,
+         "p10_pct": -5.93,
+         "p90_pct": 3.79,
+         "median_atr": -0.43,
+         "p25_atr": -1.47,
+         "p75_atr": 0.54,
+         "p10_atr": -2.49,
+         "p90_atr": 1.54,
+         "share_above_zero": 0.39,
+         "baseline_random": {
+          "n": 736157,
+          "median_pct": -0.5,
+          "median_atr": -0.24,
+          "p25_pct": -2.68,
+          "p75_pct": 1.84,
+          "p25_atr": -1.22,
+          "p75_atr": 0.84,
+          "share_above_zero": 0.43
+         },
+         "vs_random_median_pct": -0.21,
+         "vs_random_median_atr": -0.19,
+         "baseline_context": {
+          "n": 739504,
+          "median_pct": -1.22,
+          "median_atr": -0.48,
+          "p25_pct": -4.13,
+          "p75_pct": 1.44,
+          "p25_atr": -1.47,
+          "p75_atr": 0.52,
+          "share_above_zero": 0.38
+         },
+         "vs_context_median_pct": 0.51,
+         "vs_context_median_atr": 0.05
+        },
+        {
+         "bars": 10,
+         "n": 365,
+         "median_pct": -1.54,
+         "p25_pct": -4.79,
+         "p75_pct": 1.73,
+         "p10_pct": -10.08,
+         "p90_pct": 5.58,
+         "median_atr": -0.8,
+         "p25_atr": -2.24,
+         "p75_atr": 0.67,
+         "p10_atr": -3.67,
+         "p90_atr": 2.16,
+         "share_above_zero": 0.35,
+         "baseline_random": {
+          "n": 732323,
+          "median_pct": -0.97,
+          "median_atr": -0.46,
+          "p25_pct": -4.13,
+          "p75_pct": 2.62,
+          "p25_atr": -1.87,
+          "p75_atr": 1.11,
+          "share_above_zero": 0.42
+         },
+         "vs_random_median_pct": -0.57,
+         "vs_random_median_atr": -0.35,
+         "baseline_context": {
+          "n": 736792,
+          "median_pct": -2.28,
+          "median_atr": -0.91,
+          "p25_pct": -5.78,
+          "p75_pct": 1.68,
+          "p25_atr": -2.2,
+          "p75_atr": 0.58,
+          "share_above_zero": 0.33
+         },
+         "vs_context_median_pct": 0.73,
+         "vs_context_median_atr": 0.11
+        },
+        {
+         "bars": 20,
+         "n": 362,
+         "median_pct": -2.01,
+         "p25_pct": -6.83,
+         "p75_pct": 3.23,
+         "p10_pct": -11.59,
+         "p90_pct": 8.46,
+         "median_atr": -1.07,
+         "p25_atr": -3.14,
+         "p75_atr": 1.39,
+         "p10_atr": -4.78,
+         "p90_atr": 3.42,
+         "share_above_zero": 0.4,
+         "baseline_random": {
+          "n": 724736,
+          "median_pct": -1.86,
+          "median_atr": -0.85,
+          "p25_pct": -6.12,
+          "p75_pct": 3.6,
+          "p25_atr": -2.86,
+          "p75_atr": 1.55,
+          "share_above_zero": 0.4
+         },
+         "vs_random_median_pct": -0.15,
+         "vs_random_median_atr": -0.22,
+         "baseline_context": {
+          "n": 733382,
+          "median_pct": -3.19,
+          "median_atr": -1.18,
+          "p25_pct": -8.54,
+          "p75_pct": 2.12,
+          "p25_atr": -3.23,
+          "p75_atr": 0.8,
+          "share_above_zero": 0.35
+         },
+         "vs_context_median_pct": 1.18,
+         "vs_context_median_atr": 0.11
+        }
+       ],
+       "line": "Past near matches on these 10 markets: 370. After 10 bars, the median move was -0.8 ATR; random days on the same markets: -0.5 ATR; random days with the first part ticked: -0.9 ATR."
+      },
+      "ladder": [
+       {
+        "parts": 1,
+        "bars": 10,
+        "n": 142,
+        "skipped_overlap": 40,
+        "median_pct": -2.08,
+        "median_atr": -0.88,
+        "p25_atr": -2.49,
+        "p75_atr": 1.05
+       },
+       {
+        "parts": 2,
+        "bars": 10,
+        "n": 38,
+        "skipped_overlap": 0,
+        "median_pct": -2.06,
+        "median_atr": -0.82,
+        "p25_atr": -1.94,
+        "p75_atr": 1.51
+       },
+       {
+        "parts": 3,
+        "bars": 10,
+        "n": 16,
+        "skipped_overlap": 0,
+        "status": "too_few"
+       }
+      ],
+      "parts": [
+       "tide",
+       "wave",
+       "entry"
+      ],
+      "any_of": [
+       [
+        "weekly_trend_down"
+       ],
+       [
+        "stoch_overbought",
+        "rsi_high_60"
+       ],
+       [
+        "below_prev_low"
+       ]
+      ]
      }
     }
    }
@@ -1057,7 +1455,110 @@
       "weekly_trend_down"
      ],
      "history": {
-      "status": "not_run"
+      "status": "too_few",
+      "kind": "full match",
+      "label": "exploratory, not a tested result",
+      "sample": {
+       "markets": 10,
+       "from": "2022-03-14",
+       "to": "2025-10-29",
+       "matches": 0,
+       "skipped_overlap": 0,
+       "months_with_a_match": 0,
+       "markets_with_a_match": 0
+      },
+      "variants_looked_at": 108,
+      "horizons": [],
+      "line": "Seen 0 times in our sample. Too few to describe.",
+      "near_match": {
+       "status": "too_few",
+       "kind": "near match",
+       "label": "exploratory, not a tested result",
+       "sample": {
+        "markets": 10,
+        "from": "2022-03-14",
+        "to": "2025-10-29",
+        "matches": 17,
+        "skipped_overlap": 0,
+        "months_with_a_match": 13,
+        "markets_with_a_match": 9,
+        "first_match": "2022-04-28",
+        "last_match": "2025-10-24"
+       },
+       "variants_looked_at": 108,
+       "horizons": [],
+       "line": "Seen 17 times in our sample. Too few to describe."
+      },
+      "ladder": [
+       {
+        "parts": 1,
+        "bars": 10,
+        "n": 66,
+        "skipped_overlap": 16,
+        "median_pct": 1.12,
+        "median_atr": 0.56,
+        "p25_atr": -1.46,
+        "p75_atr": 1.63
+       },
+       {
+        "parts": 2,
+        "bars": 10,
+        "n": 85,
+        "skipped_overlap": 36,
+        "median_pct": 0.82,
+        "median_atr": 0.46,
+        "p25_atr": -2.24,
+        "p75_atr": 1.97
+       },
+       {
+        "parts": 3,
+        "bars": 10,
+        "n": 8,
+        "skipped_overlap": 4,
+        "status": "too_few"
+       },
+       {
+        "parts": 4,
+        "bars": 10,
+        "n": 1,
+        "skipped_overlap": 0,
+        "status": "too_few"
+       },
+       {
+        "parts": 5,
+        "bars": 10,
+        "n": 0,
+        "skipped_overlap": 0,
+        "status": "too_few"
+       }
+      ],
+      "parts": [
+       "trend",
+       "oscillator",
+       "level",
+       "candle",
+       "confirm"
+      ],
+      "any_of": [
+       [
+        "trend_up_ma"
+       ],
+       [
+        "rsi_oversold",
+        "rsi_low_40",
+        "stoch_oversold"
+       ],
+       [
+        "at_support"
+       ],
+       [
+        "reversal_candle_up",
+        "doji"
+       ],
+       [
+        "candle_confirmed_up"
+       ]
+      ]
      }
     },
     "short": {
@@ -1110,7 +1611,110 @@
       "weekly_trend_up"
      ],
      "history": {
-      "status": "not_run"
+      "status": "too_few",
+      "kind": "full match",
+      "label": "exploratory, not a tested result",
+      "sample": {
+       "markets": 10,
+       "from": "2022-03-14",
+       "to": "2025-10-29",
+       "matches": 0,
+       "skipped_overlap": 0,
+       "months_with_a_match": 0,
+       "markets_with_a_match": 0
+      },
+      "variants_looked_at": 108,
+      "horizons": [],
+      "line": "Seen 0 times in our sample. Too few to describe.",
+      "near_match": {
+       "status": "too_few",
+       "kind": "near match",
+       "label": "exploratory, not a tested result",
+       "sample": {
+        "markets": 10,
+        "from": "2022-03-14",
+        "to": "2025-10-29",
+        "matches": 24,
+        "skipped_overlap": 3,
+        "months_with_a_match": 15,
+        "markets_with_a_match": 9,
+        "first_match": "2022-03-28",
+        "last_match": "2025-07-29"
+       },
+       "variants_looked_at": 108,
+       "horizons": [],
+       "line": "Seen 24 times in our sample. Too few to describe."
+      },
+      "ladder": [
+       {
+        "parts": 1,
+        "bars": 10,
+        "n": 40,
+        "skipped_overlap": 2,
+        "median_pct": 0.54,
+        "median_atr": 0.11,
+        "p25_atr": -0.89,
+        "p75_atr": 1.29
+       },
+       {
+        "parts": 2,
+        "bars": 10,
+        "n": 55,
+        "skipped_overlap": 30,
+        "median_pct": -0.1,
+        "median_atr": -0.04,
+        "p25_atr": -1.23,
+        "p75_atr": 1.32
+       },
+       {
+        "parts": 3,
+        "bars": 10,
+        "n": 4,
+        "skipped_overlap": 2,
+        "status": "too_few"
+       },
+       {
+        "parts": 4,
+        "bars": 10,
+        "n": 2,
+        "skipped_overlap": 0,
+        "status": "too_few"
+       },
+       {
+        "parts": 5,
+        "bars": 10,
+        "n": 0,
+        "skipped_overlap": 0,
+        "status": "too_few"
+       }
+      ],
+      "parts": [
+       "trend",
+       "oscillator",
+       "level",
+       "candle",
+       "confirm"
+      ],
+      "any_of": [
+       [
+        "trend_down_ma"
+       ],
+       [
+        "rsi_overbought",
+        "rsi_high_60",
+        "stoch_overbought"
+       ],
+       [
+        "at_resistance"
+       ],
+       [
+        "reversal_candle_down",
+        "doji"
+       ],
+       [
+        "candle_confirmed_down"
+       ]
+      ]
      }
     }
    }
@@ -1164,7 +1768,93 @@
       "broke_support"
      ],
      "history": {
-      "status": "not_run"
+      "status": "too_few",
+      "kind": "full match",
+      "label": "exploratory, not a tested result",
+      "sample": {
+       "markets": 10,
+       "from": "2022-03-14",
+       "to": "2025-10-29",
+       "matches": 0,
+       "skipped_overlap": 0,
+       "months_with_a_match": 0,
+       "markets_with_a_match": 0
+      },
+      "variants_looked_at": 108,
+      "horizons": [],
+      "line": "Seen 0 times in our sample. Too few to describe.",
+      "near_match": {
+       "status": "too_few",
+       "kind": "near match",
+       "label": "exploratory, not a tested result",
+       "sample": {
+        "markets": 10,
+        "from": "2022-03-14",
+        "to": "2025-10-29",
+        "matches": 7,
+        "skipped_overlap": 0,
+        "months_with_a_match": 6,
+        "markets_with_a_match": 5,
+        "first_match": "2022-04-29",
+        "last_match": "2025-04-09"
+       },
+       "variants_looked_at": 108,
+       "horizons": [],
+       "line": "Seen 7 times in our sample. Too few to describe."
+      },
+      "ladder": [
+       {
+        "parts": 1,
+        "bars": 10,
+        "n": 50,
+        "skipped_overlap": 39,
+        "median_pct": 0.29,
+        "median_atr": 0.14,
+        "p25_atr": -1.02,
+        "p75_atr": 2.25
+       },
+       {
+        "parts": 2,
+        "bars": 10,
+        "n": 5,
+        "skipped_overlap": 0,
+        "status": "too_few"
+       },
+       {
+        "parts": 3,
+        "bars": 10,
+        "n": 0,
+        "skipped_overlap": 0,
+        "status": "too_few"
+       },
+       {
+        "parts": 4,
+        "bars": 10,
+        "n": 0,
+        "skipped_overlap": 0,
+        "status": "too_few"
+       }
+      ],
+      "parts": [
+       "level",
+       "candle",
+       "confirm",
+       "volume"
+      ],
+      "any_of": [
+       [
+        "at_support"
+       ],
+       [
+        "reversal_candle_up"
+       ],
+       [
+        "candle_confirmed_up"
+       ],
+       [
+        "volume_high"
+       ]
+      ]
      }
     },
     "short": {
@@ -1206,7 +1896,95 @@
       "broke_resistance"
      ],
      "history": {
-      "status": "not_run"
+      "status": "too_few",
+      "kind": "full match",
+      "label": "exploratory, not a tested result",
+      "sample": {
+       "markets": 10,
+       "from": "2022-03-14",
+       "to": "2025-10-29",
+       "matches": 1,
+       "skipped_overlap": 0,
+       "months_with_a_match": 1,
+       "markets_with_a_match": 1,
+       "first_match": "2025-05-21",
+       "last_match": "2025-05-21"
+      },
+      "variants_looked_at": 108,
+      "horizons": [],
+      "line": "Seen 1 times in our sample. Too few to describe.",
+      "near_match": {
+       "status": "too_few",
+       "kind": "near match",
+       "label": "exploratory, not a tested result",
+       "sample": {
+        "markets": 10,
+        "from": "2022-03-14",
+        "to": "2025-10-29",
+        "matches": 11,
+        "skipped_overlap": 0,
+        "months_with_a_match": 10,
+        "markets_with_a_match": 7,
+        "first_match": "2023-01-23",
+        "last_match": "2025-03-10"
+       },
+       "variants_looked_at": 108,
+       "horizons": [],
+       "line": "Seen 11 times in our sample. Too few to describe."
+      },
+      "ladder": [
+       {
+        "parts": 1,
+        "bars": 10,
+        "n": 52,
+        "skipped_overlap": 53,
+        "median_pct": -1.51,
+        "median_atr": -0.77,
+        "p25_atr": -2.61,
+        "p75_atr": 0.73
+       },
+       {
+        "parts": 2,
+        "bars": 10,
+        "n": 3,
+        "skipped_overlap": 0,
+        "status": "too_few"
+       },
+       {
+        "parts": 3,
+        "bars": 10,
+        "n": 1,
+        "skipped_overlap": 0,
+        "status": "too_few"
+       },
+       {
+        "parts": 4,
+        "bars": 10,
+        "n": 1,
+        "skipped_overlap": 0,
+        "status": "too_few"
+       }
+      ],
+      "parts": [
+       "level",
+       "candle",
+       "confirm",
+       "volume"
+      ],
+      "any_of": [
+       [
+        "at_resistance"
+       ],
+       [
+        "reversal_candle_down"
+       ],
+       [
+        "candle_confirmed_down"
+       ],
+       [
+        "volume_high"
+       ]
+      ]
      }
     }
    }
@@ -1253,7 +2031,327 @@
       "rsi_overbought"
      ],
      "history": {
-      "status": "not_run"
+      "status": "shown",
+      "kind": "full match",
+      "label": "exploratory, not a tested result",
+      "sample": {
+       "markets": 10,
+       "from": "2022-03-14",
+       "to": "2025-10-29",
+       "matches": 45,
+       "skipped_overlap": 20,
+       "months_with_a_match": 19,
+       "markets_with_a_match": 10,
+       "first_match": "2022-07-19",
+       "last_match": "2025-10-27"
+      },
+      "variants_looked_at": 108,
+      "horizons": [
+       {
+        "bars": 5,
+        "n": 44,
+        "median_pct": 0.8,
+        "p25_pct": -1.17,
+        "p75_pct": 2.06,
+        "p10_pct": -2.88,
+        "p90_pct": 4.28,
+        "median_atr": 0.5,
+        "p25_atr": -0.48,
+        "p75_atr": 1.21,
+        "p10_atr": -1.46,
+        "p90_atr": 2.35,
+        "share_above_zero": 0.64,
+        "baseline_random": {
+         "n": 89533,
+         "median_pct": 0.78,
+         "median_atr": 0.4,
+         "p25_pct": -1.41,
+         "p75_pct": 2.65,
+         "p25_atr": -0.61,
+         "p75_atr": 1.25,
+         "share_above_zero": 0.61
+        },
+        "vs_random_median_pct": 0.02,
+        "vs_random_median_atr": 0.1,
+        "baseline_context": {
+         "n": 88000,
+         "median_pct": 1.21,
+         "median_atr": 0.69,
+         "p25_pct": -0.78,
+         "p75_pct": 3.15,
+         "p25_atr": -0.39,
+         "p75_atr": 1.62,
+         "share_above_zero": 0.66
+        },
+        "vs_context_median_pct": -0.4,
+        "vs_context_median_atr": -0.19
+       },
+       {
+        "bars": 10,
+        "n": 44,
+        "median_pct": 0.73,
+        "p25_pct": -1.49,
+        "p75_pct": 4.23,
+        "p10_pct": -4.22,
+        "p90_pct": 7.48,
+        "median_atr": 0.3,
+        "p25_atr": -0.75,
+        "p75_atr": 2.27,
+        "p10_atr": -2.49,
+        "p90_atr": 3.61,
+        "share_above_zero": 0.57,
+        "baseline_random": {
+         "n": 89046,
+         "median_pct": 1.22,
+         "median_atr": 0.63,
+         "p25_pct": -1.38,
+         "p75_pct": 3.96,
+         "p25_atr": -0.66,
+         "p75_atr": 1.91,
+         "share_above_zero": 0.62
+        },
+        "vs_random_median_pct": -0.49,
+        "vs_random_median_atr": -0.33,
+        "baseline_context": {
+         "n": 88000,
+         "median_pct": 1.8,
+         "median_atr": 1.02,
+         "p25_pct": -1.02,
+         "p75_pct": 5.06,
+         "p25_atr": -0.58,
+         "p75_atr": 2.57,
+         "share_above_zero": 0.65
+        },
+        "vs_context_median_pct": -1.07,
+        "vs_context_median_atr": -0.72
+       },
+       {
+        "bars": 20,
+        "n": 44,
+        "median_pct": 2.53,
+        "p25_pct": -2.25,
+        "p75_pct": 7.26,
+        "p10_pct": -5.83,
+        "p90_pct": 10.75,
+        "median_atr": 1.72,
+        "p25_atr": -1.44,
+        "p75_atr": 3.84,
+        "p10_atr": -2.89,
+        "p90_atr": 5.02,
+        "share_above_zero": 0.68,
+        "baseline_random": {
+         "n": 88090,
+         "median_pct": 2.71,
+         "median_atr": 1.33,
+         "p25_pct": -1.79,
+         "p75_pct": 6.33,
+         "p25_atr": -0.75,
+         "p75_atr": 3.04,
+         "share_above_zero": 0.68
+        },
+        "vs_random_median_pct": -0.18,
+        "vs_random_median_atr": 0.39,
+        "baseline_context": {
+         "n": 88000,
+         "median_pct": 3.16,
+         "median_atr": 1.6,
+         "p25_pct": -1.86,
+         "p75_pct": 6.9,
+         "p25_atr": -0.88,
+         "p75_atr": 3.69,
+         "share_above_zero": 0.69
+        },
+        "vs_context_median_pct": -0.63,
+        "vs_context_median_atr": 0.12
+       }
+      ],
+      "line": "Past full matches on these 10 markets: 45. After 10 bars, the median move was +0.3 ATR; random days on the same markets: +0.6 ATR; random days with the first part ticked: +1.0 ATR.",
+      "near_match": {
+       "status": "shown",
+       "kind": "near match",
+       "label": "exploratory, not a tested result",
+       "sample": {
+        "markets": 10,
+        "from": "2022-03-14",
+        "to": "2025-10-29",
+        "matches": 207,
+        "skipped_overlap": 218,
+        "months_with_a_match": 43,
+        "markets_with_a_match": 10,
+        "first_match": "2022-03-18",
+        "last_match": "2025-10-27"
+       },
+       "variants_looked_at": 108,
+       "horizons": [
+        {
+         "bars": 5,
+         "n": 203,
+         "median_pct": 0.41,
+         "p25_pct": -1.3,
+         "p75_pct": 2.05,
+         "p10_pct": -4.05,
+         "p90_pct": 4.39,
+         "median_atr": 0.28,
+         "p25_atr": -0.49,
+         "p75_atr": 1.08,
+         "p10_atr": -1.8,
+         "p90_atr": 1.79,
+         "share_above_zero": 0.59,
+         "baseline_random": {
+          "n": 411169,
+          "median_pct": 0.66,
+          "median_atr": 0.32,
+          "p25_pct": -1.62,
+          "p75_pct": 2.77,
+          "p25_atr": -0.72,
+          "p75_atr": 1.26,
+          "share_above_zero": 0.58
+         },
+         "vs_random_median_pct": -0.26,
+         "vs_random_median_atr": -0.04,
+         "baseline_context": {
+          "n": 411095,
+          "median_pct": 0.31,
+          "median_atr": 0.16,
+          "p25_pct": -2.24,
+          "p75_pct": 2.4,
+          "p25_atr": -1.08,
+          "p75_atr": 1.16,
+          "share_above_zero": 0.53
+         },
+         "vs_context_median_pct": 0.1,
+         "vs_context_median_atr": 0.11
+        },
+        {
+         "bars": 10,
+         "n": 202,
+         "median_pct": 0.72,
+         "p25_pct": -1.66,
+         "p75_pct": 4.08,
+         "p10_pct": -6.59,
+         "p90_pct": 8.34,
+         "median_atr": 0.36,
+         "p25_atr": -0.91,
+         "p75_atr": 1.95,
+         "p10_atr": -2.65,
+         "p90_atr": 3.32,
+         "share_above_zero": 0.57,
+         "baseline_random": {
+          "n": 408265,
+          "median_pct": 1.27,
+          "median_atr": 0.62,
+          "p25_pct": -2.0,
+          "p75_pct": 4.28,
+          "p25_atr": -0.87,
+          "p75_atr": 1.99,
+          "share_above_zero": 0.61
+         },
+         "vs_random_median_pct": -0.55,
+         "vs_random_median_atr": -0.26,
+         "baseline_context": {
+          "n": 409530,
+          "median_pct": 0.7,
+          "median_atr": 0.31,
+          "p25_pct": -2.75,
+          "p75_pct": 4.07,
+          "p25_atr": -1.38,
+          "p75_atr": 2.04,
+          "share_above_zero": 0.56
+         },
+         "vs_context_median_pct": 0.01,
+         "vs_context_median_atr": 0.05
+        },
+        {
+         "bars": 20,
+         "n": 201,
+         "median_pct": 2.43,
+         "p25_pct": -3.19,
+         "p75_pct": 6.52,
+         "p10_pct": -9.02,
+         "p90_pct": 12.13,
+         "median_atr": 1.2,
+         "p25_atr": -1.46,
+         "p75_atr": 3.08,
+         "p10_atr": -3.48,
+         "p90_atr": 5.19,
+         "share_above_zero": 0.62,
+         "baseline_random": {
+          "n": 402535,
+          "median_pct": 2.39,
+          "median_atr": 1.14,
+          "p25_pct": -2.61,
+          "p75_pct": 6.65,
+          "p25_atr": -1.16,
+          "p75_atr": 3.12,
+          "share_above_zero": 0.64
+         },
+         "vs_random_median_pct": 0.05,
+         "vs_random_median_atr": 0.06,
+         "baseline_context": {
+          "n": 408712,
+          "median_pct": 2.48,
+          "median_atr": 1.26,
+          "p25_pct": -2.8,
+          "p75_pct": 6.74,
+          "p25_atr": -1.39,
+          "p75_atr": 3.35,
+          "share_above_zero": 0.64
+         },
+         "vs_context_median_pct": -0.05,
+         "vs_context_median_atr": -0.05
+        }
+       ],
+       "line": "Past near matches on these 10 markets: 207. After 10 bars, the median move was +0.4 ATR; random days on the same markets: +0.6 ATR; random days with the first part ticked: +0.3 ATR."
+      },
+      "ladder": [
+       {
+        "parts": 1,
+        "bars": 10,
+        "n": 75,
+        "skipped_overlap": 4,
+        "median_pct": 1.8,
+        "median_atr": 1.01,
+        "p25_atr": -2.0,
+        "p75_atr": 2.61
+       },
+       {
+        "parts": 2,
+        "bars": 10,
+        "n": 45,
+        "skipped_overlap": 20,
+        "median_pct": 0.59,
+        "median_atr": 0.3,
+        "p25_atr": -0.74,
+        "p75_atr": 2.28
+       },
+       {
+        "parts": 3,
+        "bars": 10,
+        "n": 44,
+        "skipped_overlap": 20,
+        "median_pct": 0.73,
+        "median_atr": 0.3,
+        "p25_atr": -0.75,
+        "p75_atr": 2.27
+       }
+      ],
+      "parts": [
+       "squeeze",
+       "break",
+       "volume"
+      ],
+      "any_of": [
+       [
+        "bb_squeeze_recent"
+       ],
+       [
+        "bb_close_above_upper"
+       ],
+       [
+        "volume_high",
+        "obv_rising"
+       ]
+      ]
      }
     },
     "short": {
@@ -1288,7 +2386,327 @@
       "rsi_oversold"
      ],
      "history": {
-      "status": "not_run"
+      "status": "shown",
+      "kind": "full match",
+      "label": "exploratory, not a tested result",
+      "sample": {
+       "markets": 10,
+       "from": "2022-03-14",
+       "to": "2025-10-29",
+       "matches": 32,
+       "skipped_overlap": 8,
+       "months_with_a_match": 16,
+       "markets_with_a_match": 10,
+       "first_match": "2022-07-14",
+       "last_match": "2025-09-23"
+      },
+      "variants_looked_at": 108,
+      "horizons": [
+       {
+        "bars": 5,
+        "n": 32,
+        "median_pct": 1.86,
+        "p25_pct": -0.61,
+        "p75_pct": 2.67,
+        "p10_pct": -3.91,
+        "p90_pct": 3.57,
+        "median_atr": 0.64,
+        "p25_atr": -0.28,
+        "p75_atr": 1.28,
+        "p10_atr": -1.81,
+        "p90_atr": 2.08,
+        "share_above_zero": 0.66,
+        "baseline_random": {
+         "n": 64000,
+         "median_pct": -0.01,
+         "median_atr": -0.0,
+         "p25_pct": -1.84,
+         "p75_pct": 2.19,
+         "p25_atr": -0.79,
+         "p75_atr": 0.96,
+         "share_above_zero": 0.5
+        },
+        "vs_random_median_pct": 1.86,
+        "vs_random_median_atr": 0.65,
+        "baseline_context": {
+         "n": 64000,
+         "median_pct": 0.63,
+         "median_atr": 0.25,
+         "p25_pct": -0.91,
+         "p75_pct": 2.78,
+         "p25_atr": -0.37,
+         "p75_atr": 1.4,
+         "share_above_zero": 0.61
+        },
+        "vs_context_median_pct": 1.22,
+        "vs_context_median_atr": 0.39
+       },
+       {
+        "bars": 10,
+        "n": 32,
+        "median_pct": 0.43,
+        "p25_pct": -3.7,
+        "p75_pct": 4.54,
+        "p10_pct": -6.17,
+        "p90_pct": 6.96,
+        "median_atr": 0.15,
+        "p25_atr": -1.54,
+        "p75_atr": 1.86,
+        "p10_atr": -2.54,
+        "p90_atr": 3.61,
+        "share_above_zero": 0.53,
+        "baseline_random": {
+         "n": 64000,
+         "median_pct": 0.16,
+         "median_atr": 0.08,
+         "p25_pct": -2.84,
+         "p75_pct": 3.29,
+         "p25_atr": -1.28,
+         "p75_atr": 1.39,
+         "share_above_zero": 0.51
+        },
+        "vs_random_median_pct": 0.28,
+        "vs_random_median_atr": 0.08,
+        "baseline_context": {
+         "n": 64000,
+         "median_pct": 1.01,
+         "median_atr": 0.44,
+         "p25_pct": -1.32,
+         "p75_pct": 4.79,
+         "p25_atr": -0.62,
+         "p75_atr": 2.18,
+         "share_above_zero": 0.62
+        },
+        "vs_context_median_pct": -0.57,
+        "vs_context_median_atr": -0.28
+       },
+       {
+        "bars": 20,
+        "n": 32,
+        "median_pct": -2.07,
+        "p25_pct": -6.54,
+        "p75_pct": 4.19,
+        "p10_pct": -9.59,
+        "p90_pct": 6.83,
+        "median_atr": -0.86,
+        "p25_atr": -2.47,
+        "p75_atr": 2.76,
+        "p10_atr": -3.29,
+        "p90_atr": 3.65,
+        "share_above_zero": 0.41,
+        "baseline_random": {
+         "n": 64000,
+         "median_pct": 0.09,
+         "median_atr": 0.05,
+         "p25_pct": -5.23,
+         "p75_pct": 5.52,
+         "p25_atr": -2.2,
+         "p75_atr": 2.37,
+         "share_above_zero": 0.5
+        },
+        "vs_random_median_pct": -2.16,
+        "vs_random_median_atr": -0.9,
+        "baseline_context": {
+         "n": 64000,
+         "median_pct": -0.66,
+         "median_atr": -0.32,
+         "p25_pct": -5.57,
+         "p75_pct": 5.39,
+         "p25_atr": -2.44,
+         "p75_atr": 2.67,
+         "share_above_zero": 0.48
+        },
+        "vs_context_median_pct": -1.41,
+        "vs_context_median_atr": -0.54
+       }
+      ],
+      "line": "Past full matches on these 10 markets: 32. After 10 bars, the median move was +0.1 ATR; random days on the same markets: +0.1 ATR; random days with the first part ticked: +0.4 ATR.",
+      "near_match": {
+       "status": "shown",
+       "kind": "near match",
+       "label": "exploratory, not a tested result",
+       "sample": {
+        "markets": 10,
+        "from": "2022-03-14",
+        "to": "2025-10-29",
+        "matches": 181,
+        "skipped_overlap": 165,
+        "months_with_a_match": 40,
+        "markets_with_a_match": 10,
+        "first_match": "2022-03-14",
+        "last_match": "2025-10-28"
+       },
+       "variants_looked_at": 108,
+       "horizons": [
+        {
+         "bars": 5,
+         "n": 180,
+         "median_pct": -0.52,
+         "p25_pct": -3.04,
+         "p75_pct": 2.23,
+         "p10_pct": -5.75,
+         "p90_pct": 3.73,
+         "median_atr": -0.29,
+         "p25_atr": -1.22,
+         "p75_atr": 0.88,
+         "p10_atr": -2.43,
+         "p90_atr": 1.58,
+         "share_above_zero": 0.43,
+         "baseline_random": {
+          "n": 360090,
+          "median_pct": -0.32,
+          "median_atr": -0.14,
+          "p25_pct": -2.56,
+          "p75_pct": 2.22,
+          "p25_atr": -1.11,
+          "p75_atr": 0.95,
+          "share_above_zero": 0.46
+         },
+         "vs_random_median_pct": -0.2,
+         "vs_random_median_atr": -0.15,
+         "baseline_context": {
+          "n": 358596,
+          "median_pct": -0.33,
+          "median_atr": -0.18,
+          "p25_pct": -2.53,
+          "p75_pct": 2.22,
+          "p25_atr": -1.22,
+          "p75_atr": 1.02,
+          "share_above_zero": 0.46
+         },
+         "vs_context_median_pct": -0.18,
+         "vs_context_median_atr": -0.11
+        },
+        {
+         "bars": 10,
+         "n": 180,
+         "median_pct": -1.73,
+         "p25_pct": -5.19,
+         "p75_pct": 2.92,
+         "p10_pct": -9.97,
+         "p90_pct": 6.43,
+         "median_atr": -0.65,
+         "p25_atr": -2.3,
+         "p75_atr": 1.32,
+         "p10_atr": -3.53,
+         "p90_atr": 2.91,
+         "share_above_zero": 0.38,
+         "baseline_random": {
+          "n": 358171,
+          "median_pct": -0.58,
+          "median_atr": -0.26,
+          "p25_pct": -3.86,
+          "p75_pct": 3.18,
+          "p25_atr": -1.68,
+          "p75_atr": 1.32,
+          "share_above_zero": 0.45
+         },
+         "vs_random_median_pct": -1.15,
+         "vs_random_median_atr": -0.39,
+         "baseline_context": {
+          "n": 357763,
+          "median_pct": -0.86,
+          "median_atr": -0.39,
+          "p25_pct": -4.25,
+          "p75_pct": 2.84,
+          "p25_atr": -2.1,
+          "p75_atr": 1.35,
+          "share_above_zero": 0.43
+         },
+         "vs_context_median_pct": -0.87,
+         "vs_context_median_atr": -0.26
+        },
+        {
+         "bars": 20,
+         "n": 177,
+         "median_pct": -2.69,
+         "p25_pct": -8.52,
+         "p75_pct": 3.49,
+         "p10_pct": -13.68,
+         "p90_pct": 9.47,
+         "median_atr": -1.07,
+         "p25_atr": -3.71,
+         "p75_atr": 1.35,
+         "p10_atr": -5.67,
+         "p90_atr": 3.85,
+         "share_above_zero": 0.37,
+         "baseline_random": {
+          "n": 354384,
+          "median_pct": -1.1,
+          "median_atr": -0.48,
+          "p25_pct": -5.57,
+          "p75_pct": 4.31,
+          "p25_atr": -2.53,
+          "p75_atr": 1.75,
+          "share_above_zero": 0.44
+         },
+         "vs_random_median_pct": -1.59,
+         "vs_random_median_atr": -0.59,
+         "baseline_context": {
+          "n": 357118,
+          "median_pct": -2.44,
+          "median_atr": -1.19,
+          "p25_pct": -6.75,
+          "p75_pct": 2.81,
+          "p25_atr": -3.35,
+          "p75_atr": 1.39,
+          "share_above_zero": 0.36
+         },
+         "vs_context_median_pct": -0.25,
+         "vs_context_median_atr": 0.12
+        }
+       ],
+       "line": "Past near matches on these 10 markets: 181. After 10 bars, the median move was -0.7 ATR; random days on the same markets: -0.3 ATR; random days with the first part ticked: -0.4 ATR."
+      },
+      "ladder": [
+       {
+        "parts": 1,
+        "bars": 10,
+        "n": 75,
+        "skipped_overlap": 4,
+        "median_pct": -1.82,
+        "median_atr": -1.02,
+        "p25_atr": -2.62,
+        "p75_atr": 1.99
+       },
+       {
+        "parts": 2,
+        "bars": 10,
+        "n": 32,
+        "skipped_overlap": 8,
+        "median_pct": 0.43,
+        "median_atr": 0.15,
+        "p25_atr": -1.54,
+        "p75_atr": 1.86
+       },
+       {
+        "parts": 3,
+        "bars": 10,
+        "n": 32,
+        "skipped_overlap": 8,
+        "median_pct": 0.43,
+        "median_atr": 0.15,
+        "p25_atr": -1.54,
+        "p75_atr": 1.86
+       }
+      ],
+      "parts": [
+       "squeeze",
+       "break",
+       "volume"
+      ],
+      "any_of": [
+       [
+        "bb_squeeze_recent"
+       ],
+       [
+        "bb_close_below_lower"
+       ],
+       [
+        "volume_high",
+        "obv_falling"
+       ]
+      ]
      }
     }
    }
@@ -1343,7 +2761,219 @@
       "rsi_overbought"
      ],
      "history": {
-      "status": "not_run"
+      "status": "too_few",
+      "kind": "full match",
+      "label": "exploratory, not a tested result",
+      "sample": {
+       "markets": 10,
+       "from": "2022-03-14",
+       "to": "2025-10-29",
+       "matches": 18,
+       "skipped_overlap": 4,
+       "months_with_a_match": 13,
+       "markets_with_a_match": 8,
+       "first_match": "2023-02-23",
+       "last_match": "2025-09-22"
+      },
+      "variants_looked_at": 108,
+      "horizons": [],
+      "line": "Seen 18 times in our sample. Too few to describe.",
+      "near_match": {
+       "status": "shown",
+       "kind": "near match",
+       "label": "exploratory, not a tested result",
+       "sample": {
+        "markets": 10,
+        "from": "2022-03-14",
+        "to": "2025-10-29",
+        "matches": 103,
+        "skipped_overlap": 170,
+        "months_with_a_match": 33,
+        "markets_with_a_match": 10,
+        "first_match": "2022-03-23",
+        "last_match": "2025-10-28"
+       },
+       "variants_looked_at": 108,
+       "horizons": [
+        {
+         "bars": 5,
+         "n": 101,
+         "median_pct": 0.69,
+         "p25_pct": -1.04,
+         "p75_pct": 2.01,
+         "p10_pct": -4.47,
+         "p90_pct": 4.47,
+         "median_atr": 0.37,
+         "p25_atr": -0.54,
+         "p75_atr": 1.24,
+         "p10_atr": -1.85,
+         "p90_atr": 1.8,
+         "share_above_zero": 0.63,
+         "baseline_random": {
+          "n": 204546,
+          "median_pct": 0.78,
+          "median_atr": 0.4,
+          "p25_pct": -1.13,
+          "p75_pct": 2.66,
+          "p25_atr": -0.54,
+          "p75_atr": 1.35,
+          "share_above_zero": 0.61
+         },
+         "vs_random_median_pct": -0.09,
+         "vs_random_median_atr": -0.03,
+         "baseline_context": {
+          "n": 203926,
+          "median_pct": 0.42,
+          "median_atr": 0.24,
+          "p25_pct": -1.24,
+          "p75_pct": 2.02,
+          "p25_atr": -0.64,
+          "p75_atr": 1.11,
+          "share_above_zero": 0.59
+         },
+         "vs_context_median_pct": 0.27,
+         "vs_context_median_atr": 0.13
+        },
+        {
+         "bars": 10,
+         "n": 101,
+         "median_pct": 1.38,
+         "p25_pct": -0.85,
+         "p75_pct": 3.87,
+         "p10_pct": -4.19,
+         "p90_pct": 7.61,
+         "median_atr": 0.79,
+         "p25_atr": -0.54,
+         "p75_atr": 2.12,
+         "p10_atr": -2.02,
+         "p90_atr": 3.34,
+         "share_above_zero": 0.64,
+         "baseline_random": {
+          "n": 203078,
+          "median_pct": 1.45,
+          "median_atr": 0.81,
+          "p25_pct": -1.27,
+          "p75_pct": 4.12,
+          "p25_atr": -0.64,
+          "p75_atr": 2.18,
+          "share_above_zero": 0.65
+         },
+         "vs_random_median_pct": -0.07,
+         "vs_random_median_atr": -0.01,
+         "baseline_context": {
+          "n": 202865,
+          "median_pct": 0.57,
+          "median_atr": 0.36,
+          "p25_pct": -1.5,
+          "p75_pct": 3.28,
+          "p25_atr": -0.8,
+          "p75_atr": 1.75,
+          "share_above_zero": 0.59
+         },
+         "vs_context_median_pct": 0.8,
+         "vs_context_median_atr": 0.44
+        },
+        {
+         "bars": 20,
+         "n": 100,
+         "median_pct": 3.03,
+         "p25_pct": -0.42,
+         "p75_pct": 6.53,
+         "p10_pct": -3.98,
+         "p90_pct": 11.53,
+         "median_atr": 1.91,
+         "p25_atr": -0.26,
+         "p75_atr": 3.36,
+         "p10_atr": -2.25,
+         "p90_atr": 4.55,
+         "share_above_zero": 0.73,
+         "baseline_random": {
+          "n": 200292,
+          "median_pct": 2.92,
+          "median_atr": 1.65,
+          "p25_pct": -0.82,
+          "p75_pct": 6.88,
+          "p25_atr": -0.4,
+          "p75_atr": 3.5,
+          "share_above_zero": 0.71
+         },
+         "vs_random_median_pct": 0.11,
+         "vs_random_median_atr": 0.26,
+         "baseline_context": {
+          "n": 199877,
+          "median_pct": 1.37,
+          "median_atr": 0.89,
+          "p25_pct": -3.47,
+          "p75_pct": 5.22,
+          "p25_atr": -1.86,
+          "p75_atr": 2.94,
+          "share_above_zero": 0.6
+         },
+         "vs_context_median_pct": 1.66,
+         "vs_context_median_atr": 1.02
+        }
+       ],
+       "line": "Past near matches on these 10 markets: 103. After 10 bars, the median move was +0.8 ATR; random days on the same markets: +0.8 ATR; random days with the first part ticked: +0.4 ATR."
+      },
+      "ladder": [
+       {
+        "parts": 1,
+        "bars": 10,
+        "n": 218,
+        "skipped_overlap": 369,
+        "median_pct": 0.8,
+        "median_atr": 0.41,
+        "p25_atr": -0.94,
+        "p75_atr": 1.94
+       },
+       {
+        "parts": 2,
+        "bars": 10,
+        "n": 124,
+        "skipped_overlap": 202,
+        "median_pct": 0.75,
+        "median_atr": 0.36,
+        "p25_atr": -0.93,
+        "p75_atr": 1.7
+       },
+       {
+        "parts": 3,
+        "bars": 10,
+        "n": 63,
+        "skipped_overlap": 112,
+        "median_pct": 0.84,
+        "median_atr": 0.59,
+        "p25_atr": -0.58,
+        "p75_atr": 2.14
+       },
+       {
+        "parts": 4,
+        "bars": 10,
+        "n": 18,
+        "skipped_overlap": 4,
+        "status": "too_few"
+       }
+      ],
+      "parts": [
+       "break",
+       "trend",
+       "strength",
+       "volume"
+      ],
+      "any_of": [
+       [
+        "donchian_high_break"
+       ],
+       [
+        "trend_up_ma"
+       ],
+       [
+        "adx_trending"
+       ],
+       [
+        "volume_high"
+       ]
+      ]
      }
     },
     "short": {
@@ -1385,7 +3015,216 @@
       "rsi_oversold"
      ],
      "history": {
-      "status": "not_run"
+      "status": "too_few",
+      "kind": "full match",
+      "label": "exploratory, not a tested result",
+      "sample": {
+       "markets": 10,
+       "from": "2022-03-14",
+       "to": "2025-10-29",
+       "matches": 12,
+       "skipped_overlap": 5,
+       "months_with_a_match": 8,
+       "markets_with_a_match": 8,
+       "first_match": "2022-04-27",
+       "last_match": "2025-04-04"
+      },
+      "variants_looked_at": 108,
+      "horizons": [],
+      "line": "Seen 12 times in our sample. Too few to describe.",
+      "near_match": {
+       "status": "shown",
+       "kind": "near match",
+       "label": "exploratory, not a tested result",
+       "sample": {
+        "markets": 10,
+        "from": "2022-03-14",
+        "to": "2025-10-29",
+        "matches": 57,
+        "skipped_overlap": 42,
+        "months_with_a_match": 23,
+        "markets_with_a_match": 10,
+        "first_match": "2022-04-13",
+        "last_match": "2025-10-10"
+       },
+       "variants_looked_at": 108,
+       "horizons": [
+        {
+         "bars": 5,
+         "n": 57,
+         "median_pct": -1.53,
+         "p25_pct": -4.06,
+         "p75_pct": 0.5,
+         "p10_pct": -8.42,
+         "p90_pct": 4.03,
+         "median_atr": -0.56,
+         "p25_atr": -1.21,
+         "p75_atr": 0.2,
+         "p10_atr": -2.01,
+         "p90_atr": 1.11,
+         "share_above_zero": 0.33,
+         "baseline_random": {
+          "n": 113522,
+          "median_pct": -0.04,
+          "median_atr": -0.02,
+          "p25_pct": -2.71,
+          "p75_pct": 2.76,
+          "p25_atr": -1.02,
+          "p75_atr": 1.06,
+          "share_above_zero": 0.49
+         },
+         "vs_random_median_pct": -1.48,
+         "vs_random_median_atr": -0.54,
+         "baseline_context": {
+          "n": 114000,
+          "median_pct": -1.36,
+          "median_atr": -0.57,
+          "p25_pct": -4.98,
+          "p75_pct": 1.16,
+          "p25_atr": -1.6,
+          "p75_atr": 0.32,
+          "share_above_zero": 0.37
+         },
+         "vs_context_median_pct": -0.17,
+         "vs_context_median_atr": 0.0
+        },
+        {
+         "bars": 10,
+         "n": 57,
+         "median_pct": -2.2,
+         "p25_pct": -5.25,
+         "p75_pct": 3.94,
+         "p10_pct": -9.71,
+         "p90_pct": 6.33,
+         "median_atr": -0.69,
+         "p25_atr": -1.87,
+         "p75_atr": 0.81,
+         "p10_atr": -2.79,
+         "p90_atr": 2.1,
+         "share_above_zero": 0.33,
+         "baseline_random": {
+          "n": 113018,
+          "median_pct": -0.13,
+          "median_atr": -0.04,
+          "p25_pct": -4.0,
+          "p75_pct": 4.22,
+          "p25_atr": -1.37,
+          "p75_atr": 1.56,
+          "share_above_zero": 0.49
+         },
+         "vs_random_median_pct": -2.08,
+         "vs_random_median_atr": -0.65,
+         "baseline_context": {
+          "n": 114000,
+          "median_pct": -2.51,
+          "median_atr": -0.76,
+          "p25_pct": -5.88,
+          "p75_pct": 2.13,
+          "p25_atr": -1.84,
+          "p75_atr": 0.64,
+          "share_above_zero": 0.31
+         },
+         "vs_context_median_pct": 0.31,
+         "vs_context_median_atr": 0.07
+        },
+        {
+         "bars": 20,
+         "n": 56,
+         "median_pct": -3.56,
+         "p25_pct": -8.78,
+         "p75_pct": 3.65,
+         "p10_pct": -14.18,
+         "p90_pct": 8.61,
+         "median_atr": -1.11,
+         "p25_atr": -2.81,
+         "p75_atr": 1.05,
+         "p10_atr": -3.91,
+         "p90_atr": 2.51,
+         "share_above_zero": 0.32,
+         "baseline_random": {
+          "n": 112098,
+          "median_pct": 0.28,
+          "median_atr": 0.09,
+          "p25_pct": -5.21,
+          "p75_pct": 6.01,
+          "p25_atr": -1.92,
+          "p75_atr": 2.11,
+          "share_above_zero": 0.51
+         },
+         "vs_random_median_pct": -3.84,
+         "vs_random_median_atr": -1.21,
+         "baseline_context": {
+          "n": 112000,
+          "median_pct": -3.31,
+          "median_atr": -1.13,
+          "p25_pct": -10.98,
+          "p75_pct": 1.69,
+          "p25_atr": -3.15,
+          "p75_atr": 0.5,
+          "share_above_zero": 0.33
+         },
+         "vs_context_median_pct": -0.25,
+         "vs_context_median_atr": 0.01
+        }
+       ],
+       "line": "Past near matches on these 10 markets: 57. After 10 bars, the median move was -0.7 ATR; random days on the same markets: -0.0 ATR; random days with the first part ticked: -0.8 ATR."
+      },
+      "ladder": [
+       {
+        "parts": 1,
+        "bars": 10,
+        "n": 153,
+        "skipped_overlap": 160,
+        "median_pct": -0.74,
+        "median_atr": -0.32,
+        "p25_atr": -1.82,
+        "p75_atr": 1.1
+       },
+       {
+        "parts": 2,
+        "bars": 10,
+        "n": 38,
+        "skipped_overlap": 44,
+        "median_pct": -1.03,
+        "median_atr": -0.36,
+        "p25_atr": -1.45,
+        "p75_atr": 0.64
+       },
+       {
+        "parts": 3,
+        "bars": 10,
+        "n": 22,
+        "skipped_overlap": 21,
+        "status": "too_few"
+       },
+       {
+        "parts": 4,
+        "bars": 10,
+        "n": 12,
+        "skipped_overlap": 5,
+        "status": "too_few"
+       }
+      ],
+      "parts": [
+       "break",
+       "trend",
+       "strength",
+       "volume"
+      ],
+      "any_of": [
+       [
+        "donchian_low_break"
+       ],
+       [
+        "trend_down_ma"
+       ],
+       [
+        "adx_trending"
+       ],
+       [
+        "volume_high"
+       ]
+      ]
      }
     }
    }
@@ -1431,7 +3270,202 @@
       "trend_down_ma"
      ],
      "history": {
-      "status": "not_run"
+      "status": "too_few",
+      "kind": "full match",
+      "label": "exploratory, not a tested result",
+      "sample": {
+       "markets": 10,
+       "from": "2022-03-14",
+       "to": "2025-10-29",
+       "matches": 10,
+       "skipped_overlap": 0,
+       "months_with_a_match": 9,
+       "markets_with_a_match": 5,
+       "first_match": "2023-06-06",
+       "last_match": "2025-10-28"
+      },
+      "variants_looked_at": 108,
+      "horizons": [],
+      "line": "Seen 10 times in our sample. Too few to describe.",
+      "near_match": {
+       "status": "shown",
+       "kind": "near match",
+       "label": "exploratory, not a tested result",
+       "sample": {
+        "markets": 10,
+        "from": "2022-03-14",
+        "to": "2025-10-29",
+        "matches": 45,
+        "skipped_overlap": 7,
+        "months_with_a_match": 28,
+        "markets_with_a_match": 10,
+        "first_match": "2022-03-18",
+        "last_match": "2025-09-25"
+       },
+       "variants_looked_at": 108,
+       "horizons": [
+        {
+         "bars": 5,
+         "n": 45,
+         "median_pct": 1.06,
+         "p25_pct": -1.46,
+         "p75_pct": 2.29,
+         "p10_pct": -3.46,
+         "p90_pct": 3.39,
+         "median_atr": 0.55,
+         "p25_atr": -0.61,
+         "p75_atr": 1.31,
+         "p10_atr": -1.65,
+         "p90_atr": 1.63,
+         "share_above_zero": 0.6,
+         "baseline_random": {
+          "n": 90000,
+          "median_pct": 0.31,
+          "median_atr": 0.15,
+          "p25_pct": -1.76,
+          "p75_pct": 2.36,
+          "p25_atr": -0.9,
+          "p75_atr": 1.17,
+          "share_above_zero": 0.54
+         },
+         "vs_random_median_pct": 0.75,
+         "vs_random_median_atr": 0.4,
+         "baseline_context": {
+          "n": 90000,
+          "median_pct": 0.2,
+          "median_atr": 0.16,
+          "p25_pct": -1.68,
+          "p75_pct": 2.05,
+          "p25_atr": -0.86,
+          "p75_atr": 1.08,
+          "share_above_zero": 0.52
+         },
+         "vs_context_median_pct": 0.86,
+         "vs_context_median_atr": 0.39
+        },
+        {
+         "bars": 10,
+         "n": 45,
+         "median_pct": 0.89,
+         "p25_pct": -1.11,
+         "p75_pct": 3.01,
+         "p10_pct": -3.17,
+         "p90_pct": 5.45,
+         "median_atr": 0.47,
+         "p25_atr": -0.39,
+         "p75_atr": 1.29,
+         "p10_atr": -1.67,
+         "p90_atr": 2.48,
+         "share_above_zero": 0.69,
+         "baseline_random": {
+          "n": 90000,
+          "median_pct": 0.75,
+          "median_atr": 0.38,
+          "p25_pct": -2.52,
+          "p75_pct": 3.61,
+          "p25_atr": -1.16,
+          "p75_atr": 1.79,
+          "share_above_zero": 0.57
+         },
+         "vs_random_median_pct": 0.13,
+         "vs_random_median_atr": 0.09,
+         "baseline_context": {
+          "n": 90000,
+          "median_pct": 0.34,
+          "median_atr": 0.17,
+          "p25_pct": -2.52,
+          "p75_pct": 2.65,
+          "p25_atr": -1.19,
+          "p75_atr": 1.29,
+          "share_above_zero": 0.54
+         },
+         "vs_context_median_pct": 0.55,
+         "vs_context_median_atr": 0.3
+        },
+        {
+         "bars": 20,
+         "n": 45,
+         "median_pct": 1.75,
+         "p25_pct": -1.1,
+         "p75_pct": 4.85,
+         "p10_pct": -5.72,
+         "p90_pct": 7.79,
+         "median_atr": 0.94,
+         "p25_atr": -0.53,
+         "p75_atr": 2.46,
+         "p10_atr": -2.62,
+         "p90_atr": 3.8,
+         "share_above_zero": 0.67,
+         "baseline_random": {
+          "n": 90000,
+          "median_pct": 1.61,
+          "median_atr": 0.84,
+          "p25_pct": -3.11,
+          "p75_pct": 5.51,
+          "p25_atr": -1.6,
+          "p75_atr": 2.58,
+          "share_above_zero": 0.6
+         },
+         "vs_random_median_pct": 0.13,
+         "vs_random_median_atr": 0.1,
+         "baseline_context": {
+          "n": 90000,
+          "median_pct": 1.07,
+          "median_atr": 0.49,
+          "p25_pct": -2.52,
+          "p75_pct": 4.38,
+          "p25_atr": -1.34,
+          "p75_atr": 2.26,
+          "share_above_zero": 0.59
+         },
+         "vs_context_median_pct": 0.68,
+         "vs_context_median_atr": 0.45
+        }
+       ],
+       "line": "Past near matches on these 10 markets: 45. After 10 bars, the median move was +0.5 ATR; random days on the same markets: +0.4 ATR; random days with the first part ticked: +0.2 ATR."
+      },
+      "ladder": [
+       {
+        "parts": 1,
+        "bars": 10,
+        "n": 52,
+        "skipped_overlap": 4,
+        "median_pct": 0.69,
+        "median_atr": 0.41,
+        "p25_atr": -0.7,
+        "p75_atr": 1.36
+       },
+       {
+        "parts": 2,
+        "bars": 10,
+        "n": 9,
+        "skipped_overlap": 0,
+        "status": "too_few"
+       },
+       {
+        "parts": 3,
+        "bars": 10,
+        "n": 9,
+        "skipped_overlap": 0,
+        "status": "too_few"
+       }
+      ],
+      "parts": [
+       "pattern",
+       "volume",
+       "obv"
+      ],
+      "any_of": [
+       [
+        "pattern_break_up"
+       ],
+       [
+        "break_volume_up"
+       ],
+       [
+        "obv_rising"
+       ]
+      ]
      }
     },
     "short": {
@@ -1466,7 +3500,202 @@
       "trend_up_ma"
      ],
      "history": {
-      "status": "not_run"
+      "status": "too_few",
+      "kind": "full match",
+      "label": "exploratory, not a tested result",
+      "sample": {
+       "markets": 10,
+       "from": "2022-03-14",
+       "to": "2025-10-29",
+       "matches": 17,
+       "skipped_overlap": 2,
+       "months_with_a_match": 10,
+       "markets_with_a_match": 7,
+       "first_match": "2022-04-22",
+       "last_match": "2025-04-03"
+      },
+      "variants_looked_at": 108,
+      "horizons": [],
+      "line": "Seen 17 times in our sample. Too few to describe.",
+      "near_match": {
+       "status": "shown",
+       "kind": "near match",
+       "label": "exploratory, not a tested result",
+       "sample": {
+        "markets": 10,
+        "from": "2022-03-14",
+        "to": "2025-10-29",
+        "matches": 51,
+        "skipped_overlap": 7,
+        "months_with_a_match": 30,
+        "markets_with_a_match": 10,
+        "first_match": "2022-03-14",
+        "last_match": "2025-10-22"
+       },
+       "variants_looked_at": 108,
+       "horizons": [
+        {
+         "bars": 5,
+         "n": 51,
+         "median_pct": -0.45,
+         "p25_pct": -3.9,
+         "p75_pct": 1.45,
+         "p10_pct": -5.87,
+         "p90_pct": 3.47,
+         "median_atr": -0.22,
+         "p25_atr": -2.04,
+         "p75_atr": 0.65,
+         "p10_atr": -2.38,
+         "p90_atr": 1.71,
+         "share_above_zero": 0.39,
+         "baseline_random": {
+          "n": 101049,
+          "median_pct": -0.22,
+          "median_atr": -0.11,
+          "p25_pct": -2.25,
+          "p75_pct": 1.76,
+          "p25_atr": -1.12,
+          "p75_atr": 0.93,
+          "share_above_zero": 0.46
+         },
+         "vs_random_median_pct": -0.23,
+         "vs_random_median_atr": -0.11,
+         "baseline_context": {
+          "n": 100433,
+          "median_pct": -1.1,
+          "median_atr": -0.57,
+          "p25_pct": -3.03,
+          "p75_pct": 0.56,
+          "p25_atr": -1.47,
+          "p75_atr": 0.29,
+          "share_above_zero": 0.36
+         },
+         "vs_context_median_pct": 0.65,
+         "vs_context_median_atr": 0.35
+        },
+        {
+         "bars": 10,
+         "n": 50,
+         "median_pct": -1.85,
+         "p25_pct": -4.22,
+         "p75_pct": 0.08,
+         "p10_pct": -5.91,
+         "p90_pct": 5.62,
+         "median_atr": -0.74,
+         "p25_atr": -2.25,
+         "p75_atr": 0.06,
+         "p10_atr": -3.19,
+         "p90_atr": 2.61,
+         "share_above_zero": 0.26,
+         "baseline_random": {
+          "n": 100094,
+          "median_pct": -0.43,
+          "median_atr": -0.22,
+          "p25_pct": -3.15,
+          "p75_pct": 2.45,
+          "p25_atr": -1.62,
+          "p75_atr": 1.22,
+          "share_above_zero": 0.46
+         },
+         "vs_random_median_pct": -1.42,
+         "vs_random_median_atr": -0.52,
+         "baseline_context": {
+          "n": 99573,
+          "median_pct": -1.59,
+          "median_atr": -0.73,
+          "p25_pct": -3.86,
+          "p75_pct": 0.56,
+          "p25_atr": -1.88,
+          "p75_atr": 0.3,
+          "share_above_zero": 0.31
+         },
+         "vs_context_median_pct": -0.26,
+         "vs_context_median_atr": -0.01
+        },
+        {
+         "bars": 20,
+         "n": 49,
+         "median_pct": -3.45,
+         "p25_pct": -7.06,
+         "p75_pct": 2.03,
+         "p10_pct": -12.27,
+         "p90_pct": 6.32,
+         "median_atr": -1.73,
+         "p25_atr": -3.38,
+         "p75_atr": 0.91,
+         "p10_atr": -5.21,
+         "p90_atr": 2.81,
+         "share_above_zero": 0.33,
+         "baseline_random": {
+          "n": 98169,
+          "median_pct": -0.93,
+          "median_atr": -0.49,
+          "p25_pct": -5.04,
+          "p75_pct": 3.49,
+          "p25_atr": -2.4,
+          "p75_atr": 1.73,
+          "share_above_zero": 0.44
+         },
+         "vs_random_median_pct": -2.52,
+         "vs_random_median_atr": -1.24,
+         "baseline_context": {
+          "n": 98000,
+          "median_pct": -3.54,
+          "median_atr": -1.69,
+          "p25_pct": -6.88,
+          "p75_pct": 1.86,
+          "p25_atr": -3.5,
+          "p75_atr": 0.89,
+          "share_above_zero": 0.32
+         },
+         "vs_context_median_pct": 0.09,
+         "vs_context_median_atr": -0.04
+        }
+       ],
+       "line": "Past near matches on these 10 markets: 51. After 10 bars, the median move was -0.7 ATR; random days on the same markets: -0.2 ATR; random days with the first part ticked: -0.7 ATR."
+      },
+      "ladder": [
+       {
+        "parts": 1,
+        "bars": 10,
+        "n": 64,
+        "skipped_overlap": 4,
+        "median_pct": -2.38,
+        "median_atr": -1.35,
+        "p25_atr": -2.85,
+        "p75_atr": -0.02
+       },
+       {
+        "parts": 2,
+        "bars": 10,
+        "n": 19,
+        "skipped_overlap": 0,
+        "status": "too_few"
+       },
+       {
+        "parts": 3,
+        "bars": 10,
+        "n": 17,
+        "skipped_overlap": 2,
+        "status": "too_few"
+       }
+      ],
+      "parts": [
+       "pattern",
+       "volume",
+       "obv"
+      ],
+      "any_of": [
+       [
+        "pattern_break_down"
+       ],
+       [
+        "break_volume_down"
+       ],
+       [
+        "obv_falling"
+       ]
+      ]
      }
     }
    }
@@ -1527,7 +3756,354 @@
       "candle_confirmed_down"
      ],
      "history": {
-      "status": "not_run"
+      "status": "shown",
+      "kind": "full match",
+      "label": "exploratory, not a tested result",
+      "sample": {
+       "markets": 10,
+       "from": "2022-03-14",
+       "to": "2025-10-29",
+       "matches": 81,
+       "skipped_overlap": 42,
+       "months_with_a_match": 29,
+       "markets_with_a_match": 10,
+       "first_match": "2022-03-14",
+       "last_match": "2025-10-23"
+      },
+      "variants_looked_at": 108,
+      "horizons": [
+       {
+        "bars": 5,
+        "n": 80,
+        "median_pct": 0.51,
+        "p25_pct": -1.35,
+        "p75_pct": 1.68,
+        "p10_pct": -3.41,
+        "p90_pct": 3.25,
+        "median_atr": 0.32,
+        "p25_atr": -0.9,
+        "p75_atr": 0.98,
+        "p10_atr": -1.59,
+        "p90_atr": 1.58,
+        "share_above_zero": 0.57,
+        "baseline_random": {
+         "n": 161515,
+         "median_pct": 0.76,
+         "median_atr": 0.43,
+         "p25_pct": -1.06,
+         "p75_pct": 2.51,
+         "p25_atr": -0.58,
+         "p75_atr": 1.33,
+         "share_above_zero": 0.62
+        },
+        "vs_random_median_pct": -0.25,
+        "vs_random_median_atr": -0.11,
+        "baseline_context": {
+         "n": 161537,
+         "median_pct": 0.58,
+         "median_atr": 0.34,
+         "p25_pct": -1.24,
+         "p75_pct": 2.23,
+         "p25_atr": -0.7,
+         "p75_atr": 1.27,
+         "share_above_zero": 0.59
+        },
+        "vs_context_median_pct": -0.07,
+        "vs_context_median_atr": -0.02
+       },
+       {
+        "bars": 10,
+        "n": 80,
+        "median_pct": 0.54,
+        "p25_pct": -1.58,
+        "p75_pct": 2.91,
+        "p10_pct": -5.05,
+        "p90_pct": 5.33,
+        "median_atr": 0.5,
+        "p25_atr": -0.84,
+        "p75_atr": 1.63,
+        "p10_atr": -3.05,
+        "p90_atr": 2.26,
+        "share_above_zero": 0.61,
+        "baseline_random": {
+         "n": 161033,
+         "median_pct": 1.43,
+         "median_atr": 0.82,
+         "p25_pct": -1.02,
+         "p75_pct": 3.86,
+         "p25_atr": -0.57,
+         "p75_atr": 2.13,
+         "share_above_zero": 0.67
+        },
+        "vs_random_median_pct": -0.89,
+        "vs_random_median_atr": -0.32,
+        "baseline_context": {
+         "n": 161039,
+         "median_pct": 1.16,
+         "median_atr": 0.7,
+         "p25_pct": -1.53,
+         "p75_pct": 3.54,
+         "p25_atr": -0.83,
+         "p75_atr": 2.08,
+         "share_above_zero": 0.63
+        },
+        "vs_context_median_pct": -0.61,
+        "vs_context_median_atr": -0.21
+       },
+       {
+        "bars": 20,
+        "n": 80,
+        "median_pct": 1.74,
+        "p25_pct": -2.52,
+        "p75_pct": 4.2,
+        "p10_pct": -6.37,
+        "p90_pct": 9.61,
+        "median_atr": 1.01,
+        "p25_atr": -1.45,
+        "p75_atr": 2.7,
+        "p10_atr": -3.83,
+        "p90_atr": 4.68,
+        "share_above_zero": 0.61,
+        "baseline_random": {
+         "n": 160101,
+         "median_pct": 2.89,
+         "median_atr": 1.68,
+         "p25_pct": -0.72,
+         "p75_pct": 6.57,
+         "p25_atr": -0.34,
+         "p75_atr": 3.49,
+         "share_above_zero": 0.71
+        },
+        "vs_random_median_pct": -1.15,
+        "vs_random_median_atr": -0.67,
+        "baseline_context": {
+         "n": 160098,
+         "median_pct": 2.46,
+         "median_atr": 1.48,
+         "p25_pct": -1.38,
+         "p75_pct": 5.61,
+         "p25_atr": -0.76,
+         "p75_atr": 3.27,
+         "share_above_zero": 0.68
+        },
+        "vs_context_median_pct": -0.72,
+        "vs_context_median_atr": -0.47
+       }
+      ],
+      "line": "Past full matches on these 10 markets: 81. After 10 bars, the median move was +0.5 ATR; random days on the same markets: +0.8 ATR; random days with the first part ticked: +0.7 ATR.",
+      "near_match": {
+       "status": "shown",
+       "kind": "near match",
+       "label": "exploratory, not a tested result",
+       "sample": {
+        "markets": 10,
+        "from": "2022-03-14",
+        "to": "2025-10-29",
+        "matches": 204,
+        "skipped_overlap": 213,
+        "months_with_a_match": 40,
+        "markets_with_a_match": 10,
+        "first_match": "2022-03-21",
+        "last_match": "2025-10-29"
+       },
+       "variants_looked_at": 108,
+       "horizons": [
+        {
+         "bars": 5,
+         "n": 198,
+         "median_pct": 0.37,
+         "p25_pct": -1.54,
+         "p75_pct": 1.74,
+         "p10_pct": -3.38,
+         "p90_pct": 4.16,
+         "median_atr": 0.16,
+         "p25_atr": -0.76,
+         "p75_atr": 1.15,
+         "p10_atr": -1.74,
+         "p90_atr": 1.87,
+         "share_above_zero": 0.57,
+         "baseline_random": {
+          "n": 404253,
+          "median_pct": 0.67,
+          "median_atr": 0.34,
+          "p25_pct": -1.41,
+          "p75_pct": 2.61,
+          "p25_atr": -0.71,
+          "p75_atr": 1.29,
+          "share_above_zero": 0.59
+         },
+         "vs_random_median_pct": -0.3,
+         "vs_random_median_atr": -0.18,
+         "baseline_context": {
+          "n": 404122,
+          "median_pct": 0.41,
+          "median_atr": 0.22,
+          "p25_pct": -1.58,
+          "p75_pct": 2.15,
+          "p25_atr": -0.83,
+          "p75_atr": 1.19,
+          "share_above_zero": 0.56
+         },
+         "vs_context_median_pct": -0.04,
+         "vs_context_median_atr": -0.06
+        },
+        {
+         "bars": 10,
+         "n": 197,
+         "median_pct": 0.78,
+         "p25_pct": -2.19,
+         "p75_pct": 3.08,
+         "p10_pct": -6.15,
+         "p90_pct": 7.17,
+         "median_atr": 0.45,
+         "p25_atr": -1.1,
+         "p75_atr": 1.67,
+         "p10_atr": -2.75,
+         "p90_atr": 3.05,
+         "share_above_zero": 0.57,
+         "baseline_random": {
+          "n": 400396,
+          "median_pct": 1.24,
+          "median_atr": 0.66,
+          "p25_pct": -1.75,
+          "p75_pct": 4.05,
+          "p25_atr": -0.85,
+          "p75_atr": 2.03,
+          "share_above_zero": 0.62
+         },
+         "vs_random_median_pct": -0.46,
+         "vs_random_median_atr": -0.2,
+         "baseline_context": {
+          "n": 400166,
+          "median_pct": 0.87,
+          "median_atr": 0.49,
+          "p25_pct": -2.18,
+          "p75_pct": 3.44,
+          "p25_atr": -1.12,
+          "p75_atr": 1.93,
+          "share_above_zero": 0.59
+         },
+         "vs_context_median_pct": -0.09,
+         "vs_context_median_atr": -0.04
+        },
+        {
+         "bars": 20,
+         "n": 196,
+         "median_pct": 1.21,
+         "p25_pct": -4.74,
+         "p75_pct": 4.77,
+         "p10_pct": -8.39,
+         "p90_pct": 9.12,
+         "median_atr": 0.66,
+         "p25_atr": -2.01,
+         "p75_atr": 2.83,
+         "p10_atr": -3.88,
+         "p90_atr": 4.84,
+         "share_above_zero": 0.57,
+         "baseline_random": {
+          "n": 392735,
+          "median_pct": 2.28,
+          "median_atr": 1.2,
+          "p25_pct": -2.29,
+          "p75_pct": 6.31,
+          "p25_atr": -1.08,
+          "p75_atr": 3.23,
+          "share_above_zero": 0.65
+         },
+         "vs_random_median_pct": -1.07,
+         "vs_random_median_atr": -0.53,
+         "baseline_context": {
+          "n": 391531,
+          "median_pct": 1.96,
+          "median_atr": 1.06,
+          "p25_pct": -2.62,
+          "p75_pct": 5.04,
+          "p25_atr": -1.3,
+          "p75_atr": 2.96,
+          "share_above_zero": 0.64
+         },
+         "vs_context_median_pct": -0.75,
+         "vs_context_median_atr": -0.4
+        }
+       ],
+       "line": "Past near matches on these 10 markets: 204. After 10 bars, the median move was +0.5 ATR; random days on the same markets: +0.7 ATR; random days with the first part ticked: +0.5 ATR."
+      },
+      "ladder": [
+       {
+        "parts": 1,
+        "bars": 10,
+        "n": 66,
+        "skipped_overlap": 16,
+        "median_pct": 1.12,
+        "median_atr": 0.56,
+        "p25_atr": -1.46,
+        "p75_atr": 1.63
+       },
+       {
+        "parts": 2,
+        "bars": 10,
+        "n": 125,
+        "skipped_overlap": 95,
+        "median_pct": 0.78,
+        "median_atr": 0.46,
+        "p25_atr": -1.04,
+        "p75_atr": 1.66
+       },
+       {
+        "parts": 3,
+        "bars": 10,
+        "n": 78,
+        "skipped_overlap": 16,
+        "median_pct": 0.32,
+        "median_atr": 0.23,
+        "p25_atr": -1.96,
+        "p75_atr": 1.61
+       },
+       {
+        "parts": 4,
+        "bars": 10,
+        "n": 79,
+        "skipped_overlap": 33,
+        "median_pct": 0.55,
+        "median_atr": 0.45,
+        "p25_atr": -0.86,
+        "p75_atr": 1.56
+       },
+       {
+        "parts": 5,
+        "bars": 10,
+        "n": 80,
+        "skipped_overlap": 42,
+        "median_pct": 0.54,
+        "median_atr": 0.5,
+        "p25_atr": -0.84,
+        "p75_atr": 1.63
+       }
+      ],
+      "parts": [
+       "ma",
+       "dm",
+       "strength",
+       "momentum",
+       "volume"
+      ],
+      "any_of": [
+       [
+        "trend_up_ma"
+       ],
+       [
+        "di_up"
+       ],
+       [
+        "adx_trending"
+       ],
+       [
+        "macd_above_trigger"
+       ],
+       [
+        "obv_rising"
+       ]
+      ]
      }
     },
     "short": {
@@ -1576,7 +4152,354 @@
       "candle_confirmed_up"
      ],
      "history": {
-      "status": "not_run"
+      "status": "shown",
+      "kind": "full match",
+      "label": "exploratory, not a tested result",
+      "sample": {
+       "markets": 10,
+       "from": "2022-03-14",
+       "to": "2025-10-29",
+       "matches": 31,
+       "skipped_overlap": 15,
+       "months_with_a_match": 12,
+       "markets_with_a_match": 10,
+       "first_match": "2022-03-14",
+       "last_match": "2025-04-22"
+      },
+      "variants_looked_at": 108,
+      "horizons": [
+       {
+        "bars": 5,
+        "n": 31,
+        "median_pct": -0.84,
+        "p25_pct": -3.58,
+        "p75_pct": 0.56,
+        "p10_pct": -5.97,
+        "p90_pct": 8.44,
+        "median_atr": -0.28,
+        "p25_atr": -0.92,
+        "p75_atr": 0.18,
+        "p10_atr": -1.41,
+        "p90_atr": 1.28,
+        "share_above_zero": 0.32,
+        "baseline_random": {
+         "n": 62000,
+         "median_pct": -0.14,
+         "median_atr": -0.04,
+         "p25_pct": -3.02,
+         "p75_pct": 3.26,
+         "p25_atr": -1.0,
+         "p75_atr": 1.1,
+         "share_above_zero": 0.48
+        },
+        "vs_random_median_pct": -0.7,
+        "vs_random_median_atr": -0.23,
+        "baseline_context": {
+         "n": 62000,
+         "median_pct": -0.61,
+         "median_atr": -0.19,
+         "p25_pct": -3.73,
+         "p75_pct": 2.64,
+         "p25_atr": -1.15,
+         "p75_atr": 0.86,
+         "share_above_zero": 0.44
+        },
+        "vs_context_median_pct": -0.22,
+        "vs_context_median_atr": -0.09
+       },
+       {
+        "bars": 10,
+        "n": 31,
+        "median_pct": -1.82,
+        "p25_pct": -5.0,
+        "p75_pct": 4.02,
+        "p10_pct": -6.9,
+        "p90_pct": 10.92,
+        "median_atr": -0.6,
+        "p25_atr": -1.34,
+        "p75_atr": 1.25,
+        "p10_atr": -1.84,
+        "p90_atr": 1.9,
+        "share_above_zero": 0.39,
+        "baseline_random": {
+         "n": 62000,
+         "median_pct": -0.18,
+         "median_atr": -0.05,
+         "p25_pct": -4.39,
+         "p75_pct": 5.14,
+         "p25_atr": -1.32,
+         "p75_atr": 1.77,
+         "share_above_zero": 0.49
+        },
+        "vs_random_median_pct": -1.64,
+        "vs_random_median_atr": -0.55,
+        "baseline_context": {
+         "n": 62000,
+         "median_pct": -1.33,
+         "median_atr": -0.35,
+         "p25_pct": -5.04,
+         "p75_pct": 4.28,
+         "p25_atr": -1.58,
+         "p75_atr": 1.3,
+         "share_above_zero": 0.43
+        },
+        "vs_context_median_pct": -0.49,
+        "vs_context_median_atr": -0.25
+       },
+       {
+        "bars": 20,
+        "n": 31,
+        "median_pct": -2.95,
+        "p25_pct": -7.08,
+        "p75_pct": 4.72,
+        "p10_pct": -11.41,
+        "p90_pct": 8.76,
+        "median_atr": -0.93,
+        "p25_atr": -1.48,
+        "p75_atr": 1.04,
+        "p10_atr": -3.58,
+        "p90_atr": 2.63,
+        "share_above_zero": 0.35,
+        "baseline_random": {
+         "n": 62000,
+         "median_pct": 1.54,
+         "median_atr": 0.45,
+         "p25_pct": -5.25,
+         "p75_pct": 8.09,
+         "p25_atr": -1.93,
+         "p75_atr": 2.55,
+         "share_above_zero": 0.55
+        },
+        "vs_random_median_pct": -4.49,
+        "vs_random_median_atr": -1.38,
+        "baseline_context": {
+         "n": 62000,
+         "median_pct": -0.53,
+         "median_atr": -0.17,
+         "p25_pct": -7.26,
+         "p75_pct": 6.31,
+         "p25_atr": -2.29,
+         "p75_atr": 1.79,
+         "share_above_zero": 0.47
+        },
+        "vs_context_median_pct": -2.42,
+        "vs_context_median_atr": -0.76
+       }
+      ],
+      "line": "Past full matches on these 10 markets: 31. After 10 bars, the median move was -0.6 ATR; random days on the same markets: -0.1 ATR; random days with the first part ticked: -0.3 ATR.",
+      "near_match": {
+       "status": "shown",
+       "kind": "near match",
+       "label": "exploratory, not a tested result",
+       "sample": {
+        "markets": 10,
+        "from": "2022-03-14",
+        "to": "2025-10-29",
+        "matches": 136,
+        "skipped_overlap": 92,
+        "months_with_a_match": 38,
+        "markets_with_a_match": 10,
+        "first_match": "2022-03-14",
+        "last_match": "2025-10-20"
+       },
+       "variants_looked_at": 108,
+       "horizons": [
+        {
+         "bars": 5,
+         "n": 136,
+         "median_pct": -1.02,
+         "p25_pct": -4.36,
+         "p75_pct": 2.53,
+         "p10_pct": -8.27,
+         "p90_pct": 5.17,
+         "median_atr": -0.48,
+         "p25_atr": -1.42,
+         "p75_atr": 1.1,
+         "p10_atr": -2.34,
+         "p90_atr": 1.83,
+         "share_above_zero": 0.44,
+         "baseline_random": {
+          "n": 270547,
+          "median_pct": -0.13,
+          "median_atr": -0.05,
+          "p25_pct": -2.56,
+          "p75_pct": 2.5,
+          "p25_atr": -1.06,
+          "p75_atr": 1.03,
+          "share_above_zero": 0.48
+         },
+         "vs_random_median_pct": -0.9,
+         "vs_random_median_atr": -0.43,
+         "baseline_context": {
+          "n": 272000,
+          "median_pct": -0.5,
+          "median_atr": -0.17,
+          "p25_pct": -3.63,
+          "p75_pct": 2.42,
+          "p25_atr": -1.13,
+          "p75_atr": 0.82,
+          "share_above_zero": 0.45
+         },
+         "vs_context_median_pct": -0.52,
+         "vs_context_median_atr": -0.31
+        },
+        {
+         "bars": 10,
+         "n": 135,
+         "median_pct": -1.39,
+         "p25_pct": -5.17,
+         "p75_pct": 2.54,
+         "p10_pct": -10.64,
+         "p90_pct": 6.26,
+         "median_atr": -0.46,
+         "p25_atr": -2.03,
+         "p75_atr": 0.99,
+         "p10_atr": -3.21,
+         "p90_atr": 2.63,
+         "share_above_zero": 0.4,
+         "baseline_random": {
+          "n": 269148,
+          "median_pct": -0.05,
+          "median_atr": -0.03,
+          "p25_pct": -3.66,
+          "p75_pct": 3.99,
+          "p25_atr": -1.49,
+          "p75_atr": 1.57,
+          "share_above_zero": 0.5
+         },
+         "vs_random_median_pct": -1.34,
+         "vs_random_median_atr": -0.44,
+         "baseline_context": {
+          "n": 272000,
+          "median_pct": -1.53,
+          "median_atr": -0.48,
+          "p25_pct": -5.47,
+          "p75_pct": 2.94,
+          "p25_atr": -1.76,
+          "p75_atr": 0.9,
+          "share_above_zero": 0.41
+         },
+         "vs_context_median_pct": 0.14,
+         "vs_context_median_atr": 0.01
+        },
+        {
+         "bars": 20,
+         "n": 133,
+         "median_pct": -2.0,
+         "p25_pct": -6.96,
+         "p75_pct": 3.08,
+         "p10_pct": -13.43,
+         "p90_pct": 10.16,
+         "median_atr": -0.58,
+         "p25_atr": -2.68,
+         "p75_atr": 1.04,
+         "p10_atr": -4.47,
+         "p90_atr": 3.2,
+         "share_above_zero": 0.41,
+         "baseline_random": {
+          "n": 266265,
+          "median_pct": 0.21,
+          "median_atr": 0.09,
+          "p25_pct": -4.43,
+          "p75_pct": 6.17,
+          "p25_atr": -1.96,
+          "p75_atr": 2.37,
+          "share_above_zero": 0.51
+         },
+         "vs_random_median_pct": -2.21,
+         "vs_random_median_atr": -0.66,
+         "baseline_context": {
+          "n": 272000,
+          "median_pct": -2.11,
+          "median_atr": -0.75,
+          "p25_pct": -8.79,
+          "p75_pct": 4.07,
+          "p25_atr": -2.87,
+          "p75_atr": 1.24,
+          "share_above_zero": 0.41
+         },
+         "vs_context_median_pct": 0.11,
+         "vs_context_median_atr": 0.17
+        }
+       ],
+       "line": "Past near matches on these 10 markets: 136. After 10 bars, the median move was -0.5 ATR; random days on the same markets: -0.0 ATR; random days with the first part ticked: -0.5 ATR."
+      },
+      "ladder": [
+       {
+        "parts": 1,
+        "bars": 10,
+        "n": 40,
+        "skipped_overlap": 2,
+        "median_pct": 0.54,
+        "median_atr": 0.11,
+        "p25_atr": -0.89,
+        "p75_atr": 1.29
+       },
+       {
+        "parts": 2,
+        "bars": 10,
+        "n": 58,
+        "skipped_overlap": 45,
+        "median_pct": -0.96,
+        "median_atr": -0.28,
+        "p25_atr": -1.22,
+        "p75_atr": 1.34
+       },
+       {
+        "parts": 3,
+        "bars": 10,
+        "n": 33,
+        "skipped_overlap": 5,
+        "median_pct": -0.35,
+        "median_atr": -0.1,
+        "p25_atr": -0.9,
+        "p75_atr": 1.01
+       },
+       {
+        "parts": 4,
+        "bars": 10,
+        "n": 31,
+        "skipped_overlap": 9,
+        "median_pct": -1.01,
+        "median_atr": -0.45,
+        "p25_atr": -1.31,
+        "p75_atr": 1.25
+       },
+       {
+        "parts": 5,
+        "bars": 10,
+        "n": 31,
+        "skipped_overlap": 15,
+        "median_pct": -1.82,
+        "median_atr": -0.6,
+        "p25_atr": -1.34,
+        "p75_atr": 1.25
+       }
+      ],
+      "parts": [
+       "ma",
+       "dm",
+       "strength",
+       "momentum",
+       "volume"
+      ],
+      "any_of": [
+       [
+        "trend_down_ma"
+       ],
+       [
+        "di_down"
+       ],
+       [
+        "adx_trending"
+       ],
+       [
+        "macd_below_trigger"
+       ],
+       [
+        "obv_falling"
+       ]
+      ]
      }
     }
    }
@@ -1629,7 +4552,93 @@
       "trend_down_ma"
      ],
      "history": {
-      "status": "not_run"
+      "status": "too_few",
+      "kind": "full match",
+      "label": "exploratory, not a tested result",
+      "sample": {
+       "markets": 10,
+       "from": "2022-03-14",
+       "to": "2025-10-29",
+       "matches": 3,
+       "skipped_overlap": 0,
+       "months_with_a_match": 3,
+       "markets_with_a_match": 2,
+       "first_match": "2022-10-17",
+       "last_match": "2025-04-02"
+      },
+      "variants_looked_at": 108,
+      "horizons": [],
+      "line": "Seen 3 times in our sample. Too few to describe.",
+      "near_match": {
+       "status": "too_few",
+       "kind": "near match",
+       "label": "exploratory, not a tested result",
+       "sample": {
+        "markets": 10,
+        "from": "2022-03-14",
+        "to": "2025-10-29",
+        "matches": 9,
+        "skipped_overlap": 2,
+        "months_with_a_match": 4,
+        "markets_with_a_match": 6,
+        "first_match": "2022-05-25",
+        "last_match": "2025-04-02"
+       },
+       "variants_looked_at": 108,
+       "horizons": [],
+       "line": "Seen 9 times in our sample. Too few to describe."
+      },
+      "ladder": [
+       {
+        "parts": 1,
+        "bars": 10,
+        "n": 11,
+        "skipped_overlap": 0,
+        "status": "too_few"
+       },
+       {
+        "parts": 2,
+        "bars": 10,
+        "n": 10,
+        "skipped_overlap": 0,
+        "status": "too_few"
+       },
+       {
+        "parts": 3,
+        "bars": 10,
+        "n": 4,
+        "skipped_overlap": 2,
+        "status": "too_few"
+       },
+       {
+        "parts": 4,
+        "bars": 10,
+        "n": 3,
+        "skipped_overlap": 0,
+        "status": "too_few"
+       }
+      ],
+      "parts": [
+       "divergence",
+       "extreme",
+       "level",
+       "turn"
+      ],
+      "any_of": [
+       [
+        "divergence_up"
+       ],
+       [
+        "divergence_rsi_low"
+       ],
+       [
+        "at_support"
+       ],
+       [
+        "macd_hist_rising",
+        "candle_confirmed_up"
+       ]
+      ]
      }
     },
     "short": {
@@ -1671,7 +4680,93 @@
       "trend_up_ma"
      ],
      "history": {
-      "status": "not_run"
+      "status": "too_few",
+      "kind": "full match",
+      "label": "exploratory, not a tested result",
+      "sample": {
+       "markets": 10,
+       "from": "2022-03-14",
+       "to": "2025-10-29",
+       "matches": 1,
+       "skipped_overlap": 0,
+       "months_with_a_match": 1,
+       "markets_with_a_match": 1,
+       "first_match": "2025-09-09",
+       "last_match": "2025-09-09"
+      },
+      "variants_looked_at": 108,
+      "horizons": [],
+      "line": "Seen 1 times in our sample. Too few to describe.",
+      "near_match": {
+       "status": "too_few",
+       "kind": "near match",
+       "label": "exploratory, not a tested result",
+       "sample": {
+        "markets": 10,
+        "from": "2022-03-14",
+        "to": "2025-10-29",
+        "matches": 13,
+        "skipped_overlap": 6,
+        "months_with_a_match": 12,
+        "markets_with_a_match": 5,
+        "first_match": "2022-12-02",
+        "last_match": "2025-09-10"
+       },
+       "variants_looked_at": 108,
+       "horizons": [],
+       "line": "Seen 13 times in our sample. Too few to describe."
+      },
+      "ladder": [
+       {
+        "parts": 1,
+        "bars": 10,
+        "n": 14,
+        "skipped_overlap": 1,
+        "status": "too_few"
+       },
+       {
+        "parts": 2,
+        "bars": 10,
+        "n": 11,
+        "skipped_overlap": 1,
+        "status": "too_few"
+       },
+       {
+        "parts": 3,
+        "bars": 10,
+        "n": 1,
+        "skipped_overlap": 1,
+        "status": "too_few"
+       },
+       {
+        "parts": 4,
+        "bars": 10,
+        "n": 1,
+        "skipped_overlap": 0,
+        "status": "too_few"
+       }
+      ],
+      "parts": [
+       "divergence",
+       "extreme",
+       "level",
+       "turn"
+      ],
+      "any_of": [
+       [
+        "divergence_down"
+       ],
+       [
+        "divergence_rsi_high"
+       ],
+       [
+        "at_resistance"
+       ],
+       [
+        "macd_hist_falling",
+        "candle_confirmed_down"
+       ]
+      ]
      }
     }
    }
@@ -1726,7 +4821,215 @@
       "bb_squeeze_recent"
      ],
      "history": {
-      "status": "not_run"
+      "status": "too_few",
+      "kind": "full match",
+      "label": "exploratory, not a tested result",
+      "sample": {
+       "markets": 10,
+       "from": "2022-03-14",
+       "to": "2025-10-29",
+       "matches": 0,
+       "skipped_overlap": 0,
+       "months_with_a_match": 0,
+       "markets_with_a_match": 0
+      },
+      "variants_looked_at": 108,
+      "horizons": [],
+      "line": "Seen 0 times in our sample. Too few to describe.",
+      "near_match": {
+       "status": "shown",
+       "kind": "near match",
+       "label": "exploratory, not a tested result",
+       "sample": {
+        "markets": 10,
+        "from": "2022-03-14",
+        "to": "2025-10-29",
+        "matches": 30,
+        "skipped_overlap": 10,
+        "months_with_a_match": 18,
+        "markets_with_a_match": 9,
+        "first_match": "2022-04-13",
+        "last_match": "2025-06-17"
+       },
+       "variants_looked_at": 108,
+       "horizons": [
+        {
+         "bars": 5,
+         "n": 30,
+         "median_pct": -0.31,
+         "p25_pct": -2.51,
+         "p75_pct": 0.52,
+         "p10_pct": -3.85,
+         "p90_pct": 2.82,
+         "median_atr": -0.16,
+         "p25_atr": -1.18,
+         "p75_atr": 0.22,
+         "p10_atr": -1.68,
+         "p90_atr": 1.22,
+         "share_above_zero": 0.4,
+         "baseline_random": {
+          "n": 60000,
+          "median_pct": 0.18,
+          "median_atr": 0.08,
+          "p25_pct": -2.2,
+          "p75_pct": 2.7,
+          "p25_atr": -0.89,
+          "p75_atr": 1.17,
+          "share_above_zero": 0.52
+         },
+         "vs_random_median_pct": -0.49,
+         "vs_random_median_atr": -0.23,
+         "baseline_context": {
+          "n": 60000,
+          "median_pct": 0.19,
+          "median_atr": 0.1,
+          "p25_pct": -2.48,
+          "p75_pct": 2.86,
+          "p25_atr": -1.09,
+          "p75_atr": 1.3,
+          "share_above_zero": 0.52
+         },
+         "vs_context_median_pct": -0.5,
+         "vs_context_median_atr": -0.25
+        },
+        {
+         "bars": 10,
+         "n": 30,
+         "median_pct": 0.43,
+         "p25_pct": -1.49,
+         "p75_pct": 3.56,
+         "p10_pct": -6.54,
+         "p90_pct": 8.52,
+         "median_atr": 0.19,
+         "p25_atr": -0.51,
+         "p75_atr": 1.5,
+         "p10_atr": -2.52,
+         "p90_atr": 4.03,
+         "share_above_zero": 0.53,
+         "baseline_random": {
+          "n": 60000,
+          "median_pct": 0.91,
+          "median_atr": 0.35,
+          "p25_pct": -3.18,
+          "p75_pct": 4.05,
+          "p25_atr": -1.33,
+          "p75_atr": 1.62,
+          "share_above_zero": 0.56
+         },
+         "vs_random_median_pct": -0.48,
+         "vs_random_median_atr": -0.17,
+         "baseline_context": {
+          "n": 60000,
+          "median_pct": 0.12,
+          "median_atr": 0.04,
+          "p25_pct": -3.47,
+          "p75_pct": 3.4,
+          "p25_atr": -1.63,
+          "p75_atr": 1.62,
+          "share_above_zero": 0.52
+         },
+         "vs_context_median_pct": 0.3,
+         "vs_context_median_atr": 0.15
+        },
+        {
+         "bars": 20,
+         "n": 30,
+         "median_pct": 0.26,
+         "p25_pct": -5.77,
+         "p75_pct": 6.5,
+         "p10_pct": -9.84,
+         "p90_pct": 12.78,
+         "median_atr": 0.14,
+         "p25_atr": -2.94,
+         "p75_atr": 3.22,
+         "p10_atr": -3.77,
+         "p90_atr": 4.81,
+         "share_above_zero": 0.53,
+         "baseline_random": {
+          "n": 60000,
+          "median_pct": 0.13,
+          "median_atr": 0.05,
+          "p25_pct": -4.57,
+          "p75_pct": 5.83,
+          "p25_atr": -2.03,
+          "p75_atr": 2.29,
+          "share_above_zero": 0.51
+         },
+         "vs_random_median_pct": 0.12,
+         "vs_random_median_atr": 0.09,
+         "baseline_context": {
+          "n": 60000,
+          "median_pct": -0.12,
+          "median_atr": -0.07,
+          "p25_pct": -4.95,
+          "p75_pct": 6.4,
+          "p25_atr": -2.35,
+          "p75_atr": 2.73,
+          "share_above_zero": 0.49
+         },
+         "vs_context_median_pct": 0.38,
+         "vs_context_median_atr": 0.2
+        }
+       ],
+       "line": "Past near matches on these 10 markets: 30. After 10 bars, the median move was +0.2 ATR; random days on the same markets: +0.3 ATR; random days with the first part ticked: +0.0 ATR."
+      },
+      "ladder": [
+       {
+        "parts": 1,
+        "bars": 10,
+        "n": 142,
+        "skipped_overlap": 46,
+        "median_pct": 0.19,
+        "median_atr": 0.07,
+        "p25_atr": -1.65,
+        "p75_atr": 2.06
+       },
+       {
+        "parts": 2,
+        "bars": 10,
+        "n": 31,
+        "skipped_overlap": 22,
+        "median_pct": -0.7,
+        "median_atr": -0.25,
+        "p25_atr": -1.88,
+        "p75_atr": 2.13
+       },
+       {
+        "parts": 3,
+        "bars": 10,
+        "n": 18,
+        "skipped_overlap": 8,
+        "status": "too_few"
+       },
+       {
+        "parts": 4,
+        "bars": 10,
+        "n": 0,
+        "skipped_overlap": 0,
+        "status": "too_few"
+       }
+      ],
+      "parts": [
+       "range",
+       "level",
+       "oscillator",
+       "candle"
+      ],
+      "any_of": [
+       [
+        "adx_no_trend"
+       ],
+       [
+        "at_support"
+       ],
+       [
+        "stoch_oversold",
+        "rsi_oversold"
+       ],
+       [
+        "reversal_candle_up"
+       ]
+      ]
      }
     },
     "short": {
@@ -1769,7 +5072,215 @@
       "bb_squeeze_recent"
      ],
      "history": {
-      "status": "not_run"
+      "status": "too_few",
+      "kind": "full match",
+      "label": "exploratory, not a tested result",
+      "sample": {
+       "markets": 10,
+       "from": "2022-03-14",
+       "to": "2025-10-29",
+       "matches": 0,
+       "skipped_overlap": 0,
+       "months_with_a_match": 0,
+       "markets_with_a_match": 0
+      },
+      "variants_looked_at": 108,
+      "horizons": [],
+      "line": "Seen 0 times in our sample. Too few to describe.",
+      "near_match": {
+       "status": "shown",
+       "kind": "near match",
+       "label": "exploratory, not a tested result",
+       "sample": {
+        "markets": 10,
+        "from": "2022-03-14",
+        "to": "2025-10-29",
+        "matches": 43,
+        "skipped_overlap": 16,
+        "months_with_a_match": 29,
+        "markets_with_a_match": 10,
+        "first_match": "2022-03-22",
+        "last_match": "2025-10-29"
+       },
+       "variants_looked_at": 108,
+       "horizons": [
+        {
+         "bars": 5,
+         "n": 41,
+         "median_pct": 0.19,
+         "p25_pct": -1.22,
+         "p75_pct": 2.05,
+         "p10_pct": -3.48,
+         "p90_pct": 6.04,
+         "median_atr": 0.12,
+         "p25_atr": -0.76,
+         "p75_atr": 0.84,
+         "p10_atr": -1.99,
+         "p90_atr": 1.91,
+         "share_above_zero": 0.51,
+         "baseline_random": {
+          "n": 85050,
+          "median_pct": -0.62,
+          "median_atr": -0.32,
+          "p25_pct": -2.55,
+          "p75_pct": 1.57,
+          "p25_atr": -1.24,
+          "p75_atr": 0.73,
+          "share_above_zero": 0.41
+         },
+         "vs_random_median_pct": 0.81,
+         "vs_random_median_atr": 0.44,
+         "baseline_context": {
+          "n": 84985,
+          "median_pct": -0.78,
+          "median_atr": -0.43,
+          "p25_pct": -2.6,
+          "p75_pct": 1.46,
+          "p25_atr": -1.33,
+          "p75_atr": 0.73,
+          "share_above_zero": 0.38
+         },
+         "vs_context_median_pct": 0.97,
+         "vs_context_median_atr": 0.55
+        },
+        {
+         "bars": 10,
+         "n": 41,
+         "median_pct": 0.35,
+         "p25_pct": -2.76,
+         "p75_pct": 2.74,
+         "p10_pct": -6.2,
+         "p90_pct": 5.19,
+         "median_atr": 0.26,
+         "p25_atr": -1.35,
+         "p75_atr": 1.1,
+         "p10_atr": -3.16,
+         "p90_atr": 3.25,
+         "share_above_zero": 0.54,
+         "baseline_random": {
+          "n": 84155,
+          "median_pct": -1.06,
+          "median_atr": -0.56,
+          "p25_pct": -3.69,
+          "p75_pct": 2.06,
+          "p25_atr": -1.85,
+          "p75_atr": 0.95,
+          "share_above_zero": 0.41
+         },
+         "vs_random_median_pct": 1.41,
+         "vs_random_median_atr": 0.81,
+         "baseline_context": {
+          "n": 84215,
+          "median_pct": -1.38,
+          "median_atr": -0.79,
+          "p25_pct": -4.09,
+          "p75_pct": 1.71,
+          "p25_atr": -2.01,
+          "p75_atr": 0.9,
+          "share_above_zero": 0.39
+         },
+         "vs_context_median_pct": 1.73,
+         "vs_context_median_atr": 1.04
+        },
+        {
+         "bars": 20,
+         "n": 41,
+         "median_pct": -2.57,
+         "p25_pct": -4.79,
+         "p75_pct": 2.5,
+         "p10_pct": -10.67,
+         "p90_pct": 10.51,
+         "median_atr": -0.99,
+         "p25_atr": -3.13,
+         "p75_atr": 1.49,
+         "p10_atr": -4.79,
+         "p90_atr": 3.53,
+         "share_above_zero": 0.34,
+         "baseline_random": {
+          "n": 82175,
+          "median_pct": -2.11,
+          "median_atr": -1.02,
+          "p25_pct": -5.45,
+          "p75_pct": 2.9,
+          "p25_atr": -2.94,
+          "p75_atr": 1.27,
+          "share_above_zero": 0.37
+         },
+         "vs_random_median_pct": -0.46,
+         "vs_random_median_atr": 0.03,
+         "baseline_context": {
+          "n": 82211,
+          "median_pct": -2.72,
+          "median_atr": -1.43,
+          "p25_pct": -5.9,
+          "p75_pct": 3.07,
+          "p25_atr": -3.38,
+          "p75_atr": 1.3,
+          "share_above_zero": 0.34
+         },
+         "vs_context_median_pct": 0.16,
+         "vs_context_median_atr": 0.44
+        }
+       ],
+       "line": "Past near matches on these 10 markets: 43. After 10 bars, the median move was +0.3 ATR; random days on the same markets: -0.6 ATR; random days with the first part ticked: -0.8 ATR."
+      },
+      "ladder": [
+       {
+        "parts": 1,
+        "bars": 10,
+        "n": 142,
+        "skipped_overlap": 46,
+        "median_pct": -0.22,
+        "median_atr": -0.08,
+        "p25_atr": -2.07,
+        "p75_atr": 1.64
+       },
+       {
+        "parts": 2,
+        "bars": 10,
+        "n": 39,
+        "skipped_overlap": 36,
+        "median_pct": -1.37,
+        "median_atr": -0.63,
+        "p25_atr": -2.9,
+        "p75_atr": 0.68
+       },
+       {
+        "parts": 3,
+        "bars": 10,
+        "n": 29,
+        "skipped_overlap": 13,
+        "status": "too_few"
+       },
+       {
+        "parts": 4,
+        "bars": 10,
+        "n": 0,
+        "skipped_overlap": 0,
+        "status": "too_few"
+       }
+      ],
+      "parts": [
+       "range",
+       "level",
+       "oscillator",
+       "candle"
+      ],
+      "any_of": [
+       [
+        "adx_no_trend"
+       ],
+       [
+        "at_resistance"
+       ],
+       [
+        "stoch_overbought",
+        "rsi_overbought"
+       ],
+       [
+        "reversal_candle_down"
+       ]
+      ]
      }
     }
    }
@@ -2203,8 +5714,8 @@
    "symbol": "aapl",
    "name": "Apple (AAPL)",
    "asset_class": "stock",
-   "as_of": "2026-12-10",
-   "bars_used": 1492,
+   "as_of": "2026-12-11",
+   "bars_used": 1493,
    "first_bar": "2021-01-04",
    "has_volume": true,
    "has_real_open": true,
@@ -2221,53 +5732,54 @@
     },
     "weekly_trend_up": {
      "state": "no",
-     "detail": "Weekly impulse was blue (week ending 4 December 2026)."
+     "detail": "Weekly impulse was red (week ending 11 December 2026)."
     },
     "weekly_trend_down": {
-     "state": "no",
-     "detail": "Weekly impulse was blue (week ending 4 December 2026)."
+     "state": "yes",
+     "detail": "Weekly 13-week EMA and weekly MACD histogram both fell (week ending 11 December 2026).",
+     "since": "2026-12-11"
     },
     "adx_trending": {
      "state": "no",
-     "detail": "ADX(14) 11.7; test: 25 or more."
+     "detail": "ADX(14) 12.7; test: 25 or more."
     },
     "adx_no_trend": {
      "state": "yes",
-     "detail": "ADX(14) 11.7; test: below 20.",
+     "detail": "ADX(14) 12.7; test: below 20.",
      "since": "2026-10-30"
     },
     "di_up": {
      "state": "no",
-     "detail": "+DI 16.6, -DI 25.0."
+     "detail": "+DI 16.0, -DI 26.6."
     },
     "di_down": {
      "state": "yes",
-     "detail": "+DI 16.6, -DI 25.0.",
+     "detail": "+DI 16.0, -DI 26.6.",
      "since": "2026-11-30"
     },
     "rsi_oversold": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 55.4, 53.3, 42.8; test: below 30 on any."
+     "detail": "RSI(14) over the last 3 bars: 53.3, 42.8, 40.6; test: below 30 on any."
     },
     "rsi_overbought": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 55.4, 53.3, 42.8; test: above 70 on any."
+     "detail": "RSI(14) over the last 3 bars: 53.3, 42.8, 40.6; test: above 70 on any."
     },
     "rsi_low_40": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 55.4, 53.3, 42.8; test: 40 or under on any."
+     "detail": "RSI(14) over the last 3 bars: 53.3, 42.8, 40.6; test: 40 or under on any."
     },
     "rsi_high_60": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 55.4, 53.3, 42.8; test: 60 or over on any."
+     "detail": "RSI(14) over the last 3 bars: 53.3, 42.8, 40.6; test: 60 or over on any."
     },
     "stoch_oversold": {
      "state": "no",
-     "detail": "Slow stochastic %K 45.9; test: below 20."
+     "detail": "Slow stochastic %K 22.9; test: below 20."
     },
     "stoch_overbought": {
      "state": "no",
-     "detail": "Slow stochastic %K 45.9; test: above 80."
+     "detail": "Slow stochastic %K 22.9; test: above 80."
     },
     "macd_above_trigger": {
      "state": "no",
@@ -2321,8 +5833,9 @@
      "detail": "Close inside the highest high of the previous 20 bars."
     },
     "donchian_low_break": {
-     "state": "no",
-     "detail": "Close inside the lowest low of the previous 20 bars."
+     "state": "yes",
+     "detail": "Close beyond the lowest low of the previous 20 bars.",
+     "since": "2026-12-11"
     },
     "above_prev_high": {
      "state": "no",
@@ -2335,7 +5848,7 @@
     },
     "volume_high": {
      "state": "no",
-     "detail": "Volume 0.98 times the average of the 20 bars before."
+     "detail": "Volume 0.99 times the average of the 20 bars before."
     },
     "obv_rising": {
      "state": "no",
@@ -2351,9 +5864,8 @@
      "detail": "No unbroken support zone within 0.5 ATR of this bar."
     },
     "at_resistance": {
-     "state": "yes",
-     "detail": "High within 0.5 ATR of an unbroken resistance zone, 3 touches, known since 3 December 2026.",
-     "since": "2026-12-04"
+     "state": "no",
+     "detail": "No unbroken resistance zone within 0.5 ATR of this bar."
     },
     "broke_resistance": {
      "state": "no",
@@ -2376,28 +5888,12 @@
      "detail": "None of the nine listed reversal candles ends on this bar or the one before."
     },
     "candle_confirmed_up": {
-     "state": "yes",
-     "detail": "Doji on 7 December 2026, then a close above its high on 8 December 2026.",
-     "since": "2026-12-08",
-     "guide": "doji",
-     "found": [
-      {
-       "slug": "doji",
-       "end": "2026-12-07"
-      }
-     ]
+     "state": "no",
+     "detail": "No reversal candle or doji from 1 to 3 bars ago has had a close above its high."
     },
     "candle_confirmed_down": {
-     "state": "yes",
-     "detail": "Doji on 7 December 2026, then a close below its low on 10 December 2026.",
-     "since": "2026-12-10",
-     "guide": "doji",
-     "found": [
-      {
-       "slug": "doji",
-       "end": "2026-12-07"
-      }
-     ]
+     "state": "no",
+     "detail": "No reversal candle or doji from 1 to 3 bars ago has had a close below its low."
     },
     "pattern_break_up": {
      "state": "no",
@@ -2425,7 +5921,7 @@
      "first_touch": "2025-10-10",
      "last_touch": "2026-03-20",
      "known_since": "2026-03-26",
-     "distance_atr": 12.57,
+     "distance_atr": 12.61,
      "near": false
     },
     {
@@ -2436,7 +5932,7 @@
      "first_touch": "2025-10-10",
      "last_touch": "2026-04-07",
      "known_since": "2026-04-08",
-     "distance_atr": 12.57,
+     "distance_atr": 12.61,
      "near": false
     },
     {
@@ -2447,23 +5943,11 @@
      "first_touch": "2026-10-23",
      "last_touch": "2026-11-27",
      "known_since": "2026-12-03",
-     "distance_atr": 1.36,
-     "near": true
+     "distance_atr": 1.78,
+     "near": false
     }
    ],
    "patterns": [
-    {
-     "slug": "doji",
-     "name": "Doji",
-     "direction": 0,
-     "start": "2026-11-27",
-     "end": "2026-11-27",
-     "first_seen": "2026-11-27",
-     "lag_bars": 0,
-     "status": "recent",
-     "note": "Indecision. No side on its own.",
-     "levels": {}
-    },
     {
      "slug": "doji",
      "name": "Doji",
@@ -2502,39 +5986,39 @@
       },
       "met_by": {},
       "against": [
-       "at_resistance",
-       "candle_confirmed_down"
+       "weekly_trend_down"
       ],
       "label": "0 of 3",
       "match": "partial",
-      "checklist": "Triple-screen (up) checklist: 0 of 3 ticked. Against: High within 0.5 ATR below an unbroken resistance zone, close not above the zone; A reversal candle or doji 1 to 3 bars ago, then a close below its low."
+      "checklist": "Triple-screen (up) checklist: 0 of 3 ticked. Against: Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
      },
      "short": {
-      "met": 1,
+      "met": 2,
       "judged": 3,
       "of": 3,
       "parts": {
-       "tide": "no",
+       "tide": "yes",
        "wave": "no",
        "entry": "yes"
       },
       "met_by": {
+       "tide": [
+        "weekly_trend_down"
+       ],
        "entry": [
         "below_prev_low"
        ]
       },
-      "against": [
-       "candle_confirmed_up"
-      ],
-      "label": "1 of 3",
-      "match": "partial",
-      "checklist": "Triple-screen (down) checklist: 1 of 3 ticked. Against: A reversal candle or doji 1 to 3 bars ago, then a close above its high."
+      "against": [],
+      "label": "2 of 3",
+      "match": "near match",
+      "checklist": "Triple-screen (down) checklist: 2 of 3 ticked."
      },
      "mixed": false
     },
     "pullback_support": {
      "long": {
-      "met": 2,
+      "met": 1,
       "judged": 5,
       "of": 5,
       "parts": {
@@ -2542,94 +6026,74 @@
        "oscillator": "no",
        "level": "no",
        "candle": "no",
-       "confirm": "yes"
+       "confirm": "no"
       },
       "met_by": {
        "trend": [
         "trend_up_ma"
-       ],
-       "confirm": [
-        "candle_confirmed_up"
        ]
       },
       "against": [
-       "macd_hist_falling"
+       "macd_hist_falling",
+       "weekly_trend_down"
       ],
-      "label": "2 of 5",
+      "label": "1 of 5",
       "match": "partial",
-      "checklist": "Pullback-to-support checklist: 2 of 5 ticked. Against: MACD histogram below its value one bar ago."
+      "checklist": "Pullback-to-support checklist: 1 of 5 ticked. Against: MACD histogram below its value one bar ago; Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
      },
      "short": {
-      "met": 2,
+      "met": 0,
       "judged": 5,
       "of": 5,
       "parts": {
        "trend": "no",
        "oscillator": "no",
-       "level": "yes",
+       "level": "no",
        "candle": "no",
-       "confirm": "yes"
+       "confirm": "no"
       },
-      "met_by": {
-       "level": [
-        "at_resistance"
-       ],
-       "confirm": [
-        "candle_confirmed_down"
-       ]
-      },
+      "met_by": {},
       "against": [],
-      "label": "2 of 5",
+      "label": "0 of 5",
       "match": "partial",
-      "checklist": "Rally-to-resistance checklist: 2 of 5 ticked."
+      "checklist": "Rally-to-resistance checklist: 0 of 5 ticked."
      },
-     "mixed": true
+     "mixed": false
     },
     "candle_at_level": {
      "long": {
-      "met": 1,
+      "met": 0,
       "judged": 4,
       "of": 4,
       "parts": {
        "level": "no",
        "candle": "no",
-       "confirm": "yes",
+       "confirm": "no",
        "volume": "no"
       },
-      "met_by": {
-       "confirm": [
-        "candle_confirmed_up"
-       ]
-      },
+      "met_by": {},
       "against": [],
-      "label": "1 of 4",
+      "label": "0 of 4",
       "match": "partial",
-      "checklist": "Candle-at-support checklist: 1 of 4 ticked."
+      "checklist": "Candle-at-support checklist: 0 of 4 ticked."
      },
      "short": {
-      "met": 2,
+      "met": 0,
       "judged": 4,
       "of": 4,
       "parts": {
-       "level": "yes",
+       "level": "no",
        "candle": "no",
-       "confirm": "yes",
+       "confirm": "no",
        "volume": "no"
       },
-      "met_by": {
-       "level": [
-        "at_resistance"
-       ],
-       "confirm": [
-        "candle_confirmed_down"
-       ]
-      },
+      "met_by": {},
       "against": [
        "trend_up_ma"
       ],
-      "label": "2 of 4",
+      "label": "0 of 4",
       "match": "partial",
-      "checklist": "Candle-at-resistance checklist: 2 of 4 ticked. Against: Price above a rising 200-day average, with the 50-day above it and rising."
+      "checklist": "Candle-at-resistance checklist: 0 of 4 ticked. Against: Price above a rising 200-day average, with the 50-day above it and rising."
      },
      "mixed": false
     },
@@ -2644,12 +6108,10 @@
        "volume": "no"
       },
       "met_by": {},
-      "against": [
-       "at_resistance"
-      ],
+      "against": [],
       "label": "0 of 3",
       "match": "partial",
-      "checklist": "Squeeze-break (up) checklist: 0 of 3 ticked. Against: High within 0.5 ATR below an unbroken resistance zone, close not above the zone."
+      "checklist": "Squeeze-break (up) checklist: 0 of 3 ticked."
      },
      "short": {
       "met": 2,
@@ -2691,28 +6153,30 @@
         "trend_up_ma"
        ]
       },
-      "against": [
-       "at_resistance"
-      ],
+      "against": [],
       "label": "1 of 4",
       "match": "partial",
-      "checklist": "Channel-break (up) checklist: 1 of 4 ticked. Against: High within 0.5 ATR below an unbroken resistance zone, close not above the zone."
+      "checklist": "Channel-break (up) checklist: 1 of 4 ticked."
      },
      "short": {
-      "met": 0,
+      "met": 1,
       "judged": 4,
       "of": 4,
       "parts": {
-       "break": "no",
+       "break": "yes",
        "trend": "no",
        "strength": "no",
        "volume": "no"
       },
-      "met_by": {},
+      "met_by": {
+       "break": [
+        "donchian_low_break"
+       ]
+      },
       "against": [],
-      "label": "0 of 4",
+      "label": "1 of 4",
       "match": "partial",
-      "checklist": "Channel-break (down) checklist: 0 of 4 ticked."
+      "checklist": "Channel-break (down) checklist: 1 of 4 ticked."
      },
      "mixed": false
     },
@@ -2727,12 +6191,10 @@
        "obv": "no"
       },
       "met_by": {},
-      "against": [
-       "at_resistance"
-      ],
+      "against": [],
       "label": "0 of 3",
       "match": "partial",
-      "checklist": "Pattern-break (up) checklist: 0 of 3 ticked. Against: High within 0.5 ATR below an unbroken resistance zone, close not above the zone."
+      "checklist": "Pattern-break (up) checklist: 0 of 3 ticked."
      },
      "short": {
       "met": 1,
@@ -2774,13 +6236,10 @@
         "trend_up_ma"
        ]
       },
-      "against": [
-       "at_resistance",
-       "candle_confirmed_down"
-      ],
+      "against": [],
       "label": "1 of 5",
       "match": "partial",
-      "checklist": "Trend-agreement (up) checklist: 1 of 5 ticked. Against: High within 0.5 ATR below an unbroken resistance zone, close not above the zone; A reversal candle or doji 1 to 3 bars ago, then a close below its low."
+      "checklist": "Trend-agreement (up) checklist: 1 of 5 ticked."
      },
      "short": {
       "met": 3,
@@ -2804,17 +6263,31 @@
         "obv_falling"
        ]
       },
-      "against": [
-       "candle_confirmed_up"
-      ],
+      "against": [],
       "label": "3 of 5",
       "match": "partial",
-      "checklist": "Trend-agreement (down) checklist: 3 of 5 ticked. Against: A reversal candle or doji 1 to 3 bars ago, then a close above its high."
+      "checklist": "Trend-agreement (down) checklist: 3 of 5 ticked."
      },
      "mixed": false
     },
     "divergence_extreme": {
      "long": {
+      "met": 0,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "divergence": "no",
+       "extreme": "no",
+       "level": "no",
+       "turn": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 4",
+      "match": "partial",
+      "checklist": "Divergence (up) checklist: 0 of 4 ticked."
+     },
+     "short": {
       "met": 1,
       "judged": 4,
       "of": 4,
@@ -2826,39 +6299,15 @@
       },
       "met_by": {
        "turn": [
-        "candle_confirmed_up"
-       ]
-      },
-      "against": [],
-      "label": "1 of 4",
-      "match": "partial",
-      "checklist": "Divergence (up) checklist: 1 of 4 ticked."
-     },
-     "short": {
-      "met": 2,
-      "judged": 4,
-      "of": 4,
-      "parts": {
-       "divergence": "no",
-       "extreme": "no",
-       "level": "yes",
-       "turn": "yes"
-      },
-      "met_by": {
-       "level": [
-        "at_resistance"
-       ],
-       "turn": [
-        "macd_hist_falling",
-        "candle_confirmed_down"
+        "macd_hist_falling"
        ]
       },
       "against": [
        "trend_up_ma"
       ],
-      "label": "2 of 4",
+      "label": "1 of 4",
       "match": "partial",
-      "checklist": "Divergence (down) checklist: 2 of 4 ticked. Against: Price above a rising 200-day average, with the 50-day above it and rising."
+      "checklist": "Divergence (down) checklist: 1 of 4 ticked. Against: Price above a rising 200-day average, with the 50-day above it and rising."
      },
      "mixed": false
     },
@@ -2878,33 +6327,32 @@
         "adx_no_trend"
        ]
       },
-      "against": [],
+      "against": [
+       "donchian_low_break"
+      ],
       "label": "1 of 4",
       "match": "partial",
-      "checklist": "Range-reversal (up) checklist: 1 of 4 ticked."
+      "checklist": "Range-reversal (up) checklist: 1 of 4 ticked. Against: Close below the lowest low of the 20 bars before."
      },
      "short": {
-      "met": 2,
+      "met": 1,
       "judged": 4,
       "of": 4,
       "parts": {
        "range": "yes",
-       "level": "yes",
+       "level": "no",
        "oscillator": "no",
        "candle": "no"
       },
       "met_by": {
        "range": [
         "adx_no_trend"
-       ],
-       "level": [
-        "at_resistance"
        ]
       },
       "against": [],
-      "label": "2 of 4",
+      "label": "1 of 4",
       "match": "partial",
-      "checklist": "Range-reversal (down) checklist: 2 of 4 ticked."
+      "checklist": "Range-reversal (down) checklist: 1 of 4 ticked."
      },
      "mixed": false
     }
@@ -2915,8 +6363,8 @@
    "symbol": "amzn",
    "name": "Amazon (AMZN)",
    "asset_class": "stock",
-   "as_of": "2026-12-10",
-   "bars_used": 1492,
+   "as_of": "2026-12-11",
+   "bars_used": 1493,
    "first_bar": "2021-01-04",
    "has_volume": true,
    "has_real_open": true,
@@ -2932,55 +6380,55 @@
      "detail": "0 of 4 tests pass; not met: close below the 200-day average; 50-day below the 200-day; 50-day falling over 10 bars; 200-day falling over 20 bars."
     },
     "weekly_trend_up": {
-     "state": "yes",
-     "detail": "Weekly 13-week EMA and weekly MACD histogram both rose (week ending 4 December 2026).",
-     "since": "2026-11-27"
+     "state": "no",
+     "detail": "Weekly impulse was red (week ending 11 December 2026)."
     },
     "weekly_trend_down": {
-     "state": "no",
-     "detail": "Weekly impulse was green (week ending 4 December 2026)."
+     "state": "yes",
+     "detail": "Weekly 13-week EMA and weekly MACD histogram both fell (week ending 11 December 2026).",
+     "since": "2026-12-11"
     },
     "adx_trending": {
      "state": "no",
-     "detail": "ADX(14) 8.4; test: 25 or more."
+     "detail": "ADX(14) 8.8; test: 25 or more."
     },
     "adx_no_trend": {
      "state": "yes",
-     "detail": "ADX(14) 8.4; test: below 20.",
+     "detail": "ADX(14) 8.8; test: below 20.",
      "since": "2026-08-27"
     },
     "di_up": {
      "state": "no",
-     "detail": "+DI 23.1, -DI 30.1."
+     "detail": "+DI 21.9, -DI 28.6."
     },
     "di_down": {
      "state": "yes",
-     "detail": "+DI 23.1, -DI 30.1.",
+     "detail": "+DI 21.9, -DI 28.6.",
      "since": "2026-12-03"
     },
     "rsi_oversold": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 51.8, 50.3, 44.5; test: below 30 on any."
+     "detail": "RSI(14) over the last 3 bars: 50.3, 44.5, 46.7; test: below 30 on any."
     },
     "rsi_overbought": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 51.8, 50.3, 44.5; test: above 70 on any."
+     "detail": "RSI(14) over the last 3 bars: 50.3, 44.5, 46.7; test: above 70 on any."
     },
     "rsi_low_40": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 51.8, 50.3, 44.5; test: 40 or under on any."
+     "detail": "RSI(14) over the last 3 bars: 50.3, 44.5, 46.7; test: 40 or under on any."
     },
     "rsi_high_60": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 51.8, 50.3, 44.5; test: 60 or over on any."
+     "detail": "RSI(14) over the last 3 bars: 50.3, 44.5, 46.7; test: 60 or over on any."
     },
     "stoch_oversold": {
      "state": "no",
-     "detail": "Slow stochastic %K 54.4; test: below 20."
+     "detail": "Slow stochastic %K 51.5; test: below 20."
     },
     "stoch_overbought": {
      "state": "no",
-     "detail": "Slow stochastic %K 54.4; test: above 80."
+     "detail": "Slow stochastic %K 51.5; test: above 80."
     },
     "macd_above_trigger": {
      "state": "no",
@@ -3041,13 +6489,12 @@
      "detail": "High not above the previous bar's high."
     },
     "below_prev_low": {
-     "state": "yes",
-     "detail": "Low below the previous bar's low.",
-     "since": "2026-12-09"
+     "state": "no",
+     "detail": "Low not below the previous bar's low."
     },
     "volume_high": {
      "state": "no",
-     "detail": "Volume 0.83 times the average of the 20 bars before."
+     "detail": "Volume 0.85 times the average of the 20 bars before."
     },
     "obv_rising": {
      "state": "no",
@@ -3120,7 +6567,7 @@
      "first_touch": "2026-06-12",
      "last_touch": "2026-10-30",
      "known_since": "2026-11-02",
-     "distance_atr": 1.83,
+     "distance_atr": 2.17,
      "near": false
     }
    ],
@@ -3128,6 +6575,23 @@
    "recipes": {
     "triple_screen": {
      "long": {
+      "met": 0,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "tide": "no",
+       "wave": "no",
+       "entry": "no"
+      },
+      "met_by": {},
+      "against": [
+       "weekly_trend_down"
+      ],
+      "label": "0 of 3",
+      "match": "partial",
+      "checklist": "Triple-screen (up) checklist: 0 of 3 ticked. Against: Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
+     },
+     "short": {
       "met": 1,
       "judged": 3,
       "of": 3,
@@ -3138,34 +6602,13 @@
       },
       "met_by": {
        "tide": [
-        "weekly_trend_up"
+        "weekly_trend_down"
        ]
       },
       "against": [],
       "label": "1 of 3",
       "match": "partial",
-      "checklist": "Triple-screen (up) checklist: 1 of 3 ticked."
-     },
-     "short": {
-      "met": 1,
-      "judged": 3,
-      "of": 3,
-      "parts": {
-       "tide": "no",
-       "wave": "no",
-       "entry": "yes"
-      },
-      "met_by": {
-       "entry": [
-        "below_prev_low"
-       ]
-      },
-      "against": [
-       "weekly_trend_up"
-      ],
-      "label": "1 of 3",
-      "match": "partial",
-      "checklist": "Triple-screen (down) checklist: 1 of 3 ticked. Against: Weekly 13-week EMA and weekly MACD histogram both rising (Elder impulse green, last finished week)."
+      "checklist": "Triple-screen (down) checklist: 1 of 3 ticked."
      },
      "mixed": false
     },
@@ -3187,11 +6630,12 @@
        ]
       },
       "against": [
-       "macd_hist_falling"
+       "macd_hist_falling",
+       "weekly_trend_down"
       ],
       "label": "1 of 5",
       "match": "partial",
-      "checklist": "Pullback-to-support checklist: 1 of 5 ticked. Against: MACD histogram below its value one bar ago."
+      "checklist": "Pullback-to-support checklist: 1 of 5 ticked. Against: MACD histogram below its value one bar ago; Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
      },
      "short": {
       "met": 0,
@@ -3205,12 +6649,10 @@
        "confirm": "no"
       },
       "met_by": {},
-      "against": [
-       "weekly_trend_up"
-      ],
+      "against": [],
       "label": "0 of 5",
       "match": "partial",
-      "checklist": "Rally-to-resistance checklist: 0 of 5 ticked. Against: Weekly 13-week EMA and weekly MACD histogram both rising (Elder impulse green, last finished week)."
+      "checklist": "Rally-to-resistance checklist: 0 of 5 ticked."
      },
      "mixed": false
     },
@@ -3508,8 +6950,8 @@
    "symbol": "iwm",
    "name": "Russell 2000 ETF (IWM)",
    "asset_class": "etf",
-   "as_of": "2026-12-10",
-   "bars_used": 1492,
+   "as_of": "2026-12-11",
+   "bars_used": 1493,
    "first_bar": "2021-01-04",
    "has_volume": true,
    "has_real_open": true,
@@ -3525,53 +6967,54 @@
     },
     "weekly_trend_up": {
      "state": "no",
-     "detail": "Weekly impulse was blue (week ending 4 December 2026)."
+     "detail": "Weekly impulse was red (week ending 11 December 2026)."
     },
     "weekly_trend_down": {
-     "state": "no",
-     "detail": "Weekly impulse was blue (week ending 4 December 2026)."
+     "state": "yes",
+     "detail": "Weekly 13-week EMA and weekly MACD histogram both fell (week ending 11 December 2026).",
+     "since": "2026-12-11"
     },
     "adx_trending": {
      "state": "no",
-     "detail": "ADX(14) 23.1; test: 25 or more."
+     "detail": "ADX(14) 23.9; test: 25 or more."
     },
     "adx_no_trend": {
      "state": "no",
-     "detail": "ADX(14) 23.1; test: below 20."
+     "detail": "ADX(14) 23.9; test: below 20."
     },
     "di_up": {
      "state": "no",
-     "detail": "+DI 17.1, -DI 33.1."
+     "detail": "+DI 16.2, -DI 33.4."
     },
     "di_down": {
      "state": "yes",
-     "detail": "+DI 17.1, -DI 33.1.",
+     "detail": "+DI 16.2, -DI 33.4.",
      "since": "2026-11-13"
     },
     "rsi_oversold": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 45.5, 48.2, 39.2; test: below 30 on any."
+     "detail": "RSI(14) over the last 3 bars: 48.2, 39.2, 38.4; test: below 30 on any."
     },
     "rsi_overbought": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 45.5, 48.2, 39.2; test: above 70 on any."
+     "detail": "RSI(14) over the last 3 bars: 48.2, 39.2, 38.4; test: above 70 on any."
     },
     "rsi_low_40": {
      "state": "yes",
-     "detail": "RSI(14) over the last 3 bars: 45.5, 48.2, 39.2; test: 40 or under on any.",
+     "detail": "RSI(14) over the last 3 bars: 48.2, 39.2, 38.4; test: 40 or under on any.",
      "since": "2026-12-10"
     },
     "rsi_high_60": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 45.5, 48.2, 39.2; test: 60 or over on any."
+     "detail": "RSI(14) over the last 3 bars: 48.2, 39.2, 38.4; test: 60 or over on any."
     },
     "stoch_oversold": {
      "state": "no",
-     "detail": "Slow stochastic %K 57.9; test: below 20."
+     "detail": "Slow stochastic %K 41.0; test: below 20."
     },
     "stoch_overbought": {
      "state": "no",
-     "detail": "Slow stochastic %K 57.9; test: above 80."
+     "detail": "Slow stochastic %K 41.0; test: above 80."
     },
     "macd_above_trigger": {
      "state": "no",
@@ -3638,7 +7081,7 @@
     },
     "volume_high": {
      "state": "no",
-     "detail": "Volume 1.29 times the average of the 20 bars before."
+     "detail": "Volume 1.13 times the average of the 20 bars before."
     },
     "obv_rising": {
      "state": "no",
@@ -3720,29 +7163,34 @@
         "rsi_low_40"
        ]
       },
-      "against": [],
+      "against": [
+       "weekly_trend_down"
+      ],
       "label": "1 of 3",
       "match": "partial",
-      "checklist": "Triple-screen (up) checklist: 1 of 3 ticked."
+      "checklist": "Triple-screen (up) checklist: 1 of 3 ticked. Against: Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
      },
      "short": {
-      "met": 1,
+      "met": 2,
       "judged": 3,
       "of": 3,
       "parts": {
-       "tide": "no",
+       "tide": "yes",
        "wave": "no",
        "entry": "yes"
       },
       "met_by": {
+       "tide": [
+        "weekly_trend_down"
+       ],
        "entry": [
         "below_prev_low"
        ]
       },
       "against": [],
-      "label": "1 of 3",
-      "match": "partial",
-      "checklist": "Triple-screen (down) checklist: 1 of 3 ticked."
+      "label": "2 of 3",
+      "match": "near match",
+      "checklist": "Triple-screen (down) checklist: 2 of 3 ticked."
      },
      "mixed": false
     },
@@ -3764,11 +7212,12 @@
        ]
       },
       "against": [
-       "macd_hist_falling"
+       "macd_hist_falling",
+       "weekly_trend_down"
       ],
       "label": "1 of 5",
       "match": "partial",
-      "checklist": "Pullback-to-support checklist: 1 of 5 ticked. Against: MACD histogram below its value one bar ago."
+      "checklist": "Pullback-to-support checklist: 1 of 5 ticked. Against: MACD histogram below its value one bar ago; Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
      },
      "short": {
       "met": 0,
@@ -4061,8 +7510,8 @@
    "symbol": "jpm",
    "name": "JPMorgan (JPM)",
    "asset_class": "stock",
-   "as_of": "2026-12-10",
-   "bars_used": 1492,
+   "as_of": "2026-12-11",
+   "bars_used": 1493,
    "first_bar": "2021-01-04",
    "has_volume": true,
    "has_real_open": true,
@@ -4078,56 +7527,56 @@
     },
     "weekly_trend_up": {
      "state": "no",
-     "detail": "Weekly impulse was red (week ending 4 December 2026)."
+     "detail": "Weekly impulse was red (week ending 11 December 2026)."
     },
     "weekly_trend_down": {
      "state": "yes",
-     "detail": "Weekly 13-week EMA and weekly MACD histogram both fell (week ending 4 December 2026).",
+     "detail": "Weekly 13-week EMA and weekly MACD histogram both fell (week ending 11 December 2026).",
      "since": "2026-11-20"
     },
     "adx_trending": {
      "state": "yes",
-     "detail": "ADX(14) 26.5; test: 25 or more.",
+     "detail": "ADX(14) 28.1; test: 25 or more.",
      "since": "2026-12-09"
     },
     "adx_no_trend": {
      "state": "no",
-     "detail": "ADX(14) 26.5; test: below 20."
+     "detail": "ADX(14) 28.1; test: below 20."
     },
     "di_up": {
      "state": "no",
-     "detail": "+DI 13.2, -DI 35.6."
+     "detail": "+DI 12.4, -DI 35.4."
     },
     "di_down": {
      "state": "yes",
-     "detail": "+DI 13.2, -DI 35.6.",
+     "detail": "+DI 12.4, -DI 35.4.",
      "since": "2026-11-17"
     },
     "rsi_oversold": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 35.0, 36.5, 30.2; test: below 30 on any."
+     "detail": "RSI(14) over the last 3 bars: 36.5, 30.2, 30.0; test: below 30 on any."
     },
     "rsi_overbought": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 35.0, 36.5, 30.2; test: above 70 on any."
+     "detail": "RSI(14) over the last 3 bars: 36.5, 30.2, 30.0; test: above 70 on any."
     },
     "rsi_low_40": {
      "state": "yes",
-     "detail": "RSI(14) over the last 3 bars: 35.0, 36.5, 30.2; test: 40 or under on any.",
+     "detail": "RSI(14) over the last 3 bars: 36.5, 30.2, 30.0; test: 40 or under on any.",
      "since": "2026-12-04"
     },
     "rsi_high_60": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 35.0, 36.5, 30.2; test: 60 or over on any."
+     "detail": "RSI(14) over the last 3 bars: 36.5, 30.2, 30.0; test: 60 or over on any."
     },
     "stoch_oversold": {
      "state": "yes",
-     "detail": "Slow stochastic %K 18.4; test: below 20.",
+     "detail": "Slow stochastic %K 12.3; test: below 20.",
      "since": "2026-12-10"
     },
     "stoch_overbought": {
      "state": "no",
-     "detail": "Slow stochastic %K 18.4; test: above 80."
+     "detail": "Slow stochastic %K 12.3; test: above 80."
     },
     "macd_above_trigger": {
      "state": "no",
@@ -4185,9 +7634,8 @@
      "since": "2026-12-10"
     },
     "above_prev_high": {
-     "state": "yes",
-     "detail": "High above the previous bar's high.",
-     "since": "2026-12-10"
+     "state": "no",
+     "detail": "High not above the previous bar's high."
     },
     "below_prev_low": {
      "state": "yes",
@@ -4196,7 +7644,7 @@
     },
     "volume_high": {
      "state": "no",
-     "detail": "Volume 1.31 times the average of the 20 bars before."
+     "detail": "Volume 1.12 times the average of the 20 bars before."
     },
     "obv_rising": {
      "state": "no",
@@ -4208,8 +7656,9 @@
      "since": "2026-11-16"
     },
     "at_support": {
-     "state": "no",
-     "detail": "No unbroken support zone within 0.5 ATR of this bar."
+     "state": "yes",
+     "detail": "Low within 0.5 ATR of an unbroken support zone, 7 touches, known since 26 February 2026.",
+     "since": "2026-12-11"
     },
     "at_resistance": {
      "state": "no",
@@ -4269,8 +7718,8 @@
      "first_touch": "2025-08-01",
      "last_touch": "2026-02-24",
      "known_since": "2026-02-26",
-     "distance_atr": 0.62,
-     "near": false
+     "distance_atr": 0.59,
+     "near": true
     },
     {
      "kind": "resistance",
@@ -4280,7 +7729,7 @@
      "first_touch": "2026-08-13",
      "last_touch": "2026-11-05",
      "known_since": "2026-11-06",
-     "distance_atr": 7.4,
+     "distance_atr": 7.54,
      "near": false
     }
    ],
@@ -4288,29 +7737,26 @@
    "recipes": {
     "triple_screen": {
      "long": {
-      "met": 2,
+      "met": 1,
       "judged": 3,
       "of": 3,
       "parts": {
        "tide": "no",
        "wave": "yes",
-       "entry": "yes"
+       "entry": "no"
       },
       "met_by": {
        "wave": [
         "stoch_oversold",
         "rsi_low_40"
-       ],
-       "entry": [
-        "above_prev_high"
        ]
       },
       "against": [
        "weekly_trend_down"
       ],
-      "label": "2 of 3",
-      "match": "near match",
-      "checklist": "Triple-screen (up) checklist: 2 of 3 ticked. Against: Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
+      "label": "1 of 3",
+      "match": "partial",
+      "checklist": "Triple-screen (up) checklist: 1 of 3 ticked. Against: Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
      },
      "short": {
       "met": 2,
@@ -4329,22 +7775,24 @@
         "below_prev_low"
        ]
       },
-      "against": [],
+      "against": [
+       "at_support"
+      ],
       "label": "2 of 3",
       "match": "near match",
-      "checklist": "Triple-screen (down) checklist: 2 of 3 ticked."
+      "checklist": "Triple-screen (down) checklist: 2 of 3 ticked. Against: Low within 0.5 ATR above an unbroken support zone, close not below the zone."
      },
-     "mixed": true
+     "mixed": false
     },
     "pullback_support": {
      "long": {
-      "met": 1,
+      "met": 2,
       "judged": 5,
       "of": 5,
       "parts": {
        "trend": "no",
        "oscillator": "yes",
-       "level": "no",
+       "level": "yes",
        "candle": "no",
        "confirm": "no"
       },
@@ -4352,15 +7800,18 @@
        "oscillator": [
         "rsi_low_40",
         "stoch_oversold"
+       ],
+       "level": [
+        "at_support"
        ]
       },
       "against": [
        "macd_hist_falling",
        "weekly_trend_down"
       ],
-      "label": "1 of 5",
+      "label": "2 of 5",
       "match": "partial",
-      "checklist": "Pullback-to-support checklist: 1 of 5 ticked. Against: MACD histogram below its value one bar ago; Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
+      "checklist": "Pullback-to-support checklist: 2 of 5 ticked. Against: MACD histogram below its value one bar ago; Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
      },
      "short": {
       "met": 0,
@@ -4383,20 +7834,24 @@
     },
     "candle_at_level": {
      "long": {
-      "met": 0,
+      "met": 1,
       "judged": 4,
       "of": 4,
       "parts": {
-       "level": "no",
+       "level": "yes",
        "candle": "no",
        "confirm": "no",
        "volume": "no"
       },
-      "met_by": {},
+      "met_by": {
+       "level": [
+        "at_support"
+       ]
+      },
       "against": [],
-      "label": "0 of 4",
+      "label": "1 of 4",
       "match": "partial",
-      "checklist": "Candle-at-support checklist: 0 of 4 ticked."
+      "checklist": "Candle-at-support checklist: 1 of 4 ticked."
      },
      "short": {
       "met": 0,
@@ -4446,10 +7901,12 @@
         "obv_falling"
        ]
       },
-      "against": [],
+      "against": [
+       "at_support"
+      ],
       "label": "1 of 3",
       "match": "partial",
-      "checklist": "Squeeze-break (down) checklist: 1 of 3 ticked."
+      "checklist": "Squeeze-break (down) checklist: 1 of 3 ticked. Against: Low within 0.5 ATR above an unbroken support zone, close not below the zone."
      },
      "mixed": false
     },
@@ -4492,10 +7949,12 @@
         "adx_trending"
        ]
       },
-      "against": [],
+      "against": [
+       "at_support"
+      ],
       "label": "2 of 4",
       "match": "partial",
-      "checklist": "Channel-break (down) checklist: 2 of 4 ticked."
+      "checklist": "Channel-break (down) checklist: 2 of 4 ticked. Against: Low within 0.5 ATR above an unbroken support zone, close not below the zone."
      },
      "mixed": false
     },
@@ -4529,10 +7988,12 @@
         "obv_falling"
        ]
       },
-      "against": [],
+      "against": [
+       "at_support"
+      ],
       "label": "1 of 3",
       "match": "partial",
-      "checklist": "Pattern-break (down) checklist: 1 of 3 ticked."
+      "checklist": "Pattern-break (down) checklist: 1 of 3 ticked. Against: Low within 0.5 ATR above an unbroken support zone, close not below the zone."
      },
      "mixed": false
     },
@@ -4583,29 +8044,35 @@
         "obv_falling"
        ]
       },
-      "against": [],
+      "against": [
+       "at_support"
+      ],
       "label": "4 of 5",
       "match": "near match",
-      "checklist": "Trend-agreement (down) checklist: 4 of 5 ticked."
+      "checklist": "Trend-agreement (down) checklist: 4 of 5 ticked. Against: Low within 0.5 ATR above an unbroken support zone, close not below the zone."
      },
      "mixed": false
     },
     "divergence_extreme": {
      "long": {
-      "met": 0,
+      "met": 1,
       "judged": 4,
       "of": 4,
       "parts": {
        "divergence": "no",
        "extreme": "no",
-       "level": "no",
+       "level": "yes",
        "turn": "no"
       },
-      "met_by": {},
+      "met_by": {
+       "level": [
+        "at_support"
+       ]
+      },
       "against": [],
-      "label": "0 of 4",
+      "label": "1 of 4",
       "match": "partial",
-      "checklist": "Divergence (up) checklist: 0 of 4 ticked."
+      "checklist": "Divergence (up) checklist: 1 of 4 ticked."
      },
      "short": {
       "met": 1,
@@ -4631,16 +8098,19 @@
     },
     "range_reversal": {
      "long": {
-      "met": 1,
+      "met": 2,
       "judged": 4,
       "of": 4,
       "parts": {
        "range": "no",
-       "level": "no",
+       "level": "yes",
        "oscillator": "yes",
        "candle": "no"
       },
       "met_by": {
+       "level": [
+        "at_support"
+       ],
        "oscillator": [
         "stoch_oversold"
        ]
@@ -4648,9 +8118,9 @@
       "against": [
        "donchian_low_break"
       ],
-      "label": "1 of 4",
+      "label": "2 of 4",
       "match": "partial",
-      "checklist": "Range-reversal (up) checklist: 1 of 4 ticked. Against: Close below the lowest low of the 20 bars before."
+      "checklist": "Range-reversal (up) checklist: 2 of 4 ticked. Against: Close below the lowest low of the 20 bars before."
      },
      "short": {
       "met": 0,
@@ -4677,8 +8147,8 @@
    "symbol": "msft",
    "name": "Microsoft (MSFT)",
    "asset_class": "stock",
-   "as_of": "2026-12-10",
-   "bars_used": 1492,
+   "as_of": "2026-12-11",
+   "bars_used": 1493,
    "first_bar": "2021-01-04",
    "has_volume": true,
    "has_real_open": true,
@@ -4694,56 +8164,56 @@
     },
     "weekly_trend_up": {
      "state": "no",
-     "detail": "Weekly impulse was red (week ending 4 December 2026)."
+     "detail": "Weekly impulse was red (week ending 11 December 2026)."
     },
     "weekly_trend_down": {
      "state": "yes",
-     "detail": "Weekly 13-week EMA and weekly MACD histogram both fell (week ending 4 December 2026).",
+     "detail": "Weekly 13-week EMA and weekly MACD histogram both fell (week ending 11 December 2026).",
      "since": "2026-11-20"
     },
     "adx_trending": {
      "state": "yes",
-     "detail": "ADX(14) 26.4; test: 25 or more.",
+     "detail": "ADX(14) 27.2; test: 25 or more.",
      "since": "2026-12-07"
     },
     "adx_no_trend": {
      "state": "no",
-     "detail": "ADX(14) 26.4; test: below 20."
+     "detail": "ADX(14) 27.2; test: below 20."
     },
     "di_up": {
      "state": "no",
-     "detail": "+DI 16.8, -DI 35.6."
+     "detail": "+DI 16.2, -DI 36.6."
     },
     "di_down": {
      "state": "yes",
-     "detail": "+DI 16.8, -DI 35.6.",
+     "detail": "+DI 16.2, -DI 36.6.",
      "since": "2026-11-10"
     },
     "rsi_oversold": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 42.3, 36.4, 32.2; test: below 30 on any."
+     "detail": "RSI(14) over the last 3 bars: 36.4, 32.2, 31.8; test: below 30 on any."
     },
     "rsi_overbought": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 42.3, 36.4, 32.2; test: above 70 on any."
+     "detail": "RSI(14) over the last 3 bars: 36.4, 32.2, 31.8; test: above 70 on any."
     },
     "rsi_low_40": {
      "state": "yes",
-     "detail": "RSI(14) over the last 3 bars: 42.3, 36.4, 32.2; test: 40 or under on any.",
+     "detail": "RSI(14) over the last 3 bars: 36.4, 32.2, 31.8; test: 40 or under on any.",
      "since": "2026-11-19"
     },
     "rsi_high_60": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 42.3, 36.4, 32.2; test: 60 or over on any."
+     "detail": "RSI(14) over the last 3 bars: 36.4, 32.2, 31.8; test: 60 or over on any."
     },
     "stoch_oversold": {
      "state": "yes",
-     "detail": "Slow stochastic %K 18.1; test: below 20.",
+     "detail": "Slow stochastic %K 7.3; test: below 20.",
      "since": "2026-12-10"
     },
     "stoch_overbought": {
      "state": "no",
-     "detail": "Slow stochastic %K 18.1; test: above 80."
+     "detail": "Slow stochastic %K 7.3; test: above 80."
     },
     "macd_above_trigger": {
      "state": "no",
@@ -4811,7 +8281,7 @@
     },
     "volume_high": {
      "state": "no",
-     "detail": "Volume 0.95 times the average of the 20 bars before."
+     "detail": "Volume 0.99 times the average of the 20 bars before."
     },
     "obv_rising": {
      "state": "no",
@@ -5279,8 +8749,8 @@
    "symbol": "nvda",
    "name": "Nvidia (NVDA)",
    "asset_class": "stock",
-   "as_of": "2026-12-10",
-   "bars_used": 1492,
+   "as_of": "2026-12-11",
+   "bars_used": 1493,
    "first_bar": "2021-01-04",
    "has_volume": true,
    "has_real_open": true,
@@ -5297,56 +8767,56 @@
     },
     "weekly_trend_up": {
      "state": "no",
-     "detail": "Weekly impulse was red (week ending 4 December 2026)."
+     "detail": "Weekly impulse was red (week ending 11 December 2026)."
     },
     "weekly_trend_down": {
      "state": "yes",
-     "detail": "Weekly 13-week EMA and weekly MACD histogram both fell (week ending 4 December 2026).",
+     "detail": "Weekly 13-week EMA and weekly MACD histogram both fell (week ending 11 December 2026).",
      "since": "2026-10-16"
     },
     "adx_trending": {
      "state": "yes",
-     "detail": "ADX(14) 44.2; test: 25 or more.",
+     "detail": "ADX(14) 44.4; test: 25 or more.",
      "since": "2026-11-05"
     },
     "adx_no_trend": {
      "state": "no",
-     "detail": "ADX(14) 44.2; test: below 20."
+     "detail": "ADX(14) 44.4; test: below 20."
     },
     "di_up": {
      "state": "no",
-     "detail": "+DI 15.4, -DI 42.2."
+     "detail": "+DI 14.8, -DI 41.5."
     },
     "di_down": {
      "state": "yes",
-     "detail": "+DI 15.4, -DI 42.2.",
+     "detail": "+DI 14.8, -DI 41.5.",
      "since": "2026-10-12"
     },
     "rsi_oversold": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 31.5, 33.7, 31.0; test: below 30 on any."
+     "detail": "RSI(14) over the last 3 bars: 33.7, 31.0, 32.6; test: below 30 on any."
     },
     "rsi_overbought": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 31.5, 33.7, 31.0; test: above 70 on any."
+     "detail": "RSI(14) over the last 3 bars: 33.7, 31.0, 32.6; test: above 70 on any."
     },
     "rsi_low_40": {
      "state": "yes",
-     "detail": "RSI(14) over the last 3 bars: 31.5, 33.7, 31.0; test: 40 or under on any.",
+     "detail": "RSI(14) over the last 3 bars: 33.7, 31.0, 32.6; test: 40 or under on any.",
      "since": "2026-10-30"
     },
     "rsi_high_60": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 31.5, 33.7, 31.0; test: 60 or over on any."
+     "detail": "RSI(14) over the last 3 bars: 33.7, 31.0, 32.6; test: 60 or over on any."
     },
     "stoch_oversold": {
      "state": "yes",
-     "detail": "Slow stochastic %K 10.5; test: below 20.",
+     "detail": "Slow stochastic %K 9.2; test: below 20.",
      "since": "2026-12-08"
     },
     "stoch_overbought": {
      "state": "no",
-     "detail": "Slow stochastic %K 10.5; test: above 80."
+     "detail": "Slow stochastic %K 9.2; test: above 80."
     },
     "macd_above_trigger": {
      "state": "no",
@@ -5358,13 +8828,13 @@
      "since": "2026-12-08"
     },
     "macd_hist_rising": {
-     "state": "no",
-     "detail": "MACD histogram fell on this bar."
+     "state": "yes",
+     "detail": "MACD histogram rose on this bar.",
+     "since": "2026-12-11"
     },
     "macd_hist_falling": {
-     "state": "yes",
-     "detail": "MACD histogram fell on this bar.",
-     "since": "2026-12-10"
+     "state": "no",
+     "detail": "MACD histogram rose on this bar."
     },
     "divergence_up": {
      "state": "no",
@@ -5413,7 +8883,7 @@
     },
     "volume_high": {
      "state": "no",
-     "detail": "Volume 0.73 times the average of the 20 bars before."
+     "detail": "Volume 0.74 times the average of the 20 bars before."
     },
     "obv_rising": {
      "state": "no",
@@ -5559,12 +9029,11 @@
        ]
       },
       "against": [
-       "macd_hist_falling",
        "weekly_trend_down"
       ],
       "label": "1 of 5",
       "match": "partial",
-      "checklist": "Pullback-to-support checklist: 1 of 5 ticked. Against: MACD histogram below its value one bar ago; Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
+      "checklist": "Pullback-to-support checklist: 1 of 5 ticked. Against: Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
      },
      "short": {
       "met": 1,
@@ -5582,10 +9051,12 @@
         "trend_down_ma"
        ]
       },
-      "against": [],
+      "against": [
+       "macd_hist_rising"
+      ],
       "label": "1 of 5",
       "match": "partial",
-      "checklist": "Rally-to-resistance checklist: 1 of 5 ticked."
+      "checklist": "Rally-to-resistance checklist: 1 of 5 ticked. Against: MACD histogram above its value one bar ago."
      },
      "mixed": false
     },
@@ -5807,24 +9278,6 @@
     },
     "divergence_extreme": {
      "long": {
-      "met": 0,
-      "judged": 4,
-      "of": 4,
-      "parts": {
-       "divergence": "no",
-       "extreme": "no",
-       "level": "no",
-       "turn": "no"
-      },
-      "met_by": {},
-      "against": [
-       "trend_down_ma"
-      ],
-      "label": "0 of 4",
-      "match": "partial",
-      "checklist": "Divergence (up) checklist: 0 of 4 ticked. Against: Price below a falling 200-day average, with the 50-day below it and falling."
-     },
-     "short": {
       "met": 1,
       "judged": 4,
       "of": 4,
@@ -5836,13 +9289,31 @@
       },
       "met_by": {
        "turn": [
-        "macd_hist_falling"
+        "macd_hist_rising"
        ]
       },
-      "against": [],
+      "against": [
+       "trend_down_ma"
+      ],
       "label": "1 of 4",
       "match": "partial",
-      "checklist": "Divergence (down) checklist: 1 of 4 ticked."
+      "checklist": "Divergence (up) checklist: 1 of 4 ticked. Against: Price below a falling 200-day average, with the 50-day below it and falling."
+     },
+     "short": {
+      "met": 0,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "divergence": "no",
+       "extreme": "no",
+       "level": "no",
+       "turn": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 4",
+      "match": "partial",
+      "checklist": "Divergence (down) checklist: 0 of 4 ticked."
      },
      "mixed": false
     },
@@ -5892,8 +9363,8 @@
    "symbol": "qqq",
    "name": "Nasdaq 100 ETF (QQQ)",
    "asset_class": "etf",
-   "as_of": "2026-12-10",
-   "bars_used": 1492,
+   "as_of": "2026-12-11",
+   "bars_used": 1493,
    "first_bar": "2021-01-04",
    "has_volume": true,
    "has_real_open": true,
@@ -5909,53 +9380,53 @@
     },
     "weekly_trend_up": {
      "state": "no",
-     "detail": "Weekly impulse was blue (week ending 4 December 2026)."
+     "detail": "Weekly impulse was blue (week ending 11 December 2026)."
     },
     "weekly_trend_down": {
      "state": "no",
-     "detail": "Weekly impulse was blue (week ending 4 December 2026)."
+     "detail": "Weekly impulse was blue (week ending 11 December 2026)."
     },
     "adx_trending": {
      "state": "yes",
-     "detail": "ADX(14) 25.6; test: 25 or more.",
+     "detail": "ADX(14) 25.5; test: 25 or more.",
      "since": "2026-10-26"
     },
     "adx_no_trend": {
      "state": "no",
-     "detail": "ADX(14) 25.6; test: below 20."
+     "detail": "ADX(14) 25.5; test: below 20."
     },
     "di_up": {
      "state": "no",
-     "detail": "+DI 21.1, -DI 33.9."
+     "detail": "+DI 19.9, -DI 32.1."
     },
     "di_down": {
      "state": "yes",
-     "detail": "+DI 21.1, -DI 33.9.",
+     "detail": "+DI 19.9, -DI 32.1.",
      "since": "2026-10-12"
     },
     "rsi_oversold": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 44.5, 45.9, 40.1; test: below 30 on any."
+     "detail": "RSI(14) over the last 3 bars: 45.9, 40.1, 43.0; test: below 30 on any."
     },
     "rsi_overbought": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 44.5, 45.9, 40.1; test: above 70 on any."
+     "detail": "RSI(14) over the last 3 bars: 45.9, 40.1, 43.0; test: above 70 on any."
     },
     "rsi_low_40": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 44.5, 45.9, 40.1; test: 40 or under on any."
+     "detail": "RSI(14) over the last 3 bars: 45.9, 40.1, 43.0; test: 40 or under on any."
     },
     "rsi_high_60": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 44.5, 45.9, 40.1; test: 60 or over on any."
+     "detail": "RSI(14) over the last 3 bars: 45.9, 40.1, 43.0; test: 60 or over on any."
     },
     "stoch_oversold": {
      "state": "no",
-     "detail": "Slow stochastic %K 55.8; test: below 20."
+     "detail": "Slow stochastic %K 51.4; test: below 20."
     },
     "stoch_overbought": {
      "state": "no",
-     "detail": "Slow stochastic %K 55.8; test: above 80."
+     "detail": "Slow stochastic %K 51.4; test: above 80."
     },
     "macd_above_trigger": {
      "state": "yes",
@@ -6012,18 +9483,16 @@
      "detail": "Close inside the lowest low of the previous 20 bars."
     },
     "above_prev_high": {
-     "state": "yes",
-     "detail": "High above the previous bar's high.",
-     "since": "2026-12-08"
+     "state": "no",
+     "detail": "High not above the previous bar's high."
     },
     "below_prev_low": {
-     "state": "yes",
-     "detail": "Low below the previous bar's low.",
-     "since": "2026-12-09"
+     "state": "no",
+     "detail": "Low not below the previous bar's low."
     },
     "volume_high": {
      "state": "no",
-     "detail": "Volume 1.08 times the average of the 20 bars before."
+     "detail": "Volume 1.00 times the average of the 20 bars before."
     },
     "obv_rising": {
      "state": "no",
@@ -6092,42 +9561,34 @@
    "recipes": {
     "triple_screen": {
      "long": {
-      "met": 1,
+      "met": 0,
       "judged": 3,
       "of": 3,
       "parts": {
        "tide": "no",
        "wave": "no",
-       "entry": "yes"
+       "entry": "no"
       },
-      "met_by": {
-       "entry": [
-        "above_prev_high"
-       ]
-      },
+      "met_by": {},
       "against": [],
-      "label": "1 of 3",
+      "label": "0 of 3",
       "match": "partial",
-      "checklist": "Triple-screen (up) checklist: 1 of 3 ticked."
+      "checklist": "Triple-screen (up) checklist: 0 of 3 ticked."
      },
      "short": {
-      "met": 1,
+      "met": 0,
       "judged": 3,
       "of": 3,
       "parts": {
        "tide": "no",
        "wave": "no",
-       "entry": "yes"
+       "entry": "no"
       },
-      "met_by": {
-       "entry": [
-        "below_prev_low"
-       ]
-      },
+      "met_by": {},
       "against": [],
-      "label": "1 of 3",
+      "label": "0 of 3",
       "match": "partial",
-      "checklist": "Triple-screen (down) checklist: 1 of 3 ticked."
+      "checklist": "Triple-screen (down) checklist: 0 of 3 ticked."
      },
      "mixed": false
     },
@@ -6457,8 +9918,8 @@
    "symbol": "spy",
    "name": "S&P 500 ETF (SPY)",
    "asset_class": "etf",
-   "as_of": "2026-12-10",
-   "bars_used": 1492,
+   "as_of": "2026-12-11",
+   "bars_used": 1493,
    "first_bar": "2021-01-04",
    "has_volume": true,
    "has_real_open": true,
@@ -6474,54 +9935,55 @@
     },
     "weekly_trend_up": {
      "state": "no",
-     "detail": "Weekly impulse was blue (week ending 4 December 2026)."
+     "detail": "Weekly impulse was red (week ending 11 December 2026)."
     },
     "weekly_trend_down": {
-     "state": "no",
-     "detail": "Weekly impulse was blue (week ending 4 December 2026)."
+     "state": "yes",
+     "detail": "Weekly 13-week EMA and weekly MACD histogram both fell (week ending 11 December 2026).",
+     "since": "2026-12-11"
     },
     "adx_trending": {
      "state": "yes",
-     "detail": "ADX(14) 28.3; test: 25 or more.",
+     "detail": "ADX(14) 29.5; test: 25 or more.",
      "since": "2026-12-04"
     },
     "adx_no_trend": {
      "state": "no",
-     "detail": "ADX(14) 28.3; test: below 20."
+     "detail": "ADX(14) 29.5; test: below 20."
     },
     "di_up": {
      "state": "no",
-     "detail": "+DI 14.7, -DI 38.6."
+     "detail": "+DI 14.0, -DI 37.1."
     },
     "di_down": {
      "state": "yes",
-     "detail": "+DI 14.7, -DI 38.6.",
+     "detail": "+DI 14.0, -DI 37.1.",
      "since": "2026-11-13"
     },
     "rsi_oversold": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 43.7, 43.9, 35.7; test: below 30 on any."
+     "detail": "RSI(14) over the last 3 bars: 43.9, 35.7, 36.8; test: below 30 on any."
     },
     "rsi_overbought": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 43.7, 43.9, 35.7; test: above 70 on any."
+     "detail": "RSI(14) over the last 3 bars: 43.9, 35.7, 36.8; test: above 70 on any."
     },
     "rsi_low_40": {
      "state": "yes",
-     "detail": "RSI(14) over the last 3 bars: 43.7, 43.9, 35.7; test: 40 or under on any.",
+     "detail": "RSI(14) over the last 3 bars: 43.9, 35.7, 36.8; test: 40 or under on any.",
      "since": "2026-12-10"
     },
     "rsi_high_60": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 43.7, 43.9, 35.7; test: 60 or over on any."
+     "detail": "RSI(14) over the last 3 bars: 43.9, 35.7, 36.8; test: 60 or over on any."
     },
     "stoch_oversold": {
      "state": "no",
-     "detail": "Slow stochastic %K 56.4; test: below 20."
+     "detail": "Slow stochastic %K 40.6; test: below 20."
     },
     "stoch_overbought": {
      "state": "no",
-     "detail": "Slow stochastic %K 56.4; test: above 80."
+     "detail": "Slow stochastic %K 40.6; test: above 80."
     },
     "macd_above_trigger": {
      "state": "no",
@@ -6588,7 +10050,7 @@
     },
     "volume_high": {
      "state": "no",
-     "detail": "Volume 1.21 times the average of the 20 bars before."
+     "detail": "Volume 1.03 times the average of the 20 bars before."
     },
     "obv_rising": {
      "state": "no",
@@ -6661,7 +10123,7 @@
      "first_touch": "2026-08-13",
      "last_touch": "2026-10-28",
      "known_since": "2026-10-30",
-     "distance_atr": 5.29,
+     "distance_atr": 5.25,
      "near": false
     },
     {
@@ -6672,7 +10134,7 @@
      "first_touch": "2026-08-13",
      "last_touch": "2026-09-22",
      "known_since": "2026-10-01",
-     "distance_atr": 5.34,
+     "distance_atr": 5.3,
      "near": false
     },
     {
@@ -6683,7 +10145,7 @@
      "first_touch": "2026-08-13",
      "last_touch": "2026-11-04",
      "known_since": "2026-11-05",
-     "distance_atr": 5.34,
+     "distance_atr": 5.3,
      "near": false
     }
    ],
@@ -6704,29 +10166,34 @@
         "rsi_low_40"
        ]
       },
-      "against": [],
+      "against": [
+       "weekly_trend_down"
+      ],
       "label": "1 of 3",
       "match": "partial",
-      "checklist": "Triple-screen (up) checklist: 1 of 3 ticked."
+      "checklist": "Triple-screen (up) checklist: 1 of 3 ticked. Against: Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
      },
      "short": {
-      "met": 1,
+      "met": 2,
       "judged": 3,
       "of": 3,
       "parts": {
-       "tide": "no",
+       "tide": "yes",
        "wave": "no",
        "entry": "yes"
       },
       "met_by": {
+       "tide": [
+        "weekly_trend_down"
+       ],
        "entry": [
         "below_prev_low"
        ]
       },
       "against": [],
-      "label": "1 of 3",
-      "match": "partial",
-      "checklist": "Triple-screen (down) checklist: 1 of 3 ticked."
+      "label": "2 of 3",
+      "match": "near match",
+      "checklist": "Triple-screen (down) checklist: 2 of 3 ticked."
      },
      "mixed": false
     },
@@ -6748,11 +10215,12 @@
        ]
       },
       "against": [
-       "macd_hist_falling"
+       "macd_hist_falling",
+       "weekly_trend_down"
       ],
       "label": "1 of 5",
       "match": "partial",
-      "checklist": "Pullback-to-support checklist: 1 of 5 ticked. Against: MACD histogram below its value one bar ago."
+      "checklist": "Pullback-to-support checklist: 1 of 5 ticked. Against: MACD histogram below its value one bar ago; Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
      },
      "short": {
       "met": 0,
@@ -7060,8 +10528,8 @@
    "symbol": "tsla",
    "name": "Tesla (TSLA)",
    "asset_class": "stock",
-   "as_of": "2026-12-10",
-   "bars_used": 1492,
+   "as_of": "2026-12-11",
+   "bars_used": 1493,
    "first_bar": "2021-01-04",
    "has_volume": true,
    "has_real_open": true,
@@ -7076,57 +10544,57 @@
      "detail": "2 of 4 tests pass; not met: 50-day below the 200-day; 50-day falling over 10 bars."
     },
     "weekly_trend_up": {
-     "state": "yes",
-     "detail": "Weekly 13-week EMA and weekly MACD histogram both rose (week ending 4 December 2026).",
-     "since": "2026-11-27"
+     "state": "no",
+     "detail": "Weekly impulse was red (week ending 11 December 2026)."
     },
     "weekly_trend_down": {
-     "state": "no",
-     "detail": "Weekly impulse was green (week ending 4 December 2026)."
+     "state": "yes",
+     "detail": "Weekly 13-week EMA and weekly MACD histogram both fell (week ending 11 December 2026).",
+     "since": "2026-12-11"
     },
     "adx_trending": {
      "state": "no",
-     "detail": "ADX(14) 14.9; test: 25 or more."
+     "detail": "ADX(14) 16.0; test: 25 or more."
     },
     "adx_no_trend": {
      "state": "yes",
-     "detail": "ADX(14) 14.9; test: below 20.",
+     "detail": "ADX(14) 16.0; test: below 20.",
      "since": "2026-09-29"
     },
     "di_up": {
      "state": "no",
-     "detail": "+DI 19.8, -DI 35.9."
+     "detail": "+DI 19.1, -DI 35.4."
     },
     "di_down": {
      "state": "yes",
-     "detail": "+DI 19.8, -DI 35.9.",
+     "detail": "+DI 19.1, -DI 35.4.",
      "since": "2026-12-07"
     },
     "rsi_oversold": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 42.2, 38.3, 38.1; test: below 30 on any."
+     "detail": "RSI(14) over the last 3 bars: 38.3, 38.1, 38.6; test: below 30 on any."
     },
     "rsi_overbought": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 42.2, 38.3, 38.1; test: above 70 on any."
+     "detail": "RSI(14) over the last 3 bars: 38.3, 38.1, 38.6; test: above 70 on any."
     },
     "rsi_low_40": {
      "state": "yes",
-     "detail": "RSI(14) over the last 3 bars: 42.2, 38.3, 38.1; test: 40 or under on any.",
+     "detail": "RSI(14) over the last 3 bars: 38.3, 38.1, 38.6; test: 40 or under on any.",
      "since": "2026-12-09"
     },
     "rsi_high_60": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 42.2, 38.3, 38.1; test: 60 or over on any."
+     "detail": "RSI(14) over the last 3 bars: 38.3, 38.1, 38.6; test: 60 or over on any."
     },
     "stoch_oversold": {
      "state": "yes",
-     "detail": "Slow stochastic %K 11.1; test: below 20.",
+     "detail": "Slow stochastic %K 5.3; test: below 20.",
      "since": "2026-12-09"
     },
     "stoch_overbought": {
      "state": "no",
-     "detail": "Slow stochastic %K 11.1; test: above 80."
+     "detail": "Slow stochastic %K 5.3; test: above 80."
     },
     "macd_above_trigger": {
      "state": "no",
@@ -7183,9 +10651,8 @@
      "detail": "Close inside the lowest low of the previous 20 bars."
     },
     "above_prev_high": {
-     "state": "yes",
-     "detail": "High above the previous bar's high.",
-     "since": "2026-12-10"
+     "state": "no",
+     "detail": "High not above the previous bar's high."
     },
     "below_prev_low": {
      "state": "yes",
@@ -7194,7 +10661,7 @@
     },
     "volume_high": {
      "state": "no",
-     "detail": "Volume 0.94 times the average of the 20 bars before."
+     "detail": "Volume 0.89 times the average of the 20 bars before."
     },
     "obv_rising": {
      "state": "no",
@@ -7275,7 +10742,7 @@
      "first_touch": "2026-09-15",
      "last_touch": "2026-11-20",
      "known_since": "2026-11-23",
-     "distance_atr": -0.31,
+     "distance_atr": -0.26,
      "near": true
     },
     {
@@ -7286,7 +10753,7 @@
      "first_touch": "2026-05-13",
      "last_touch": "2026-12-03",
      "known_since": "2026-12-07",
-     "distance_atr": 3.37,
+     "distance_atr": 3.44,
      "near": false
     },
     {
@@ -7297,7 +10764,7 @@
      "first_touch": "2026-01-23",
      "last_touch": "2026-07-01",
      "known_since": "2026-07-02",
-     "distance_atr": 3.46,
+     "distance_atr": 3.53,
      "near": false
     },
     {
@@ -7308,7 +10775,7 @@
      "first_touch": "2026-01-23",
      "last_touch": "2026-05-13",
      "known_since": "2026-05-18",
-     "distance_atr": 4.5,
+     "distance_atr": 4.6,
      "near": false
     }
    ],
@@ -7329,52 +10796,50 @@
    "recipes": {
     "triple_screen": {
      "long": {
-      "met": 3,
-      "judged": 3,
-      "of": 3,
-      "parts": {
-       "tide": "yes",
-       "wave": "yes",
-       "entry": "yes"
-      },
-      "met_by": {
-       "tide": [
-        "weekly_trend_up"
-       ],
-       "wave": [
-        "stoch_oversold",
-        "rsi_low_40"
-       ],
-       "entry": [
-        "above_prev_high"
-       ]
-      },
-      "against": [],
-      "label": "3 of 3",
-      "match": "full match",
-      "checklist": "Triple-screen (up) checklist: 3 of 3 ticked."
-     },
-     "short": {
       "met": 1,
       "judged": 3,
       "of": 3,
       "parts": {
        "tide": "no",
+       "wave": "yes",
+       "entry": "no"
+      },
+      "met_by": {
+       "wave": [
+        "stoch_oversold",
+        "rsi_low_40"
+       ]
+      },
+      "against": [
+       "weekly_trend_down"
+      ],
+      "label": "1 of 3",
+      "match": "partial",
+      "checklist": "Triple-screen (up) checklist: 1 of 3 ticked. Against: Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
+     },
+     "short": {
+      "met": 2,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "tide": "yes",
        "wave": "no",
        "entry": "yes"
       },
       "met_by": {
+       "tide": [
+        "weekly_trend_down"
+       ],
        "entry": [
         "below_prev_low"
        ]
       },
       "against": [
-       "weekly_trend_up",
        "at_support"
       ],
-      "label": "1 of 3",
-      "match": "partial",
-      "checklist": "Triple-screen (down) checklist: 1 of 3 ticked. Against: Weekly 13-week EMA and weekly MACD histogram both rising (Elder impulse green, last finished week); Low within 0.5 ATR above an unbroken support zone, close not below the zone."
+      "label": "2 of 3",
+      "match": "near match",
+      "checklist": "Triple-screen (down) checklist: 2 of 3 ticked. Against: Low within 0.5 ATR above an unbroken support zone, close not below the zone."
      },
      "mixed": false
     },
@@ -7403,11 +10868,12 @@
        ]
       },
       "against": [
-       "macd_hist_falling"
+       "macd_hist_falling",
+       "weekly_trend_down"
       ],
       "label": "3 of 5",
       "match": "partial",
-      "checklist": "Pullback-to-support checklist: 3 of 5 ticked. Against: MACD histogram below its value one bar ago."
+      "checklist": "Pullback-to-support checklist: 3 of 5 ticked. Against: MACD histogram below its value one bar ago; Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
      },
      "short": {
       "met": 1,
@@ -7425,12 +10891,10 @@
         "doji"
        ]
       },
-      "against": [
-       "weekly_trend_up"
-      ],
+      "against": [],
       "label": "1 of 5",
       "match": "partial",
-      "checklist": "Rally-to-resistance checklist: 1 of 5 ticked. Against: Weekly 13-week EMA and weekly MACD histogram both rising (Elder impulse green, last finished week)."
+      "checklist": "Rally-to-resistance checklist: 1 of 5 ticked."
      },
      "mixed": false
     },
@@ -7736,80 +11200,80 @@
    "symbol": "xom",
    "name": "Exxon Mobil (XOM)",
    "asset_class": "stock",
-   "as_of": "2026-12-10",
-   "bars_used": 1492,
+   "as_of": "2026-12-11",
+   "bars_used": 1493,
    "first_bar": "2021-01-04",
    "has_volume": true,
    "has_real_open": true,
    "chart": null,
    "conditions": {
     "trend_up_ma": {
-     "state": "yes",
-     "detail": "All four tests pass: close above the 200-day average; 50-day above the 200-day; 50-day rising over 10 bars; 200-day rising over 20 bars.",
-     "since": "2026-12-09"
+     "state": "no",
+     "detail": "2 of 4 tests pass; not met: close above the 200-day average; 50-day rising over 10 bars."
     },
     "trend_down_ma": {
      "state": "no",
-     "detail": "0 of 4 tests pass; not met: close below the 200-day average; 50-day below the 200-day; 50-day falling over 10 bars; 200-day falling over 20 bars."
+     "detail": "2 of 4 tests pass; not met: 50-day below the 200-day; 200-day falling over 20 bars."
     },
     "weekly_trend_up": {
      "state": "no",
-     "detail": "Weekly impulse was red (week ending 4 December 2026)."
+     "detail": "Weekly impulse was red (week ending 11 December 2026)."
     },
     "weekly_trend_down": {
      "state": "yes",
-     "detail": "Weekly 13-week EMA and weekly MACD histogram both fell (week ending 4 December 2026).",
+     "detail": "Weekly 13-week EMA and weekly MACD histogram both fell (week ending 11 December 2026).",
      "since": "2026-11-20"
     },
     "adx_trending": {
      "state": "no",
-     "detail": "ADX(14) 21.0; test: 25 or more."
+     "detail": "ADX(14) 21.9; test: 25 or more."
     },
     "adx_no_trend": {
      "state": "no",
-     "detail": "ADX(14) 21.0; test: below 20."
+     "detail": "ADX(14) 21.9; test: below 20."
     },
     "di_up": {
      "state": "no",
-     "detail": "+DI 21.1, -DI 25.5."
+     "detail": "+DI 17.6, -DI 36.0."
     },
     "di_down": {
      "state": "yes",
-     "detail": "+DI 21.1, -DI 25.5.",
+     "detail": "+DI 17.6, -DI 36.0.",
      "since": "2026-11-04"
     },
     "rsi_oversold": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 45.9, 47.2, 42.5; test: below 30 on any."
+     "detail": "RSI(14) over the last 3 bars: 47.2, 42.5, 30.5; test: below 30 on any."
     },
     "rsi_overbought": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 45.9, 47.2, 42.5; test: above 70 on any."
+     "detail": "RSI(14) over the last 3 bars: 47.2, 42.5, 30.5; test: above 70 on any."
     },
     "rsi_low_40": {
-     "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 45.9, 47.2, 42.5; test: 40 or under on any."
+     "state": "yes",
+     "detail": "RSI(14) over the last 3 bars: 47.2, 42.5, 30.5; test: 40 or under on any.",
+     "since": "2026-12-11"
     },
     "rsi_high_60": {
      "state": "no",
-     "detail": "RSI(14) over the last 3 bars: 45.9, 47.2, 42.5; test: 60 or over on any."
+     "detail": "RSI(14) over the last 3 bars: 47.2, 42.5, 30.5; test: 60 or over on any."
     },
     "stoch_oversold": {
      "state": "no",
-     "detail": "Slow stochastic %K 58.8; test: below 20."
+     "detail": "Slow stochastic %K 39.8; test: below 20."
     },
     "stoch_overbought": {
      "state": "no",
-     "detail": "Slow stochastic %K 58.8; test: above 80."
+     "detail": "Slow stochastic %K 39.8; test: above 80."
     },
     "macd_above_trigger": {
-     "state": "yes",
-     "detail": "MACD line above its 9-bar average line.",
-     "since": "2026-12-02"
+     "state": "no",
+     "detail": "MACD line below its 9-bar average line."
     },
     "macd_below_trigger": {
-     "state": "no",
-     "detail": "MACD line above its 9-bar average line."
+     "state": "yes",
+     "detail": "MACD line below its 9-bar average line.",
+     "since": "2026-12-11"
     },
     "macd_hist_rising": {
      "state": "no",
@@ -7838,11 +11302,12 @@
     },
     "bb_close_above_upper": {
      "state": "no",
-     "detail": "Close inside the bands."
+     "detail": "Close below the lower band."
     },
     "bb_close_below_lower": {
-     "state": "no",
-     "detail": "Close inside the bands."
+     "state": "yes",
+     "detail": "Close below the lower band.",
+     "since": "2026-12-11"
     },
     "bb_squeeze_recent": {
      "state": "no",
@@ -7853,8 +11318,9 @@
      "detail": "Close inside the highest high of the previous 20 bars."
     },
     "donchian_low_break": {
-     "state": "no",
-     "detail": "Close inside the lowest low of the previous 20 bars."
+     "state": "yes",
+     "detail": "Close beyond the lowest low of the previous 20 bars.",
+     "since": "2026-12-11"
     },
     "above_prev_high": {
      "state": "no",
@@ -7867,7 +11333,7 @@
     },
     "volume_high": {
      "state": "no",
-     "detail": "Volume 0.82 times the average of the 20 bars before."
+     "detail": "Volume 1.39 times the average of the 20 bars before."
     },
     "obv_rising": {
      "state": "yes",
@@ -7879,9 +11345,8 @@
      "detail": "On-balance volume above its 20-bar average."
     },
     "at_support": {
-     "state": "yes",
-     "detail": "Low within 0.5 ATR of an unbroken support zone, 4 touches, known since 1 December 2026.",
-     "since": "2026-12-08"
+     "state": "no",
+     "detail": "No unbroken support zone within 0.5 ATR of this bar."
     },
     "at_resistance": {
      "state": "no",
@@ -7892,8 +11357,9 @@
      "detail": "No close through an unbroken resistance zone in the last 3 bars."
     },
     "broke_support": {
-     "state": "no",
-     "detail": "No close through an unbroken support zone in the last 3 bars."
+     "state": "yes",
+     "detail": "Close on 11 December 2026 more than 0.5% below an unbroken support zone, 4 touches, known since 1 December 2026.",
+     "since": "2026-12-11"
     },
     "doji": {
      "state": "no",
@@ -7941,8 +11407,8 @@
      "first_touch": "2026-08-28",
      "last_touch": "2026-11-23",
      "known_since": "2026-12-01",
-     "distance_atr": 0.27,
-     "near": true
+     "distance_atr": -2.01,
+     "near": false
     }
    ],
    "patterns": [
@@ -7962,21 +11428,25 @@
    "recipes": {
     "triple_screen": {
      "long": {
-      "met": 0,
+      "met": 1,
       "judged": 3,
       "of": 3,
       "parts": {
        "tide": "no",
-       "wave": "no",
+       "wave": "yes",
        "entry": "no"
       },
-      "met_by": {},
+      "met_by": {
+       "wave": [
+        "rsi_low_40"
+       ]
+      },
       "against": [
        "weekly_trend_down"
       ],
-      "label": "0 of 3",
+      "label": "1 of 3",
       "match": "partial",
-      "checklist": "Triple-screen (up) checklist: 0 of 3 ticked. Against: Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
+      "checklist": "Triple-screen (up) checklist: 1 of 3 ticked. Against: Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
      },
      "short": {
       "met": 2,
@@ -7995,42 +11465,38 @@
         "below_prev_low"
        ]
       },
-      "against": [
-       "at_support"
-      ],
+      "against": [],
       "label": "2 of 3",
       "match": "near match",
-      "checklist": "Triple-screen (down) checklist: 2 of 3 ticked. Against: Low within 0.5 ATR above an unbroken support zone, close not below the zone."
+      "checklist": "Triple-screen (down) checklist: 2 of 3 ticked."
      },
      "mixed": false
     },
     "pullback_support": {
      "long": {
-      "met": 2,
+      "met": 1,
       "judged": 5,
       "of": 5,
       "parts": {
-       "trend": "yes",
-       "oscillator": "no",
-       "level": "yes",
+       "trend": "no",
+       "oscillator": "yes",
+       "level": "no",
        "candle": "no",
        "confirm": "no"
       },
       "met_by": {
-       "trend": [
-        "trend_up_ma"
-       ],
-       "level": [
-        "at_support"
+       "oscillator": [
+        "rsi_low_40"
        ]
       },
       "against": [
+       "broke_support",
        "macd_hist_falling",
        "weekly_trend_down"
       ],
-      "label": "2 of 5",
+      "label": "1 of 5",
       "match": "partial",
-      "checklist": "Pullback-to-support checklist: 2 of 5 ticked. Against: MACD histogram below its value one bar ago; Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
+      "checklist": "Pullback-to-support checklist: 1 of 5 ticked. Against: A close more than 0.5% below an unbroken support zone in the last 3 bars; MACD histogram below its value one bar ago; Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
      },
      "short": {
       "met": 0,
@@ -8053,24 +11519,22 @@
     },
     "candle_at_level": {
      "long": {
-      "met": 1,
+      "met": 0,
       "judged": 4,
       "of": 4,
       "parts": {
-       "level": "yes",
+       "level": "no",
        "candle": "no",
        "confirm": "no",
        "volume": "no"
       },
-      "met_by": {
-       "level": [
-        "at_support"
-       ]
-      },
-      "against": [],
-      "label": "1 of 4",
+      "met_by": {},
+      "against": [
+       "broke_support"
+      ],
+      "label": "0 of 4",
       "match": "partial",
-      "checklist": "Candle-at-support checklist: 1 of 4 ticked."
+      "checklist": "Candle-at-support checklist: 0 of 4 ticked. Against: A close more than 0.5% below an unbroken support zone in the last 3 bars."
      },
      "short": {
       "met": 0,
@@ -8083,12 +11547,10 @@
        "volume": "no"
       },
       "met_by": {},
-      "against": [
-       "trend_up_ma"
-      ],
+      "against": [],
       "label": "0 of 4",
       "match": "partial",
-      "checklist": "Candle-at-resistance checklist: 0 of 4 ticked. Against: Price above a rising 200-day average, with the 50-day above it and rising."
+      "checklist": "Candle-at-resistance checklist: 0 of 4 ticked."
      },
      "mixed": false
     },
@@ -8113,46 +11575,28 @@
       "checklist": "Squeeze-break (up) checklist: 1 of 3 ticked."
      },
      "short": {
-      "met": 0,
+      "met": 1,
       "judged": 3,
       "of": 3,
       "parts": {
        "squeeze": "no",
-       "break": "no",
+       "break": "yes",
        "volume": "no"
       },
-      "met_by": {},
-      "against": [
-       "at_support"
-      ],
-      "label": "0 of 3",
+      "met_by": {
+       "break": [
+        "bb_close_below_lower"
+       ]
+      },
+      "against": [],
+      "label": "1 of 3",
       "match": "partial",
-      "checklist": "Squeeze-break (down) checklist: 0 of 3 ticked. Against: Low within 0.5 ATR above an unbroken support zone, close not below the zone."
+      "checklist": "Squeeze-break (down) checklist: 1 of 3 ticked."
      },
      "mixed": false
     },
     "channel_break": {
      "long": {
-      "met": 1,
-      "judged": 4,
-      "of": 4,
-      "parts": {
-       "break": "no",
-       "trend": "yes",
-       "strength": "no",
-       "volume": "no"
-      },
-      "met_by": {
-       "trend": [
-        "trend_up_ma"
-       ]
-      },
-      "against": [],
-      "label": "1 of 4",
-      "match": "partial",
-      "checklist": "Channel-break (up) checklist: 1 of 4 ticked."
-     },
-     "short": {
       "met": 0,
       "judged": 4,
       "of": 4,
@@ -8163,12 +11607,30 @@
        "volume": "no"
       },
       "met_by": {},
-      "against": [
-       "at_support"
-      ],
+      "against": [],
       "label": "0 of 4",
       "match": "partial",
-      "checklist": "Channel-break (down) checklist: 0 of 4 ticked. Against: Low within 0.5 ATR above an unbroken support zone, close not below the zone."
+      "checklist": "Channel-break (up) checklist: 0 of 4 ticked."
+     },
+     "short": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "break": "yes",
+       "trend": "no",
+       "strength": "no",
+       "volume": "no"
+      },
+      "met_by": {
+       "break": [
+        "donchian_low_break"
+       ]
+      },
+      "against": [],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Channel-break (down) checklist: 1 of 4 ticked."
      },
      "mixed": false
     },
@@ -8202,89 +11664,77 @@
        "obv": "no"
       },
       "met_by": {},
-      "against": [
-       "at_support",
-       "trend_up_ma"
-      ],
+      "against": [],
       "label": "0 of 3",
       "match": "partial",
-      "checklist": "Pattern-break (down) checklist: 0 of 3 ticked. Against: Low within 0.5 ATR above an unbroken support zone, close not below the zone; Price above a rising 200-day average, with the 50-day above it and rising."
+      "checklist": "Pattern-break (down) checklist: 0 of 3 ticked."
      },
      "mixed": false
     },
     "trend_agreement": {
      "long": {
-      "met": 3,
+      "met": 1,
       "judged": 5,
       "of": 5,
       "parts": {
-       "ma": "yes",
+       "ma": "no",
        "dm": "no",
        "strength": "no",
-       "momentum": "yes",
+       "momentum": "no",
        "volume": "yes"
       },
       "met_by": {
-       "ma": [
-        "trend_up_ma"
-       ],
-       "momentum": [
-        "macd_above_trigger"
-       ],
        "volume": [
         "obv_rising"
        ]
       },
       "against": [],
-      "label": "3 of 5",
+      "label": "1 of 5",
       "match": "partial",
-      "checklist": "Trend-agreement (up) checklist: 3 of 5 ticked."
+      "checklist": "Trend-agreement (up) checklist: 1 of 5 ticked."
      },
      "short": {
-      "met": 1,
+      "met": 2,
       "judged": 5,
       "of": 5,
       "parts": {
        "ma": "no",
        "dm": "yes",
        "strength": "no",
-       "momentum": "no",
+       "momentum": "yes",
        "volume": "no"
       },
       "met_by": {
        "dm": [
         "di_down"
+       ],
+       "momentum": [
+        "macd_below_trigger"
        ]
       },
-      "against": [
-       "at_support"
-      ],
-      "label": "1 of 5",
+      "against": [],
+      "label": "2 of 5",
       "match": "partial",
-      "checklist": "Trend-agreement (down) checklist: 1 of 5 ticked. Against: Low within 0.5 ATR above an unbroken support zone, close not below the zone."
+      "checklist": "Trend-agreement (down) checklist: 2 of 5 ticked."
      },
      "mixed": false
     },
     "divergence_extreme": {
      "long": {
-      "met": 1,
+      "met": 0,
       "judged": 4,
       "of": 4,
       "parts": {
        "divergence": "no",
        "extreme": "no",
-       "level": "yes",
+       "level": "no",
        "turn": "no"
       },
-      "met_by": {
-       "level": [
-        "at_support"
-       ]
-      },
+      "met_by": {},
       "against": [],
-      "label": "1 of 4",
+      "label": "0 of 4",
       "match": "partial",
-      "checklist": "Divergence (up) checklist: 1 of 4 ticked."
+      "checklist": "Divergence (up) checklist: 0 of 4 ticked."
      },
      "short": {
       "met": 1,
@@ -8301,35 +11751,32 @@
         "macd_hist_falling"
        ]
       },
-      "against": [
-       "trend_up_ma"
-      ],
+      "against": [],
       "label": "1 of 4",
       "match": "partial",
-      "checklist": "Divergence (down) checklist: 1 of 4 ticked. Against: Price above a rising 200-day average, with the 50-day above it and rising."
+      "checklist": "Divergence (down) checklist: 1 of 4 ticked."
      },
      "mixed": false
     },
     "range_reversal": {
      "long": {
-      "met": 1,
+      "met": 0,
       "judged": 4,
       "of": 4,
       "parts": {
        "range": "no",
-       "level": "yes",
+       "level": "no",
        "oscillator": "no",
        "candle": "no"
       },
-      "met_by": {
-       "level": [
-        "at_support"
-       ]
-      },
-      "against": [],
-      "label": "1 of 4",
+      "met_by": {},
+      "against": [
+       "donchian_low_break",
+       "broke_support"
+      ],
+      "label": "0 of 4",
       "match": "partial",
-      "checklist": "Range-reversal (up) checklist: 1 of 4 ticked."
+      "checklist": "Range-reversal (up) checklist: 0 of 4 ticked. Against: Close below the lowest low of the 20 bars before; A close more than 0.5% below an unbroken support zone in the last 3 bars."
      },
      "short": {
       "met": 0,
@@ -8352,5 +11799,58 @@
    },
    "data_source": "live"
   }
- ]
+ ],
+ "history": {
+  "study_id": "scanner_history_v1",
+  "generated": "2026-12-12T02:55:53Z",
+  "sample": {
+   "markets": [
+    "spy",
+    "qqq",
+    "iwm",
+    "aapl",
+    "msft",
+    "nvda",
+    "amzn",
+    "jpm",
+    "xom",
+    "tsla"
+   ],
+   "bars": "daily, indicator-lab fixtures",
+   "from": "2022-03-14",
+   "to": "2025-10-29",
+   "holdout_from": "2025-10-30",
+   "holdout": "not read",
+   "warmup_bars": 300,
+   "fixtures": {
+    "spy": "0a234d193ad74a8795394f14f37184b794215a22d05b817b43f36863081dc302",
+    "qqq": "f817d9b3be88c75344aa15d2cb7093557f24939b181efa0389f4940031d7bd3a",
+    "iwm": "583c35b830e7759553809afa55b461409ab7036ffb12a67687df1e072503fde3",
+    "aapl": "9b5a7e880ee78eed61152a3913f75945f5093fb3c886f8f79cc9b4609c75a828",
+    "msft": "b385d856d1b0af948a7d09ceba27a77f037a40af084e7f9ae46f77a76e5a13b2",
+    "nvda": "0830b9d0a7019f3ab4b1983fdd6f4650aa87bb476b6e2eaae8068cadb08d8f7d",
+    "amzn": "357bb39d6bd4ac2164b9bad56d18d06d818fbd51026ad00442372d2a79194c0d",
+    "jpm": "4543674e81d0a512ebeb93ec6f764d454a5a0801c06275521fbb964d678e28ac",
+    "xom": "401a6ab67f2d926c78970fa67aeb8f6c043a1a88e90593641cf9516f2d61d878",
+    "tsla": "33cc1a70064f12838093915378e7730d8b32f09d6ca3acdded1461a12fe5e11a"
+   }
+  },
+  "page_line": "10 markets, daily bars, March 2022 to October 2025.",
+  "fixed_line": "What happened in this sample, not what will happen. Large US stocks and funds in a mostly rising period, 2022 to 2025.",
+  "label": "exploratory, not a tested result",
+  "variants_looked_at": 108,
+  "variants_note": "9 checklists, 2 sides, 3 horizons, full and near match. Percent and ATR are two units of the same move.",
+  "method": [
+   "A full match is a bar where every part of the checklist was ticked and the bar before was not a full match. A near match is a bar where all but one part was ticked, every part could be judged, and the bar before was not a near match.",
+   "Every condition is read as it stood on that bar, from bars up to that bar only: patterns from the bar they were first seen, swings from the bar that confirmed them. A cut test re-ran the scan on bars up to each full-match bar.",
+   "The move is measured from the open of the next bar to the close 5, 10 and 20 bars later, a small spread charged both ways, in percent and in ATR (average true range of the 14 bars up to the match bar). For the down form a fall counts as a positive move.",
+   "After a case in a market, further cases of the same checklist and side in that market within 20 bars are skipped and counted, so no move is counted twice.",
+   "Random days: same market, same calendar quarter, same count, 2,000 draws. Random days with the first part ticked: the same, drawn only from bars where the checklist's first part alone was ticked.",
+   "Under 30 cases only the count is shown. No spread under 12 months with a case."
+  ],
+  "cut_check": {
+   "bars_checked": 369,
+   "mismatches": 0
+  }
+ }
 }

@@ -138,3 +138,4 @@ details.group>ul{margin:0;padding:4px 14px 12px 32px}
 .scan-sr,.scan-fam legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .scan-box{display:flex;gap:8px;align-items:flex-start;padding:4px 0}
 .scan-box input{width:20px;height:20px;margin-top:4px;flex:none}
+.scan-hist{font-size:.92rem;margin:.5em 0}.scan-hist ul{margin:.3em 0 .3em 1.2em;padding:0}
