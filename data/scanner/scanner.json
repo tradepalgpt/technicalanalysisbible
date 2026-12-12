@@ -1,0 +1,7395 @@
+{
+ "schema": 1,
+ "generated": "2026-12-12T01:20:27Z",
+ "engine": {
+  "indicator_lab": "9d15b41",
+  "backtest_core": null,
+  "scanner": "1.0.0"
+ },
+ "bars": "daily, completed bars only",
+ "links": {
+  "methods": "/methods/#scanner",
+  "risk": "/risk-warning/"
+ },
+ "notes": [
+  "Checklists show what the textbooks look for, ticked or not. They are not advice and say nothing about what happens next.",
+  "Detector quality scores are never used to rank or filter anything.",
+  "At support / at resistance use 0.5 ATR as the near distance: a proposed default awaiting confirmation."
+ ],
+ "conditions": [
+  {
+   "id": "trend_up_ma",
+   "spec_no": "1",
+   "label": "Price above a rising 200-day average, with the 50-day above it and rising",
+   "side": "up",
+   "family": "trend",
+   "reads": [
+    "simple-moving-average"
+   ],
+   "guide": "simple-moving-average",
+   "params": {
+    "fast": 50,
+    "slow": 200
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "trend_down_ma",
+   "spec_no": "2",
+   "label": "Price below a falling 200-day average, with the 50-day below it and falling",
+   "side": "down",
+   "family": "trend",
+   "reads": [
+    "simple-moving-average"
+   ],
+   "guide": "simple-moving-average",
+   "params": {
+    "fast": 50,
+    "slow": 200
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "weekly_trend_up",
+   "spec_no": "3",
+   "label": "Weekly 13-week EMA and weekly MACD histogram both rising (Elder impulse green, last finished week)",
+   "side": "up",
+   "family": "trend",
+   "reads": [
+    "elder-impulse-system"
+   ],
+   "guide": "elder-impulse-system",
+   "params": {
+    "ema_period": 13,
+    "fast": 12,
+    "slow": 26,
+    "trigger": 9
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "weekly_trend_down",
+   "spec_no": "4",
+   "label": "Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)",
+   "side": "down",
+   "family": "trend",
+   "reads": [
+    "elder-impulse-system"
+   ],
+   "guide": "elder-impulse-system",
+   "params": {
+    "ema_period": 13,
+    "fast": 12,
+    "slow": 26,
+    "trigger": 9
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "adx_trending",
+   "spec_no": "5",
+   "label": "ADX(14) at or above 25",
+   "side": "context",
+   "family": "trend-strength",
+   "reads": [
+    "adx"
+   ],
+   "guide": "adx",
+   "params": {
+    "period": 14,
+    "level": 25
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "adx_no_trend",
+   "spec_no": "6",
+   "label": "ADX(14) below 20",
+   "side": "context",
+   "family": "trend-strength",
+   "reads": [
+    "adx"
+   ],
+   "guide": "adx",
+   "params": {
+    "period": 14,
+    "level": 20
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "di_up",
+   "spec_no": "7",
+   "label": "+DI(14) above -DI(14)",
+   "side": "up",
+   "family": "trend-strength",
+   "reads": [
+    "dmi"
+   ],
+   "guide": "dmi",
+   "params": {
+    "period": 14
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "di_down",
+   "spec_no": "8",
+   "label": "-DI(14) above +DI(14)",
+   "side": "down",
+   "family": "trend-strength",
+   "reads": [
+    "dmi"
+   ],
+   "guide": "dmi",
+   "params": {
+    "period": 14
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "rsi_oversold",
+   "spec_no": "9",
+   "label": "RSI(14) below 30 on this bar or either of the two before",
+   "side": "up",
+   "family": "momentum",
+   "reads": [
+    "rsi"
+   ],
+   "guide": "rsi",
+   "params": {
+    "period": 14,
+    "level": 30,
+    "bars": 3
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "rsi_overbought",
+   "spec_no": "10",
+   "label": "RSI(14) above 70 on this bar or either of the two before",
+   "side": "down",
+   "family": "momentum",
+   "reads": [
+    "rsi"
+   ],
+   "guide": "rsi",
+   "params": {
+    "period": 14,
+    "level": 70,
+    "bars": 3
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "rsi_low_40",
+   "spec_no": "11",
+   "label": "RSI(14) at or below 40 on this bar or either of the two before (Brown's range rule)",
+   "side": "up",
+   "family": "momentum",
+   "reads": [
+    "rsi"
+   ],
+   "guide": "rsi",
+   "params": {
+    "period": 14,
+    "level": 40,
+    "bars": 3
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "rsi_high_60",
+   "spec_no": "12",
+   "label": "RSI(14) at or above 60 on this bar or either of the two before (Brown's range rule)",
+   "side": "down",
+   "family": "momentum",
+   "reads": [
+    "rsi"
+   ],
+   "guide": "rsi",
+   "params": {
+    "period": 14,
+    "level": 60,
+    "bars": 3
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "stoch_oversold",
+   "spec_no": "13",
+   "label": "Slow stochastic %K (14, 3, 3) below 20",
+   "side": "up",
+   "family": "momentum",
+   "reads": [
+    "stochastic-oscillator"
+   ],
+   "guide": "stochastic-oscillator",
+   "params": {
+    "k": 14,
+    "smooth_k": 3,
+    "d": 3,
+    "level": 20
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "stoch_overbought",
+   "spec_no": "14",
+   "label": "Slow stochastic %K (14, 3, 3) above 80",
+   "side": "down",
+   "family": "momentum",
+   "reads": [
+    "stochastic-oscillator"
+   ],
+   "guide": "stochastic-oscillator",
+   "params": {
+    "k": 14,
+    "smooth_k": 3,
+    "d": 3,
+    "level": 80
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "macd_above_trigger",
+   "spec_no": "15",
+   "label": "MACD line (12, 26, 9) above its 9-bar average line",
+   "side": "up",
+   "family": "momentum",
+   "reads": [
+    "macd"
+   ],
+   "guide": "macd",
+   "params": {
+    "fast": 12,
+    "slow": 26,
+    "average": 9
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "macd_below_trigger",
+   "spec_no": "16",
+   "label": "MACD line (12, 26, 9) below its 9-bar average line",
+   "side": "down",
+   "family": "momentum",
+   "reads": [
+    "macd"
+   ],
+   "guide": "macd",
+   "params": {
+    "fast": 12,
+    "slow": 26,
+    "average": 9
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "macd_hist_rising",
+   "spec_no": "17",
+   "label": "MACD histogram above its value one bar ago",
+   "side": "up",
+   "family": "momentum",
+   "reads": [
+    "macd-histogram"
+   ],
+   "guide": "macd-histogram",
+   "params": {
+    "fast": 12,
+    "slow": 26,
+    "average": 9
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "macd_hist_falling",
+   "spec_no": "18",
+   "label": "MACD histogram below its value one bar ago",
+   "side": "down",
+   "family": "momentum",
+   "reads": [
+    "macd-histogram"
+   ],
+   "guide": "macd-histogram",
+   "params": {
+    "fast": 12,
+    "slow": 26,
+    "average": 9
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "divergence_up",
+   "spec_no": "19",
+   "label": "Regular RSI divergence at a lower price low, first seen in the last 5 bars",
+   "side": "up",
+   "family": "momentum",
+   "reads": [
+    "divergence"
+   ],
+   "guide": "divergence",
+   "params": {},
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": false,
+   "why_off": "switched off until the divergence detector passes the cut test and is signed off (spec 3.3, problem A)"
+  },
+  {
+   "id": "divergence_down",
+   "spec_no": "20",
+   "label": "Regular RSI divergence at a higher price high, first seen in the last 5 bars",
+   "side": "down",
+   "family": "momentum",
+   "reads": [
+    "divergence"
+   ],
+   "guide": "divergence",
+   "params": {},
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": false,
+   "why_off": "switched off until the divergence detector passes the cut test and is signed off (spec 3.3, problem A)"
+  },
+  {
+   "id": "bb_close_above_upper",
+   "spec_no": "21",
+   "label": "Close above the upper Bollinger Band (20, 2)",
+   "side": "context",
+   "family": "volatility",
+   "reads": [
+    "bollinger-bands"
+   ],
+   "guide": "bollinger-bands",
+   "params": {
+    "period": 20,
+    "stdev": 2.0
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "bb_close_below_lower",
+   "spec_no": "22",
+   "label": "Close below the lower Bollinger Band (20, 2)",
+   "side": "context",
+   "family": "volatility",
+   "reads": [
+    "bollinger-bands"
+   ],
+   "guide": "bollinger-bands",
+   "params": {
+    "period": 20,
+    "stdev": 2.0
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "bb_squeeze_recent",
+   "spec_no": "23",
+   "label": "Bollinger BandWidth at its lowest of the last 125 bars, on any of the last 10 bars",
+   "side": "context",
+   "family": "volatility",
+   "reads": [
+    "bollinger-squeeze"
+   ],
+   "guide": "bollinger-squeeze",
+   "params": {
+    "lookback": 125,
+    "recent_bars": 10
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "donchian_high_break",
+   "spec_no": "24",
+   "label": "Close above the highest high of the 20 bars before",
+   "side": "up",
+   "family": "breakout",
+   "reads": [
+    "donchian-channels"
+   ],
+   "guide": "donchian-channels",
+   "params": {
+    "period": 20
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "donchian_low_break",
+   "spec_no": "25",
+   "label": "Close below the lowest low of the 20 bars before",
+   "side": "down",
+   "family": "breakout",
+   "reads": [
+    "donchian-channels"
+   ],
+   "guide": "donchian-channels",
+   "params": {
+    "period": 20
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "above_prev_high",
+   "spec_no": "26",
+   "label": "High of this bar above the high of the bar before",
+   "side": "up",
+   "family": "breakout",
+   "reads": [
+    "previous-day-high-low"
+   ],
+   "guide": "previous-day-high-low",
+   "params": {},
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "below_prev_low",
+   "spec_no": "27",
+   "label": "Low of this bar below the low of the bar before",
+   "side": "down",
+   "family": "breakout",
+   "reads": [
+    "previous-day-high-low"
+   ],
+   "guide": "previous-day-high-low",
+   "params": {},
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "volume_high",
+   "spec_no": "28",
+   "label": "Volume at least 1.5 times the average of the 20 bars before",
+   "side": "context",
+   "family": "volume",
+   "reads": [
+    "relative-volume"
+   ],
+   "guide": "relative-volume",
+   "params": {
+    "period": 20,
+    "exclude_current": 1,
+    "level": 1.5
+   },
+   "needs_volume": true,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "obv_rising",
+   "spec_no": "29",
+   "label": "On-balance volume above its 20-bar average",
+   "side": "up",
+   "family": "volume",
+   "reads": [
+    "on-balance-volume"
+   ],
+   "guide": "on-balance-volume",
+   "params": {
+    "ma_period": 20
+   },
+   "needs_volume": true,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "obv_falling",
+   "spec_no": "30",
+   "label": "On-balance volume below its 20-bar average",
+   "side": "down",
+   "family": "volume",
+   "reads": [
+    "on-balance-volume"
+   ],
+   "guide": "on-balance-volume",
+   "params": {
+    "ma_period": 20
+   },
+   "needs_volume": true,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "at_support",
+   "spec_no": "31",
+   "label": "Low within 0.5 ATR above an unbroken support zone, close not below the zone",
+   "side": "up",
+   "family": "levels",
+   "reads": [
+    "support-and-resistance",
+    "atr"
+   ],
+   "guide": "support-and-resistance",
+   "params": {
+    "atr_mult": 0.5,
+    "break_pct": 0.005,
+    "max_age_bars": 250,
+    "atr_mult_status": "proposed, needs Dean's confirmation"
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "at_resistance",
+   "spec_no": "32",
+   "label": "High within 0.5 ATR below an unbroken resistance zone, close not above the zone",
+   "side": "down",
+   "family": "levels",
+   "reads": [
+    "support-and-resistance",
+    "atr"
+   ],
+   "guide": "support-and-resistance",
+   "params": {
+    "atr_mult": 0.5,
+    "break_pct": 0.005,
+    "max_age_bars": 250,
+    "atr_mult_status": "proposed, needs Dean's confirmation"
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "broke_resistance",
+   "spec_no": "33",
+   "label": "A close more than 0.5% above an unbroken resistance zone in the last 3 bars",
+   "side": "up",
+   "family": "levels",
+   "reads": [
+    "support-and-resistance"
+   ],
+   "guide": "role-reversal",
+   "params": {
+    "break_pct": 0.005,
+    "bars": 3
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "broke_support",
+   "spec_no": "34",
+   "label": "A close more than 0.5% below an unbroken support zone in the last 3 bars",
+   "side": "down",
+   "family": "levels",
+   "reads": [
+    "support-and-resistance"
+   ],
+   "guide": "role-reversal",
+   "params": {
+    "break_pct": 0.005,
+    "bars": 3
+   },
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": true
+  },
+  {
+   "id": "doji",
+   "spec_no": "35",
+   "label": "A doji (body no more than 10% of the range) on this bar or the one before",
+   "side": "context",
+   "family": "candle",
+   "reads": [
+    "doji"
+   ],
+   "guide": "doji",
+   "params": {
+    "max_body": 0.1,
+    "bars": 2
+   },
+   "needs_volume": false,
+   "needs_real_open": true,
+   "enabled": true
+  },
+  {
+   "id": "reversal_candle_up",
+   "spec_no": "36",
+   "label": "Reversal candle after a decline on this bar or the one before (hammer, engulfing, piercing line, morning star, morning doji star, harami, tweezer bottoms, dragonfly doji, pin bar)",
+   "side": "up",
+   "family": "candle",
+   "reads": [
+    "hammer",
+    "bullish-engulfing",
+    "piercing-line",
+    "morning-star",
+    "morning-doji-star",
+    "bullish-harami",
+    "tweezer-bottoms",
+    "dragonfly-doji",
+    "pin-bar"
+   ],
+   "guide": "hammer",
+   "params": {
+    "bars": 2
+   },
+   "needs_volume": false,
+   "needs_real_open": true,
+   "enabled": true
+  },
+  {
+   "id": "reversal_candle_down",
+   "spec_no": "37",
+   "label": "Reversal candle after an advance on this bar or the one before (shooting star, engulfing, dark cloud cover, evening star, evening doji star, harami, tweezer tops, gravestone doji, pin bar)",
+   "side": "down",
+   "family": "candle",
+   "reads": [
+    "shooting-star",
+    "bearish-engulfing",
+    "dark-cloud-cover",
+    "evening-star",
+    "evening-doji-star",
+    "bearish-harami",
+    "tweezer-tops",
+    "gravestone-doji",
+    "pin-bar"
+   ],
+   "guide": "shooting-star",
+   "params": {
+    "bars": 2
+   },
+   "needs_volume": false,
+   "needs_real_open": true,
+   "enabled": true
+  },
+  {
+   "id": "candle_confirmed_up",
+   "spec_no": "38",
+   "label": "A reversal candle or doji 1 to 3 bars ago, then a close above its high",
+   "side": "up",
+   "family": "candle",
+   "reads": [
+    "hammer",
+    "bullish-engulfing",
+    "piercing-line",
+    "morning-star",
+    "morning-doji-star",
+    "bullish-harami",
+    "tweezer-bottoms",
+    "dragonfly-doji",
+    "pin-bar",
+    "doji"
+   ],
+   "guide": "bullish-engulfing",
+   "params": {
+    "bars_ago": [
+     1,
+     3
+    ]
+   },
+   "needs_volume": false,
+   "needs_real_open": true,
+   "enabled": true
+  },
+  {
+   "id": "candle_confirmed_down",
+   "spec_no": "39",
+   "label": "A reversal candle or doji 1 to 3 bars ago, then a close below its low",
+   "side": "down",
+   "family": "candle",
+   "reads": [
+    "shooting-star",
+    "bearish-engulfing",
+    "dark-cloud-cover",
+    "evening-star",
+    "evening-doji-star",
+    "bearish-harami",
+    "tweezer-tops",
+    "gravestone-doji",
+    "pin-bar",
+    "doji"
+   ],
+   "guide": "bearish-engulfing",
+   "params": {
+    "bars_ago": [
+     1,
+     3
+    ]
+   },
+   "needs_volume": false,
+   "needs_real_open": true,
+   "enabled": true
+  },
+  {
+   "id": "pattern_break_up",
+   "spec_no": "40a",
+   "label": "Chart pattern completed by an upside close beyond its boundary, first seen in the last 5 bars",
+   "side": "up",
+   "family": "chart-pattern",
+   "reads": [
+    "double-bottom",
+    "triple-bottom",
+    "inverse-head-and-shoulders",
+    "ascending-triangle",
+    "cup-and-handle",
+    "bull-flag",
+    "falling-wedge",
+    "rectangle-pattern",
+    "symmetrical-triangle"
+   ],
+   "guide": "double-bottom",
+   "params": {},
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": false,
+   "why_off": "switched off until the chart pattern detectors pass the cut test and are signed off (spec 3.3 and 4.2)"
+  },
+  {
+   "id": "pattern_break_down",
+   "spec_no": "40b",
+   "label": "Chart pattern completed by a downside close beyond its boundary, first seen in the last 5 bars",
+   "side": "down",
+   "family": "chart-pattern",
+   "reads": [
+    "double-top",
+    "triple-top",
+    "head-and-shoulders",
+    "descending-triangle",
+    "bear-flag",
+    "rising-wedge",
+    "rectangle-pattern",
+    "symmetrical-triangle"
+   ],
+   "guide": "double-top",
+   "params": {},
+   "needs_volume": false,
+   "needs_real_open": false,
+   "enabled": false,
+   "why_off": "switched off until the chart pattern detectors pass the cut test and are signed off (spec 3.3 and 4.2)"
+  }
+ ],
+ "recipes": [
+  {
+   "id": "triple_screen",
+   "name": "Triple screen (Elder), up form",
+   "source": "Elder, Trading for a Living (1993); Come Into My Trading Room (2002)",
+   "guides": [
+    "multiple-time-frame-analysis",
+    "elder-impulse-system"
+   ],
+   "enabled": true,
+   "note": "Elder's second screen names Force Index, Elder-ray, stochastic and Williams %R. This checklist uses stochastic or RSI.",
+   "forms": {
+    "long": {
+     "name": "Triple screen (Elder), up form",
+     "checklist": "Triple-screen (up)",
+     "parts": [
+      {
+       "id": "tide",
+       "label": "Weekly tide rising",
+       "any_of": [
+        "weekly_trend_up"
+       ]
+      },
+      {
+       "id": "wave",
+       "label": "Daily wave against the tide (stochastic or RSI low)",
+       "any_of": [
+        "stoch_oversold",
+        "rsi_low_40"
+       ]
+      },
+      {
+       "id": "entry",
+       "label": "Price took out the previous bar's high",
+       "any_of": [
+        "above_prev_high"
+       ]
+      }
+     ],
+     "conflicts": [
+      "weekly_trend_down",
+      "at_resistance",
+      "candle_confirmed_down"
+     ],
+     "history": {
+      "status": "not_run"
+     }
+    },
+    "short": {
+     "name": "Triple screen (Elder), down form",
+     "checklist": "Triple-screen (down)",
+     "parts": [
+      {
+       "id": "tide",
+       "label": "Weekly tide falling",
+       "any_of": [
+        "weekly_trend_down"
+       ]
+      },
+      {
+       "id": "wave",
+       "label": "Daily wave against the tide (stochastic or RSI high)",
+       "any_of": [
+        "stoch_overbought",
+        "rsi_high_60"
+       ]
+      },
+      {
+       "id": "entry",
+       "label": "Price took out the previous bar's low",
+       "any_of": [
+        "below_prev_low"
+       ]
+      }
+     ],
+     "conflicts": [
+      "weekly_trend_up",
+      "at_support",
+      "candle_confirmed_up"
+     ],
+     "history": {
+      "status": "not_run"
+     }
+    }
+   }
+  },
+  {
+   "id": "pullback_support",
+   "name": "Pullback to support in an uptrend",
+   "source": "Murphy 1999; Nison 1991; Brown 1999",
+   "guides": [
+    "pullback-trading",
+    "confluence"
+   ],
+   "enabled": true,
+   "forms": {
+    "long": {
+     "name": "Pullback to support in an uptrend",
+     "checklist": "Pullback-to-support",
+     "parts": [
+      {
+       "id": "trend",
+       "label": "Uptrend",
+       "any_of": [
+        "trend_up_ma"
+       ]
+      },
+      {
+       "id": "oscillator",
+       "label": "Oscillator low",
+       "any_of": [
+        "rsi_oversold",
+        "rsi_low_40",
+        "stoch_oversold"
+       ]
+      },
+      {
+       "id": "level",
+       "label": "At support",
+       "any_of": [
+        "at_support"
+       ]
+      },
+      {
+       "id": "candle",
+       "label": "Reversal candle or doji",
+       "any_of": [
+        "reversal_candle_up",
+        "doji"
+       ]
+      },
+      {
+       "id": "confirm",
+       "label": "Confirmed by a higher close",
+       "any_of": [
+        "candle_confirmed_up"
+       ]
+      }
+     ],
+     "conflicts": [
+      "broke_support",
+      "macd_hist_falling",
+      "divergence_down",
+      "weekly_trend_down"
+     ],
+     "history": {
+      "status": "not_run"
+     }
+    },
+    "short": {
+     "name": "Rally to resistance in a downtrend",
+     "checklist": "Rally-to-resistance",
+     "parts": [
+      {
+       "id": "trend",
+       "label": "Downtrend",
+       "any_of": [
+        "trend_down_ma"
+       ]
+      },
+      {
+       "id": "oscillator",
+       "label": "Oscillator high",
+       "any_of": [
+        "rsi_overbought",
+        "rsi_high_60",
+        "stoch_overbought"
+       ]
+      },
+      {
+       "id": "level",
+       "label": "At resistance",
+       "any_of": [
+        "at_resistance"
+       ]
+      },
+      {
+       "id": "candle",
+       "label": "Reversal candle or doji",
+       "any_of": [
+        "reversal_candle_down",
+        "doji"
+       ]
+      },
+      {
+       "id": "confirm",
+       "label": "Confirmed by a lower close",
+       "any_of": [
+        "candle_confirmed_down"
+       ]
+      }
+     ],
+     "conflicts": [
+      "broke_resistance",
+      "macd_hist_rising",
+      "divergence_up",
+      "weekly_trend_up"
+     ],
+     "history": {
+      "status": "not_run"
+     }
+    }
+   }
+  },
+  {
+   "id": "candle_at_level",
+   "name": "Reversal candle at support, confirmed (Nison)",
+   "source": "Nison, Japanese Candlestick Charting Techniques (1991); Bulkowski, Encyclopedia of Candlestick Charts (2008)",
+   "guides": [
+    "support-and-resistance"
+   ],
+   "enabled": true,
+   "note": "When the opposite trend condition is ticked, this is a counter-trend checklist.",
+   "forms": {
+    "long": {
+     "name": "Reversal candle at support, confirmed (Nison)",
+     "checklist": "Candle-at-support",
+     "parts": [
+      {
+       "id": "level",
+       "label": "At support",
+       "any_of": [
+        "at_support"
+       ]
+      },
+      {
+       "id": "candle",
+       "label": "Reversal candle",
+       "any_of": [
+        "reversal_candle_up"
+       ]
+      },
+      {
+       "id": "confirm",
+       "label": "Confirmed by a higher close",
+       "any_of": [
+        "candle_confirmed_up"
+       ]
+      },
+      {
+       "id": "volume",
+       "label": "High volume on this bar",
+       "any_of": [
+        "volume_high"
+       ],
+       "note": "Version 1 checks volume on the latest bar only; the spec allows the candle bar or the confirmation bar."
+      }
+     ],
+     "conflicts": [
+      "trend_down_ma",
+      "broke_support"
+     ],
+     "history": {
+      "status": "not_run"
+     }
+    },
+    "short": {
+     "name": "Reversal candle at resistance, confirmed (Nison)",
+     "checklist": "Candle-at-resistance",
+     "parts": [
+      {
+       "id": "level",
+       "label": "At resistance",
+       "any_of": [
+        "at_resistance"
+       ]
+      },
+      {
+       "id": "candle",
+       "label": "Reversal candle",
+       "any_of": [
+        "reversal_candle_down"
+       ]
+      },
+      {
+       "id": "confirm",
+       "label": "Confirmed by a lower close",
+       "any_of": [
+        "candle_confirmed_down"
+       ]
+      },
+      {
+       "id": "volume",
+       "label": "High volume on this bar",
+       "any_of": [
+        "volume_high"
+       ],
+       "note": "Version 1 checks volume on the latest bar only; the spec allows the candle bar or the confirmation bar."
+      }
+     ],
+     "conflicts": [
+      "trend_up_ma",
+      "broke_resistance"
+     ],
+     "history": {
+      "status": "not_run"
+     }
+    }
+   }
+  },
+  {
+   "id": "squeeze_break",
+   "name": "Squeeze, then an upside break (Bollinger)",
+   "source": "Bollinger, Bollinger on Bollinger Bands (2001), Method I",
+   "guides": [
+    "bollinger-squeeze"
+   ],
+   "enabled": true,
+   "note": "Bollinger's own warning: the first move out of a squeeze often reverses (the head fake).",
+   "forms": {
+    "long": {
+     "name": "Squeeze, then an upside break (Bollinger)",
+     "checklist": "Squeeze-break (up)",
+     "parts": [
+      {
+       "id": "squeeze",
+       "label": "Recent squeeze",
+       "any_of": [
+        "bb_squeeze_recent"
+       ]
+      },
+      {
+       "id": "break",
+       "label": "Close outside the upper band",
+       "any_of": [
+        "bb_close_above_upper"
+       ]
+      },
+      {
+       "id": "volume",
+       "label": "Volume agrees",
+       "any_of": [
+        "volume_high",
+        "obv_rising"
+       ]
+      }
+     ],
+     "conflicts": [
+      "at_resistance",
+      "rsi_overbought"
+     ],
+     "history": {
+      "status": "not_run"
+     }
+    },
+    "short": {
+     "name": "Squeeze, then a downside break (Bollinger)",
+     "checklist": "Squeeze-break (down)",
+     "parts": [
+      {
+       "id": "squeeze",
+       "label": "Recent squeeze",
+       "any_of": [
+        "bb_squeeze_recent"
+       ]
+      },
+      {
+       "id": "break",
+       "label": "Close outside the lower band",
+       "any_of": [
+        "bb_close_below_lower"
+       ]
+      },
+      {
+       "id": "volume",
+       "label": "Volume agrees",
+       "any_of": [
+        "volume_high",
+        "obv_falling"
+       ]
+      }
+     ],
+     "conflicts": [
+      "at_support",
+      "rsi_oversold"
+     ],
+     "history": {
+      "status": "not_run"
+     }
+    }
+   }
+  },
+  {
+   "id": "channel_break",
+   "name": "Channel breakout with the trend (Donchian)",
+   "source": "Murphy 1999, the weekly rule; Faith, Way of the Turtle (2007)",
+   "guides": [
+    "donchian-channels",
+    "breakout-trading"
+   ],
+   "enabled": true,
+   "note": "RSI at an extreme is shown as context: trends can stay at extremes for a long time.",
+   "forms": {
+    "long": {
+     "name": "Channel breakout with the trend (Donchian)",
+     "checklist": "Channel-break (up)",
+     "parts": [
+      {
+       "id": "break",
+       "label": "Close beyond the 20-bar high",
+       "any_of": [
+        "donchian_high_break"
+       ]
+      },
+      {
+       "id": "trend",
+       "label": "Uptrend",
+       "any_of": [
+        "trend_up_ma"
+       ]
+      },
+      {
+       "id": "strength",
+       "label": "ADX 25 or more",
+       "any_of": [
+        "adx_trending"
+       ]
+      },
+      {
+       "id": "volume",
+       "label": "High volume on this bar",
+       "any_of": [
+        "volume_high"
+       ]
+      }
+     ],
+     "conflicts": [
+      "at_resistance",
+      "divergence_down",
+      "rsi_overbought"
+     ],
+     "history": {
+      "status": "not_run"
+     }
+    },
+    "short": {
+     "name": "Channel breakdown with the trend (Donchian)",
+     "checklist": "Channel-break (down)",
+     "parts": [
+      {
+       "id": "break",
+       "label": "Close beyond the 20-bar low",
+       "any_of": [
+        "donchian_low_break"
+       ]
+      },
+      {
+       "id": "trend",
+       "label": "Downtrend",
+       "any_of": [
+        "trend_down_ma"
+       ]
+      },
+      {
+       "id": "strength",
+       "label": "ADX 25 or more",
+       "any_of": [
+        "adx_trending"
+       ]
+      },
+      {
+       "id": "volume",
+       "label": "High volume on this bar",
+       "any_of": [
+        "volume_high"
+       ]
+      }
+     ],
+     "conflicts": [
+      "at_support",
+      "divergence_up",
+      "rsi_oversold"
+     ],
+     "history": {
+      "status": "not_run"
+     }
+    }
+   }
+  },
+  {
+   "id": "pattern_break",
+   "name": "Chart pattern break with volume",
+   "source": "Edwards and Magee; Bulkowski, Encyclopedia of Chart Patterns (2005)",
+   "guides": [
+    "double-bottom"
+   ],
+   "enabled": false,
+   "why_off": "waits for the chart pattern and divergence detectors to pass the cut test (spec 5, phase 2)",
+   "forms": {
+    "long": {
+     "name": "Chart pattern break with volume",
+     "checklist": "Pattern-break (up)",
+     "parts": [
+      {
+       "id": "pattern",
+       "label": "Chart pattern completed",
+       "any_of": [
+        "pattern_break_up"
+       ]
+      },
+      {
+       "id": "volume",
+       "label": "High volume on the break bar",
+       "any_of": [
+        "volume_high"
+       ]
+      },
+      {
+       "id": "obv",
+       "label": "On-balance volume agrees",
+       "any_of": [
+        "obv_rising"
+       ]
+      }
+     ],
+     "conflicts": [
+      "at_resistance",
+      "trend_down_ma"
+     ],
+     "history": {
+      "status": "not_run"
+     }
+    },
+    "short": {
+     "name": "Chart pattern break with volume, down form",
+     "checklist": "Pattern-break (down)",
+     "parts": [
+      {
+       "id": "pattern",
+       "label": "Chart pattern completed",
+       "any_of": [
+        "pattern_break_down"
+       ]
+      },
+      {
+       "id": "volume",
+       "label": "High volume on the break bar",
+       "any_of": [
+        "volume_high"
+       ]
+      },
+      {
+       "id": "obv",
+       "label": "On-balance volume agrees",
+       "any_of": [
+        "obv_falling"
+       ]
+      }
+     ],
+     "conflicts": [
+      "at_support",
+      "trend_up_ma"
+     ],
+     "history": {
+      "status": "not_run"
+     }
+    }
+   }
+  },
+  {
+   "id": "trend_agreement",
+   "name": "Trend agreement (Murphy, Wilder), up form",
+   "source": "Murphy 1999; Wilder, New Concepts in Technical Trading Systems (1978)",
+   "guides": [
+    "trend-following"
+   ],
+   "enabled": true,
+   "note": "Describes a trend in place, not an entry point. The least timely checklist.",
+   "forms": {
+    "long": {
+     "name": "Trend agreement (Murphy, Wilder), up form",
+     "checklist": "Trend-agreement (up)",
+     "parts": [
+      {
+       "id": "ma",
+       "label": "Moving averages",
+       "any_of": [
+        "trend_up_ma"
+       ]
+      },
+      {
+       "id": "dm",
+       "label": "Directional movement",
+       "any_of": [
+        "di_up"
+       ]
+      },
+      {
+       "id": "strength",
+       "label": "ADX 25 or more",
+       "any_of": [
+        "adx_trending"
+       ]
+      },
+      {
+       "id": "momentum",
+       "label": "MACD line above its average line",
+       "any_of": [
+        "macd_above_trigger"
+       ]
+      },
+      {
+       "id": "volume",
+       "label": "On-balance volume agrees",
+       "any_of": [
+        "obv_rising"
+       ]
+      }
+     ],
+     "conflicts": [
+      "divergence_down",
+      "at_resistance",
+      "candle_confirmed_down"
+     ],
+     "history": {
+      "status": "not_run"
+     }
+    },
+    "short": {
+     "name": "Trend agreement (Murphy, Wilder), down form",
+     "checklist": "Trend-agreement (down)",
+     "parts": [
+      {
+       "id": "ma",
+       "label": "Moving averages",
+       "any_of": [
+        "trend_down_ma"
+       ]
+      },
+      {
+       "id": "dm",
+       "label": "Directional movement",
+       "any_of": [
+        "di_down"
+       ]
+      },
+      {
+       "id": "strength",
+       "label": "ADX 25 or more",
+       "any_of": [
+        "adx_trending"
+       ]
+      },
+      {
+       "id": "momentum",
+       "label": "MACD line below its average line",
+       "any_of": [
+        "macd_below_trigger"
+       ]
+      },
+      {
+       "id": "volume",
+       "label": "On-balance volume agrees",
+       "any_of": [
+        "obv_falling"
+       ]
+      }
+     ],
+     "conflicts": [
+      "divergence_up",
+      "at_support",
+      "candle_confirmed_up"
+     ],
+     "history": {
+      "status": "not_run"
+     }
+    }
+   }
+  },
+  {
+   "id": "divergence_extreme",
+   "name": "Divergence at an extreme (Wilder, Murphy)",
+   "source": "Wilder 1978; Murphy 1999",
+   "guides": [
+    "divergence"
+   ],
+   "enabled": false,
+   "why_off": "waits for the chart pattern and divergence detectors to pass the cut test (spec 5, phase 2)",
+   "forms": {
+    "long": {
+     "name": "Divergence at an extreme (Wilder, Murphy)",
+     "checklist": "Divergence (up)",
+     "parts": [
+      {
+       "id": "divergence",
+       "label": "RSI divergence",
+       "any_of": [
+        "divergence_up"
+       ]
+      },
+      {
+       "id": "extreme",
+       "label": "First RSI low of the pair under 30",
+       "any_of": [
+        "divergence_up"
+       ],
+       "note": "Uses the divergence detector's zone setting; phase 2."
+      },
+      {
+       "id": "level",
+       "label": "At support",
+       "any_of": [
+        "at_support"
+       ]
+      },
+      {
+       "id": "turn",
+       "label": "MACD histogram rising or a confirmed candle",
+       "any_of": [
+        "macd_hist_rising",
+        "candle_confirmed_up"
+       ]
+      }
+     ],
+     "conflicts": [
+      "trend_down_ma"
+     ],
+     "history": {
+      "status": "not_run"
+     }
+    },
+    "short": {
+     "name": "Divergence at an extreme, down form",
+     "checklist": "Divergence (down)",
+     "parts": [
+      {
+       "id": "divergence",
+       "label": "RSI divergence",
+       "any_of": [
+        "divergence_down"
+       ]
+      },
+      {
+       "id": "extreme",
+       "label": "First RSI low of the pair under 30",
+       "any_of": [
+        "divergence_down"
+       ],
+       "note": "Uses the divergence detector's zone setting; phase 2."
+      },
+      {
+       "id": "level",
+       "label": "At resistance",
+       "any_of": [
+        "at_resistance"
+       ]
+      },
+      {
+       "id": "turn",
+       "label": "MACD histogram rising or a confirmed candle",
+       "any_of": [
+        "macd_hist_falling",
+        "candle_confirmed_down"
+       ]
+      }
+     ],
+     "conflicts": [
+      "trend_up_ma"
+     ],
+     "history": {
+      "status": "not_run"
+     }
+    }
+   }
+  },
+  {
+   "id": "range_reversal",
+   "name": "Range reversal at support (Murphy)",
+   "source": "Murphy 1999: oscillators work best in trading ranges; ADX tells a range from a trend",
+   "guides": [
+    "range-trading",
+    "mean-reversion"
+   ],
+   "enabled": true,
+   "forms": {
+    "long": {
+     "name": "Range reversal at support (Murphy)",
+     "checklist": "Range-reversal (up)",
+     "parts": [
+      {
+       "id": "range",
+       "label": "No trend (ADX under 20)",
+       "any_of": [
+        "adx_no_trend"
+       ]
+      },
+      {
+       "id": "level",
+       "label": "At support",
+       "any_of": [
+        "at_support"
+       ]
+      },
+      {
+       "id": "oscillator",
+       "label": "Oscillator low",
+       "any_of": [
+        "stoch_oversold",
+        "rsi_oversold"
+       ]
+      },
+      {
+       "id": "candle",
+       "label": "Reversal candle",
+       "any_of": [
+        "reversal_candle_up"
+       ]
+      }
+     ],
+     "conflicts": [
+      "donchian_low_break",
+      "broke_support",
+      "bb_squeeze_recent"
+     ],
+     "history": {
+      "status": "not_run"
+     }
+    },
+    "short": {
+     "name": "Range reversal at resistance (Murphy)",
+     "checklist": "Range-reversal (down)",
+     "parts": [
+      {
+       "id": "range",
+       "label": "No trend (ADX under 20)",
+       "any_of": [
+        "adx_no_trend"
+       ]
+      },
+      {
+       "id": "level",
+       "label": "At resistance",
+       "any_of": [
+        "at_resistance"
+       ]
+      },
+      {
+       "id": "oscillator",
+       "label": "Oscillator high",
+       "any_of": [
+        "stoch_overbought",
+        "rsi_overbought"
+       ]
+      },
+      {
+       "id": "candle",
+       "label": "Reversal candle",
+       "any_of": [
+        "reversal_candle_down"
+       ]
+      }
+     ],
+     "conflicts": [
+      "donchian_high_break",
+      "broke_resistance",
+      "bb_squeeze_recent"
+     ],
+     "history": {
+      "status": "not_run"
+     }
+    }
+   }
+  }
+ ],
+ "bundles": [
+  {
+   "id": "trend",
+   "name": "Trend",
+   "conditions": [
+    "trend_up_ma",
+    "trend_down_ma",
+    "weekly_trend_up",
+    "weekly_trend_down",
+    "adx_trending",
+    "adx_no_trend",
+    "di_up",
+    "di_down"
+   ],
+   "guides": [
+    "adx",
+    "alma",
+    "aroon",
+    "aroon-oscillator",
+    "choppiness-index",
+    "death-cross",
+    "dema",
+    "dmi",
+    "elder-impulse-system",
+    "exponential-moving-average",
+    "gator-oscillator",
+    "golden-cross",
+    "heikin-ashi",
+    "hull-moving-average",
+    "ichimoku-cloud",
+    "kama",
+    "know-sure-thing",
+    "linear-regression",
+    "linear-regression-channel",
+    "linear-regression-slope",
+    "lsma",
+    "macd",
+    "macd-histogram",
+    "mass-index",
+    "mcginley-dynamic",
+    "moving-average-crossover",
+    "moving-average-envelope",
+    "moving-average-ribbon",
+    "parabolic-sar",
+    "schaff-trend-cycle",
+    "simple-moving-average",
+    "smoothed-moving-average",
+    "supertrend",
+    "t3-moving-average",
+    "tema",
+    "trend-channel",
+    "trend-intensity-index",
+    "trendline",
+    "trix",
+    "vertical-horizontal-filter",
+    "vortex-indicator",
+    "vwma",
+    "weighted-moving-average",
+    "williams-alligator",
+    "williams-fractals",
+    "zlema"
+   ]
+  },
+  {
+   "id": "momentum",
+   "name": "Momentum",
+   "conditions": [
+    "rsi_oversold",
+    "rsi_overbought",
+    "rsi_low_40",
+    "rsi_high_60",
+    "stoch_oversold",
+    "stoch_overbought",
+    "macd_above_trigger",
+    "macd_below_trigger",
+    "macd_hist_rising",
+    "macd_hist_falling",
+    "divergence_up",
+    "divergence_down"
+   ],
+   "guides": [
+    "accelerator-oscillator",
+    "apo",
+    "awesome-oscillator",
+    "balance-of-power",
+    "cci",
+    "center-of-gravity",
+    "chande-momentum-oscillator",
+    "connors-rsi",
+    "coppock-curve",
+    "cyber-cycle",
+    "detrended-price-oscillator",
+    "disparity-index",
+    "divergence",
+    "elder-ray-index",
+    "fisher-transform",
+    "hidden-divergence",
+    "inverse-fisher-transform",
+    "laguerre-rsi",
+    "momentum-indicator",
+    "ppo",
+    "rainbow-oscillator",
+    "random-walk-index",
+    "rate-of-change",
+    "relative-vigor-index",
+    "rsi",
+    "rsi-failure-swing",
+    "stochastic-momentum-index",
+    "stochastic-oscillator",
+    "stochastic-rsi",
+    "true-strength-index",
+    "ttm-squeeze",
+    "ultimate-oscillator",
+    "wavetrend-oscillator",
+    "williams-r"
+   ]
+  },
+  {
+   "id": "volume",
+   "name": "Volume",
+   "conditions": [
+    "volume_high",
+    "obv_rising",
+    "obv_falling"
+   ],
+   "guides": [
+    "accumulation-distribution",
+    "anchored-vwap",
+    "chaikin-money-flow",
+    "chaikin-oscillator",
+    "ease-of-movement",
+    "elders-force-index",
+    "force-index",
+    "klinger-oscillator",
+    "money-flow-index",
+    "negative-volume-index",
+    "on-balance-volume",
+    "positive-volume-index",
+    "price-volume-trend",
+    "relative-volume",
+    "twiggs-money-flow",
+    "volume",
+    "volume-oscillator",
+    "volume-weighted-macd",
+    "vwap",
+    "williams-accumulation-distribution"
+   ]
+  },
+  {
+   "id": "volatility",
+   "name": "Volatility",
+   "conditions": [
+    "bb_close_above_upper",
+    "bb_close_below_lower",
+    "bb_squeeze_recent"
+   ],
+   "guides": [
+    "atr",
+    "average-daily-range",
+    "bollinger-band-width",
+    "bollinger-bands",
+    "bollinger-squeeze",
+    "chaikin-volatility",
+    "donchian-channels",
+    "historical-volatility",
+    "keltner-channels",
+    "normalized-atr",
+    "nr7",
+    "percent-b",
+    "relative-volatility-index",
+    "standard-deviation",
+    "starc-bands",
+    "ulcer-index"
+   ]
+  },
+  {
+   "id": "levels",
+   "name": "Levels",
+   "conditions": [
+    "at_support",
+    "at_resistance",
+    "broke_resistance",
+    "broke_support"
+   ],
+   "guides": [
+    "camarilla-pivots",
+    "demark-pivots",
+    "fibonacci-pivot-points",
+    "key-levels",
+    "pivot-points",
+    "previous-day-high-low",
+    "price-gaps",
+    "role-reversal",
+    "round-numbers",
+    "supply-and-demand-zones",
+    "support-and-resistance",
+    "woodie-pivots"
+   ]
+  },
+  {
+   "id": "reversal_candles",
+   "name": "Reversal candles",
+   "conditions": [
+    "doji",
+    "reversal_candle_up",
+    "reversal_candle_down",
+    "candle_confirmed_up",
+    "candle_confirmed_down"
+   ],
+   "guides": [
+    "abandoned-baby",
+    "advance-block",
+    "bearish-engulfing",
+    "bearish-harami",
+    "belt-hold",
+    "bullish-engulfing",
+    "bullish-harami",
+    "counterattack-lines",
+    "dark-cloud-cover",
+    "deliberation-pattern",
+    "doji",
+    "dragonfly-doji",
+    "evening-doji-star",
+    "evening-star",
+    "gravestone-doji",
+    "hammer",
+    "hanging-man",
+    "harami-cross",
+    "homing-pigeon",
+    "inverted-hammer",
+    "kicker-pattern",
+    "ladder-bottom",
+    "long-legged-doji",
+    "morning-doji-star",
+    "morning-star",
+    "piercing-line",
+    "shooting-star",
+    "stick-sandwich",
+    "three-black-crows",
+    "three-inside-up-down",
+    "three-line-strike",
+    "three-outside-up-down",
+    "three-white-soldiers",
+    "tweezer-bottoms",
+    "tweezer-tops"
+   ]
+  },
+  {
+   "id": "chart_patterns",
+   "name": "Chart patterns",
+   "conditions": [
+    "pattern_break_up",
+    "pattern_break_down"
+   ],
+   "guides": [
+    "adam-and-eve",
+    "ascending-triangle",
+    "bat-pattern",
+    "bear-flag",
+    "breakaway-gap",
+    "broadening-formation",
+    "bull-flag",
+    "bump-and-run",
+    "butterfly-pattern",
+    "common-gap",
+    "crab-pattern",
+    "cup-and-handle",
+    "cypher-pattern",
+    "descending-triangle",
+    "diamond-pattern",
+    "double-bottom",
+    "double-top",
+    "exhaustion-gap",
+    "falling-wedge",
+    "gap-fill",
+    "gartley-pattern",
+    "harmonic-patterns",
+    "head-and-shoulders",
+    "inverse-cup-and-handle",
+    "inverse-head-and-shoulders",
+    "island-reversal",
+    "pennant",
+    "quasimodo-pattern",
+    "rectangle-pattern",
+    "rising-wedge",
+    "rounding-bottom",
+    "rounding-top",
+    "runaway-gap",
+    "shark-pattern",
+    "symmetrical-triangle",
+    "three-drives",
+    "triple-bottom",
+    "triple-top",
+    "v-reversal",
+    "wolfe-waves"
+   ]
+  },
+  {
+   "id": "breakout_set",
+   "name": "Breakout set",
+   "conditions": [
+    "bb_close_above_upper",
+    "bb_squeeze_recent",
+    "donchian_high_break",
+    "donchian_low_break",
+    "volume_high",
+    "broke_resistance",
+    "broke_support",
+    "pattern_break_up",
+    "pattern_break_down"
+   ],
+   "guides": [
+    "ascending-triangle",
+    "bear-flag",
+    "bollinger-bands",
+    "bollinger-squeeze",
+    "breakaway-gap",
+    "breakout-retest",
+    "bull-flag",
+    "camarilla-pivots",
+    "cup-and-handle",
+    "descending-triangle",
+    "donchian-channels",
+    "inside-bar",
+    "inverse-cup-and-handle",
+    "keltner-channels",
+    "key-levels",
+    "kicker-pattern",
+    "marubozu",
+    "nr7",
+    "pennant",
+    "previous-day-high-low",
+    "price-gaps",
+    "rectangle-pattern",
+    "relative-volume",
+    "role-reversal",
+    "support-and-resistance",
+    "symmetrical-triangle",
+    "trendline",
+    "ttm-squeeze",
+    "volume",
+    "volume-oscillator",
+    "williams-fractals"
+   ]
+  },
+  {
+   "id": "reversal_set",
+   "name": "Reversal set",
+   "conditions": [
+    "rsi_oversold",
+    "rsi_overbought",
+    "stoch_oversold",
+    "stoch_overbought",
+    "divergence_up",
+    "divergence_down",
+    "at_support",
+    "at_resistance",
+    "doji",
+    "reversal_candle_up",
+    "reversal_candle_down",
+    "candle_confirmed_up",
+    "candle_confirmed_down"
+   ],
+   "guides": [
+    "adam-and-eve",
+    "awesome-oscillator",
+    "bat-pattern",
+    "bearish-engulfing",
+    "bullish-engulfing",
+    "bump-and-run",
+    "butterfly-pattern",
+    "cci",
+    "center-of-gravity",
+    "chande-momentum-oscillator",
+    "connors-rsi",
+    "coppock-curve",
+    "crab-pattern",
+    "cypher-pattern",
+    "diamond-pattern",
+    "divergence",
+    "double-bottom",
+    "double-top",
+    "evening-star",
+    "falling-wedge",
+    "fisher-transform",
+    "gap-fill",
+    "gartley-pattern",
+    "hammer",
+    "harmonic-patterns",
+    "head-and-shoulders",
+    "inverse-fisher-transform",
+    "inverse-head-and-shoulders",
+    "island-reversal",
+    "kicker-pattern",
+    "laguerre-rsi",
+    "morning-star",
+    "price-gaps",
+    "quasimodo-pattern",
+    "rising-wedge",
+    "round-numbers",
+    "rounding-bottom",
+    "rounding-top",
+    "rsi",
+    "rsi-failure-swing",
+    "shark-pattern",
+    "shooting-star",
+    "stochastic-momentum-index",
+    "stochastic-oscillator",
+    "stochastic-rsi",
+    "supply-and-demand-zones",
+    "support-and-resistance",
+    "three-drives",
+    "three-line-strike",
+    "triple-bottom",
+    "triple-top",
+    "true-strength-index",
+    "ultimate-oscillator",
+    "wavetrend-oscillator",
+    "williams-r",
+    "wolfe-waves"
+   ]
+  }
+ ],
+ "markets": [
+  {
+   "symbol": "aapl",
+   "name": "Apple (AAPL)",
+   "asset_class": "stock",
+   "as_of": "2026-10-30",
+   "bars_used": 1464,
+   "first_bar": "2021-01-04",
+   "has_volume": true,
+   "has_real_open": true,
+   "chart": null,
+   "conditions": {
+    "trend_up_ma": {
+     "state": "yes",
+     "detail": "All four tests pass: close above the 200-day average; 50-day above the 200-day; 50-day rising over 10 bars; 200-day rising over 20 bars.",
+     "since": "2026-08-20"
+    },
+    "trend_down_ma": {
+     "state": "no",
+     "detail": "0 of 4 tests pass; not met: close below the 200-day average; 50-day below the 200-day; 50-day falling over 10 bars; 200-day falling over 20 bars."
+    },
+    "weekly_trend_up": {
+     "state": "no",
+     "detail": "Weekly impulse was blue (week ending 30 October 2026)."
+    },
+    "weekly_trend_down": {
+     "state": "no",
+     "detail": "Weekly impulse was blue (week ending 30 October 2026)."
+    },
+    "adx_trending": {
+     "state": "no",
+     "detail": "ADX(14) 19.6; test: 25 or more."
+    },
+    "adx_no_trend": {
+     "state": "yes",
+     "detail": "ADX(14) 19.6; test: below 20.",
+     "since": "2026-10-30"
+    },
+    "di_up": {
+     "state": "no",
+     "detail": "+DI 23.2, -DI 26.1."
+    },
+    "di_down": {
+     "state": "yes",
+     "detail": "+DI 23.2, -DI 26.1.",
+     "since": "2026-10-30"
+    },
+    "rsi_oversold": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 56.1, 61.4, 55.3; test: below 30 on any."
+    },
+    "rsi_overbought": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 56.1, 61.4, 55.3; test: above 70 on any."
+    },
+    "rsi_low_40": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 56.1, 61.4, 55.3; test: 40 or under on any."
+    },
+    "rsi_high_60": {
+     "state": "yes",
+     "detail": "RSI(14) over the last 3 bars: 56.1, 61.4, 55.3; test: 60 or over on any.",
+     "since": "2026-10-08"
+    },
+    "stoch_oversold": {
+     "state": "no",
+     "detail": "Slow stochastic %K 67.2; test: below 20."
+    },
+    "stoch_overbought": {
+     "state": "no",
+     "detail": "Slow stochastic %K 67.2; test: above 80."
+    },
+    "macd_above_trigger": {
+     "state": "no",
+     "detail": "MACD line below its 9-bar average line."
+    },
+    "macd_below_trigger": {
+     "state": "yes",
+     "detail": "MACD line below its 9-bar average line.",
+     "since": "2026-10-28"
+    },
+    "macd_hist_rising": {
+     "state": "no",
+     "detail": "MACD histogram fell on this bar."
+    },
+    "macd_hist_falling": {
+     "state": "yes",
+     "detail": "MACD histogram fell on this bar.",
+     "since": "2026-10-30"
+    },
+    "divergence_up": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the divergence detector passes the cut test and is signed off (spec 3.3, problem A)"
+    },
+    "divergence_down": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the divergence detector passes the cut test and is signed off (spec 3.3, problem A)"
+    },
+    "bb_close_above_upper": {
+     "state": "no",
+     "detail": "Close inside the bands."
+    },
+    "bb_close_below_lower": {
+     "state": "no",
+     "detail": "Close inside the bands."
+    },
+    "bb_squeeze_recent": {
+     "state": "no",
+     "detail": "BandWidth not at its 125-bar low in the last 10 bars."
+    },
+    "donchian_high_break": {
+     "state": "no",
+     "detail": "Close inside the highest high of the previous 20 bars."
+    },
+    "donchian_low_break": {
+     "state": "no",
+     "detail": "Close inside the lowest low of the previous 20 bars."
+    },
+    "above_prev_high": {
+     "state": "no",
+     "detail": "High not above the previous bar's high."
+    },
+    "below_prev_low": {
+     "state": "yes",
+     "detail": "Low below the previous bar's low.",
+     "since": "2026-10-30"
+    },
+    "volume_high": {
+     "state": "yes",
+     "detail": "Volume 1.75 times the average of the 20 bars before.",
+     "since": "2026-10-30"
+    },
+    "obv_rising": {
+     "state": "no",
+     "detail": "On-balance volume below its 20-bar average."
+    },
+    "obv_falling": {
+     "state": "yes",
+     "detail": "On-balance volume below its 20-bar average.",
+     "since": "2026-10-30"
+    },
+    "at_support": {
+     "state": "no",
+     "detail": "No unbroken support zone within 0.5 ATR of this bar."
+    },
+    "at_resistance": {
+     "state": "no",
+     "detail": "No unbroken resistance zone known."
+    },
+    "broke_resistance": {
+     "state": "no",
+     "detail": "No close through an unbroken resistance zone in the last 3 bars."
+    },
+    "broke_support": {
+     "state": "no",
+     "detail": "No close through an unbroken support zone in the last 3 bars."
+    },
+    "doji": {
+     "state": "no",
+     "detail": "No doji on this bar or the one before."
+    },
+    "reversal_candle_up": {
+     "state": "no",
+     "detail": "None of the nine listed reversal candles ends on this bar or the one before."
+    },
+    "reversal_candle_down": {
+     "state": "no",
+     "detail": "None of the nine listed reversal candles ends on this bar or the one before."
+    },
+    "candle_confirmed_up": {
+     "state": "no",
+     "detail": "No reversal candle or doji from 1 to 3 bars ago has had a close above its high."
+    },
+    "candle_confirmed_down": {
+     "state": "no",
+     "detail": "No reversal candle or doji from 1 to 3 bars ago has had a close below its low."
+    },
+    "pattern_break_up": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the chart pattern detectors pass the cut test and are signed off (spec 3.3 and 4.2)"
+    },
+    "pattern_break_down": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the chart pattern detectors pass the cut test and are signed off (spec 3.3 and 4.2)"
+    }
+   },
+   "levels": [
+    {
+     "kind": "support",
+     "top": 246.0,
+     "bottom": 243.42,
+     "touches": 4,
+     "first_touch": "2025-10-10",
+     "last_touch": "2026-04-07",
+     "known_since": "2026-04-08",
+     "distance_atr": 14.34,
+     "near": false
+    }
+   ],
+   "patterns": [
+    {
+     "slug": "doji",
+     "name": "Doji",
+     "direction": 0,
+     "start": "2026-10-20",
+     "end": "2026-10-20",
+     "first_seen": "2026-10-20",
+     "lag_bars": 0,
+     "status": "recent",
+     "note": "Indecision. No side until a later close confirms.",
+     "levels": {}
+    },
+    {
+     "slug": "doji",
+     "name": "Doji",
+     "direction": 0,
+     "start": "2026-10-26",
+     "end": "2026-10-26",
+     "first_seen": "2026-10-26",
+     "lag_bars": 0,
+     "status": "recent",
+     "note": "Indecision. No side until a later close confirms.",
+     "levels": {}
+    }
+   ],
+   "recipes": {
+    "triple_screen": {
+     "long": {
+      "met": 0,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "tide": "no",
+       "wave": "no",
+       "entry": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 3",
+      "match": "partial",
+      "checklist": "Triple-screen (up) checklist: 0 of 3 ticked."
+     },
+     "short": {
+      "met": 2,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "tide": "no",
+       "wave": "yes",
+       "entry": "yes"
+      },
+      "met_by": {
+       "wave": [
+        "rsi_high_60"
+       ],
+       "entry": [
+        "below_prev_low"
+       ]
+      },
+      "against": [],
+      "label": "2 of 3",
+      "match": "near match",
+      "checklist": "Triple-screen (down) checklist: 2 of 3 ticked."
+     },
+     "mixed": false
+    },
+    "pullback_support": {
+     "long": {
+      "met": 1,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "trend": "yes",
+       "oscillator": "no",
+       "level": "no",
+       "candle": "no",
+       "confirm": "no"
+      },
+      "met_by": {
+       "trend": [
+        "trend_up_ma"
+       ]
+      },
+      "against": [
+       "macd_hist_falling"
+      ],
+      "label": "1 of 5",
+      "match": "partial",
+      "checklist": "Pullback-to-support checklist: 1 of 5 ticked. Against: MACD histogram below its value one bar ago."
+     },
+     "short": {
+      "met": 1,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "trend": "no",
+       "oscillator": "yes",
+       "level": "no",
+       "candle": "no",
+       "confirm": "no"
+      },
+      "met_by": {
+       "oscillator": [
+        "rsi_high_60"
+       ]
+      },
+      "against": [],
+      "label": "1 of 5",
+      "match": "partial",
+      "checklist": "Rally-to-resistance checklist: 1 of 5 ticked."
+     },
+     "mixed": false
+    },
+    "candle_at_level": {
+     "long": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "level": "no",
+       "candle": "no",
+       "confirm": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Candle-at-support checklist: 1 of 4 ticked."
+     },
+     "short": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "level": "no",
+       "candle": "no",
+       "confirm": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [
+       "trend_up_ma"
+      ],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Candle-at-resistance checklist: 1 of 4 ticked. Against: Price above a rising 200-day average, with the 50-day above it and rising."
+     },
+     "mixed": false
+    },
+    "squeeze_break": {
+     "long": {
+      "met": 1,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "squeeze": "no",
+       "break": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "1 of 3",
+      "match": "partial",
+      "checklist": "Squeeze-break (up) checklist: 1 of 3 ticked."
+     },
+     "short": {
+      "met": 1,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "squeeze": "no",
+       "break": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high",
+        "obv_falling"
+       ]
+      },
+      "against": [],
+      "label": "1 of 3",
+      "match": "partial",
+      "checklist": "Squeeze-break (down) checklist: 1 of 3 ticked."
+     },
+     "mixed": false
+    },
+    "channel_break": {
+     "long": {
+      "met": 2,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "break": "no",
+       "trend": "yes",
+       "strength": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "trend": [
+        "trend_up_ma"
+       ],
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "2 of 4",
+      "match": "partial",
+      "checklist": "Channel-break (up) checklist: 2 of 4 ticked."
+     },
+     "short": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "break": "no",
+       "trend": "no",
+       "strength": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Channel-break (down) checklist: 1 of 4 ticked."
+     },
+     "mixed": false
+    },
+    "trend_agreement": {
+     "long": {
+      "met": 1,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "ma": "yes",
+       "dm": "no",
+       "strength": "no",
+       "momentum": "no",
+       "volume": "no"
+      },
+      "met_by": {
+       "ma": [
+        "trend_up_ma"
+       ]
+      },
+      "against": [],
+      "label": "1 of 5",
+      "match": "partial",
+      "checklist": "Trend-agreement (up) checklist: 1 of 5 ticked."
+     },
+     "short": {
+      "met": 3,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "ma": "no",
+       "dm": "yes",
+       "strength": "no",
+       "momentum": "yes",
+       "volume": "yes"
+      },
+      "met_by": {
+       "dm": [
+        "di_down"
+       ],
+       "momentum": [
+        "macd_below_trigger"
+       ],
+       "volume": [
+        "obv_falling"
+       ]
+      },
+      "against": [],
+      "label": "3 of 5",
+      "match": "partial",
+      "checklist": "Trend-agreement (down) checklist: 3 of 5 ticked."
+     },
+     "mixed": false
+    },
+    "range_reversal": {
+     "long": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "range": "yes",
+       "level": "no",
+       "oscillator": "no",
+       "candle": "no"
+      },
+      "met_by": {
+       "range": [
+        "adx_no_trend"
+       ]
+      },
+      "against": [],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Range-reversal (up) checklist: 1 of 4 ticked."
+     },
+     "short": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "range": "yes",
+       "level": "no",
+       "oscillator": "no",
+       "candle": "no"
+      },
+      "met_by": {
+       "range": [
+        "adx_no_trend"
+       ]
+      },
+      "against": [],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Range-reversal (down) checklist: 1 of 4 ticked."
+     },
+     "mixed": false
+    }
+   }
+  },
+  {
+   "symbol": "amzn",
+   "name": "Amazon (AMZN)",
+   "asset_class": "stock",
+   "as_of": "2026-10-30",
+   "bars_used": 1464,
+   "first_bar": "2021-01-04",
+   "has_volume": true,
+   "has_real_open": true,
+   "chart": null,
+   "conditions": {
+    "trend_up_ma": {
+     "state": "no",
+     "detail": "2 of 4 tests pass; not met: close above the 200-day average; 50-day rising over 10 bars."
+    },
+    "trend_down_ma": {
+     "state": "no",
+     "detail": "2 of 4 tests pass; not met: 50-day below the 200-day; 200-day falling over 20 bars."
+    },
+    "weekly_trend_up": {
+     "state": "no",
+     "detail": "Weekly impulse was red (week ending 30 October 2026)."
+    },
+    "weekly_trend_down": {
+     "state": "yes",
+     "detail": "Weekly 13-week EMA and weekly MACD histogram both fell (week ending 30 October 2026).",
+     "since": "2026-10-16"
+    },
+    "adx_trending": {
+     "state": "no",
+     "detail": "ADX(14) 15.3; test: 25 or more."
+    },
+    "adx_no_trend": {
+     "state": "yes",
+     "detail": "ADX(14) 15.3; test: below 20.",
+     "since": "2026-08-27"
+    },
+    "di_up": {
+     "state": "no",
+     "detail": "+DI 16.4, -DI 38.5."
+    },
+    "di_down": {
+     "state": "yes",
+     "detail": "+DI 16.4, -DI 38.5.",
+     "since": "2026-10-22"
+    },
+    "rsi_oversold": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 50.1, 40.7, 38.3; test: below 30 on any."
+    },
+    "rsi_overbought": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 50.1, 40.7, 38.3; test: above 70 on any."
+    },
+    "rsi_low_40": {
+     "state": "yes",
+     "detail": "RSI(14) over the last 3 bars: 50.1, 40.7, 38.3; test: 40 or under on any.",
+     "since": "2026-10-30"
+    },
+    "rsi_high_60": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 50.1, 40.7, 38.3; test: 60 or over on any."
+    },
+    "stoch_oversold": {
+     "state": "no",
+     "detail": "Slow stochastic %K 28.1; test: below 20."
+    },
+    "stoch_overbought": {
+     "state": "no",
+     "detail": "Slow stochastic %K 28.1; test: above 80."
+    },
+    "macd_above_trigger": {
+     "state": "no",
+     "detail": "MACD line below its 9-bar average line."
+    },
+    "macd_below_trigger": {
+     "state": "yes",
+     "detail": "MACD line below its 9-bar average line.",
+     "since": "2026-10-23"
+    },
+    "macd_hist_rising": {
+     "state": "no",
+     "detail": "MACD histogram fell on this bar."
+    },
+    "macd_hist_falling": {
+     "state": "yes",
+     "detail": "MACD histogram fell on this bar.",
+     "since": "2026-10-29"
+    },
+    "divergence_up": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the divergence detector passes the cut test and is signed off (spec 3.3, problem A)"
+    },
+    "divergence_down": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the divergence detector passes the cut test and is signed off (spec 3.3, problem A)"
+    },
+    "bb_close_above_upper": {
+     "state": "no",
+     "detail": "Close below the lower band."
+    },
+    "bb_close_below_lower": {
+     "state": "yes",
+     "detail": "Close below the lower band.",
+     "since": "2026-10-29"
+    },
+    "bb_squeeze_recent": {
+     "state": "no",
+     "detail": "BandWidth not at its 125-bar low in the last 10 bars."
+    },
+    "donchian_high_break": {
+     "state": "no",
+     "detail": "Close inside the highest high of the previous 20 bars."
+    },
+    "donchian_low_break": {
+     "state": "yes",
+     "detail": "Close beyond the lowest low of the previous 20 bars.",
+     "since": "2026-10-29"
+    },
+    "above_prev_high": {
+     "state": "no",
+     "detail": "High not above the previous bar's high."
+    },
+    "below_prev_low": {
+     "state": "yes",
+     "detail": "Low below the previous bar's low.",
+     "since": "2026-10-29"
+    },
+    "volume_high": {
+     "state": "yes",
+     "detail": "Volume 2.75 times the average of the 20 bars before.",
+     "since": "2026-10-29"
+    },
+    "obv_rising": {
+     "state": "no",
+     "detail": "On-balance volume below its 20-bar average."
+    },
+    "obv_falling": {
+     "state": "yes",
+     "detail": "On-balance volume below its 20-bar average.",
+     "since": "2026-10-29"
+    },
+    "at_support": {
+     "state": "no",
+     "detail": "No unbroken support zone known."
+    },
+    "at_resistance": {
+     "state": "no",
+     "detail": "No unbroken resistance zone known."
+    },
+    "broke_resistance": {
+     "state": "no",
+     "detail": "No close through an unbroken resistance zone in the last 3 bars."
+    },
+    "broke_support": {
+     "state": "no",
+     "detail": "No close through an unbroken support zone in the last 3 bars."
+    },
+    "doji": {
+     "state": "no",
+     "detail": "No doji on this bar or the one before."
+    },
+    "reversal_candle_up": {
+     "state": "no",
+     "detail": "None of the nine listed reversal candles ends on this bar or the one before."
+    },
+    "reversal_candle_down": {
+     "state": "no",
+     "detail": "None of the nine listed reversal candles ends on this bar or the one before."
+    },
+    "candle_confirmed_up": {
+     "state": "no",
+     "detail": "No reversal candle or doji from 1 to 3 bars ago has had a close above its high."
+    },
+    "candle_confirmed_down": {
+     "state": "no",
+     "detail": "No reversal candle or doji from 1 to 3 bars ago has had a close below its low."
+    },
+    "pattern_break_up": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the chart pattern detectors pass the cut test and are signed off (spec 3.3 and 4.2)"
+    },
+    "pattern_break_down": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the chart pattern detectors pass the cut test and are signed off (spec 3.3 and 4.2)"
+    }
+   },
+   "levels": [],
+   "patterns": [
+    {
+     "slug": "doji",
+     "name": "Doji",
+     "direction": 0,
+     "start": "2026-10-21",
+     "end": "2026-10-21",
+     "first_seen": "2026-10-21",
+     "lag_bars": 0,
+     "status": "recent",
+     "note": "Indecision. No side until a later close confirms.",
+     "levels": {}
+    }
+   ],
+   "recipes": {
+    "triple_screen": {
+     "long": {
+      "met": 1,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "tide": "no",
+       "wave": "yes",
+       "entry": "no"
+      },
+      "met_by": {
+       "wave": [
+        "rsi_low_40"
+       ]
+      },
+      "against": [
+       "weekly_trend_down"
+      ],
+      "label": "1 of 3",
+      "match": "partial",
+      "checklist": "Triple-screen (up) checklist: 1 of 3 ticked. Against: Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
+     },
+     "short": {
+      "met": 2,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "tide": "yes",
+       "wave": "no",
+       "entry": "yes"
+      },
+      "met_by": {
+       "tide": [
+        "weekly_trend_down"
+       ],
+       "entry": [
+        "below_prev_low"
+       ]
+      },
+      "against": [],
+      "label": "2 of 3",
+      "match": "near match",
+      "checklist": "Triple-screen (down) checklist: 2 of 3 ticked."
+     },
+     "mixed": false
+    },
+    "pullback_support": {
+     "long": {
+      "met": 1,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "trend": "no",
+       "oscillator": "yes",
+       "level": "no",
+       "candle": "no",
+       "confirm": "no"
+      },
+      "met_by": {
+       "oscillator": [
+        "rsi_low_40"
+       ]
+      },
+      "against": [
+       "macd_hist_falling",
+       "weekly_trend_down"
+      ],
+      "label": "1 of 5",
+      "match": "partial",
+      "checklist": "Pullback-to-support checklist: 1 of 5 ticked. Against: MACD histogram below its value one bar ago; Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
+     },
+     "short": {
+      "met": 0,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "trend": "no",
+       "oscillator": "no",
+       "level": "no",
+       "candle": "no",
+       "confirm": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 5",
+      "match": "partial",
+      "checklist": "Rally-to-resistance checklist: 0 of 5 ticked."
+     },
+     "mixed": false
+    },
+    "candle_at_level": {
+     "long": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "level": "no",
+       "candle": "no",
+       "confirm": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Candle-at-support checklist: 1 of 4 ticked."
+     },
+     "short": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "level": "no",
+       "candle": "no",
+       "confirm": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Candle-at-resistance checklist: 1 of 4 ticked."
+     },
+     "mixed": false
+    },
+    "squeeze_break": {
+     "long": {
+      "met": 1,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "squeeze": "no",
+       "break": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "1 of 3",
+      "match": "partial",
+      "checklist": "Squeeze-break (up) checklist: 1 of 3 ticked."
+     },
+     "short": {
+      "met": 2,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "squeeze": "no",
+       "break": "yes",
+       "volume": "yes"
+      },
+      "met_by": {
+       "break": [
+        "bb_close_below_lower"
+       ],
+       "volume": [
+        "volume_high",
+        "obv_falling"
+       ]
+      },
+      "against": [],
+      "label": "2 of 3",
+      "match": "near match",
+      "checklist": "Squeeze-break (down) checklist: 2 of 3 ticked."
+     },
+     "mixed": false
+    },
+    "channel_break": {
+     "long": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "break": "no",
+       "trend": "no",
+       "strength": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Channel-break (up) checklist: 1 of 4 ticked."
+     },
+     "short": {
+      "met": 2,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "break": "yes",
+       "trend": "no",
+       "strength": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "break": [
+        "donchian_low_break"
+       ],
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "2 of 4",
+      "match": "partial",
+      "checklist": "Channel-break (down) checklist: 2 of 4 ticked."
+     },
+     "mixed": false
+    },
+    "trend_agreement": {
+     "long": {
+      "met": 0,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "ma": "no",
+       "dm": "no",
+       "strength": "no",
+       "momentum": "no",
+       "volume": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 5",
+      "match": "partial",
+      "checklist": "Trend-agreement (up) checklist: 0 of 5 ticked."
+     },
+     "short": {
+      "met": 3,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "ma": "no",
+       "dm": "yes",
+       "strength": "no",
+       "momentum": "yes",
+       "volume": "yes"
+      },
+      "met_by": {
+       "dm": [
+        "di_down"
+       ],
+       "momentum": [
+        "macd_below_trigger"
+       ],
+       "volume": [
+        "obv_falling"
+       ]
+      },
+      "against": [],
+      "label": "3 of 5",
+      "match": "partial",
+      "checklist": "Trend-agreement (down) checklist: 3 of 5 ticked."
+     },
+     "mixed": false
+    },
+    "range_reversal": {
+     "long": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "range": "yes",
+       "level": "no",
+       "oscillator": "no",
+       "candle": "no"
+      },
+      "met_by": {
+       "range": [
+        "adx_no_trend"
+       ]
+      },
+      "against": [
+       "donchian_low_break"
+      ],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Range-reversal (up) checklist: 1 of 4 ticked. Against: Close below the lowest low of the 20 bars before."
+     },
+     "short": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "range": "yes",
+       "level": "no",
+       "oscillator": "no",
+       "candle": "no"
+      },
+      "met_by": {
+       "range": [
+        "adx_no_trend"
+       ]
+      },
+      "against": [],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Range-reversal (down) checklist: 1 of 4 ticked."
+     },
+     "mixed": false
+    }
+   }
+  },
+  {
+   "symbol": "iwm",
+   "name": "Russell 2000 ETF (IWM)",
+   "asset_class": "etf",
+   "as_of": "2026-10-30",
+   "bars_used": 1464,
+   "first_bar": "2021-01-04",
+   "has_volume": true,
+   "has_real_open": true,
+   "chart": null,
+   "conditions": {
+    "trend_up_ma": {
+     "state": "no",
+     "detail": "3 of 4 tests pass; not met: 50-day rising over 10 bars."
+    },
+    "trend_down_ma": {
+     "state": "no",
+     "detail": "1 of 4 tests pass; not met: close below the 200-day average; 50-day below the 200-day; 200-day falling over 20 bars."
+    },
+    "weekly_trend_up": {
+     "state": "no",
+     "detail": "Weekly impulse was blue (week ending 30 October 2026)."
+    },
+    "weekly_trend_down": {
+     "state": "no",
+     "detail": "Weekly impulse was blue (week ending 30 October 2026)."
+    },
+    "adx_trending": {
+     "state": "yes",
+     "detail": "ADX(14) 29.5; test: 25 or more.",
+     "since": "2026-09-14"
+    },
+    "adx_no_trend": {
+     "state": "no",
+     "detail": "ADX(14) 29.5; test: below 20."
+    },
+    "di_up": {
+     "state": "no",
+     "detail": "+DI 25.3, -DI 30.2."
+    },
+    "di_down": {
+     "state": "yes",
+     "detail": "+DI 25.3, -DI 30.2.",
+     "since": "2026-10-30"
+    },
+    "rsi_oversold": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 53.7, 58.2, 49.4; test: below 30 on any."
+    },
+    "rsi_overbought": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 53.7, 58.2, 49.4; test: above 70 on any."
+    },
+    "rsi_low_40": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 53.7, 58.2, 49.4; test: 40 or under on any."
+    },
+    "rsi_high_60": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 53.7, 58.2, 49.4; test: 60 or over on any."
+    },
+    "stoch_oversold": {
+     "state": "no",
+     "detail": "Slow stochastic %K 83.9; test: below 20."
+    },
+    "stoch_overbought": {
+     "state": "yes",
+     "detail": "Slow stochastic %K 83.9; test: above 80.",
+     "since": "2026-10-28"
+    },
+    "macd_above_trigger": {
+     "state": "yes",
+     "detail": "MACD line above its 9-bar average line.",
+     "since": "2026-10-21"
+    },
+    "macd_below_trigger": {
+     "state": "no",
+     "detail": "MACD line above its 9-bar average line."
+    },
+    "macd_hist_rising": {
+     "state": "no",
+     "detail": "MACD histogram fell on this bar."
+    },
+    "macd_hist_falling": {
+     "state": "yes",
+     "detail": "MACD histogram fell on this bar.",
+     "since": "2026-10-30"
+    },
+    "divergence_up": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the divergence detector passes the cut test and is signed off (spec 3.3, problem A)"
+    },
+    "divergence_down": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the divergence detector passes the cut test and is signed off (spec 3.3, problem A)"
+    },
+    "bb_close_above_upper": {
+     "state": "no",
+     "detail": "Close inside the bands."
+    },
+    "bb_close_below_lower": {
+     "state": "no",
+     "detail": "Close inside the bands."
+    },
+    "bb_squeeze_recent": {
+     "state": "no",
+     "detail": "BandWidth not at its 125-bar low in the last 10 bars."
+    },
+    "donchian_high_break": {
+     "state": "no",
+     "detail": "Close inside the highest high of the previous 20 bars."
+    },
+    "donchian_low_break": {
+     "state": "no",
+     "detail": "Close inside the lowest low of the previous 20 bars."
+    },
+    "above_prev_high": {
+     "state": "no",
+     "detail": "High not above the previous bar's high."
+    },
+    "below_prev_low": {
+     "state": "yes",
+     "detail": "Low below the previous bar's low.",
+     "since": "2026-10-30"
+    },
+    "volume_high": {
+     "state": "no",
+     "detail": "Volume 0.97 times the average of the 20 bars before."
+    },
+    "obv_rising": {
+     "state": "yes",
+     "detail": "On-balance volume above its 20-bar average.",
+     "since": "2026-10-26"
+    },
+    "obv_falling": {
+     "state": "no",
+     "detail": "On-balance volume above its 20-bar average."
+    },
+    "at_support": {
+     "state": "no",
+     "detail": "No unbroken support zone known."
+    },
+    "at_resistance": {
+     "state": "no",
+     "detail": "No unbroken resistance zone known."
+    },
+    "broke_resistance": {
+     "state": "no",
+     "detail": "No close through an unbroken resistance zone in the last 3 bars."
+    },
+    "broke_support": {
+     "state": "no",
+     "detail": "No close through an unbroken support zone in the last 3 bars."
+    },
+    "doji": {
+     "state": "no",
+     "detail": "No doji on this bar or the one before."
+    },
+    "reversal_candle_up": {
+     "state": "no",
+     "detail": "None of the nine listed reversal candles ends on this bar or the one before."
+    },
+    "reversal_candle_down": {
+     "state": "no",
+     "detail": "None of the nine listed reversal candles ends on this bar or the one before."
+    },
+    "candle_confirmed_up": {
+     "state": "no",
+     "detail": "No reversal candle or doji from 1 to 3 bars ago has had a close above its high."
+    },
+    "candle_confirmed_down": {
+     "state": "no",
+     "detail": "No reversal candle or doji from 1 to 3 bars ago has had a close below its low."
+    },
+    "pattern_break_up": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the chart pattern detectors pass the cut test and are signed off (spec 3.3 and 4.2)"
+    },
+    "pattern_break_down": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the chart pattern detectors pass the cut test and are signed off (spec 3.3 and 4.2)"
+    }
+   },
+   "levels": [],
+   "patterns": [],
+   "recipes": {
+    "triple_screen": {
+     "long": {
+      "met": 0,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "tide": "no",
+       "wave": "no",
+       "entry": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 3",
+      "match": "partial",
+      "checklist": "Triple-screen (up) checklist: 0 of 3 ticked."
+     },
+     "short": {
+      "met": 2,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "tide": "no",
+       "wave": "yes",
+       "entry": "yes"
+      },
+      "met_by": {
+       "wave": [
+        "stoch_overbought"
+       ],
+       "entry": [
+        "below_prev_low"
+       ]
+      },
+      "against": [],
+      "label": "2 of 3",
+      "match": "near match",
+      "checklist": "Triple-screen (down) checklist: 2 of 3 ticked."
+     },
+     "mixed": false
+    },
+    "pullback_support": {
+     "long": {
+      "met": 0,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "trend": "no",
+       "oscillator": "no",
+       "level": "no",
+       "candle": "no",
+       "confirm": "no"
+      },
+      "met_by": {},
+      "against": [
+       "macd_hist_falling"
+      ],
+      "label": "0 of 5",
+      "match": "partial",
+      "checklist": "Pullback-to-support checklist: 0 of 5 ticked. Against: MACD histogram below its value one bar ago."
+     },
+     "short": {
+      "met": 1,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "trend": "no",
+       "oscillator": "yes",
+       "level": "no",
+       "candle": "no",
+       "confirm": "no"
+      },
+      "met_by": {
+       "oscillator": [
+        "stoch_overbought"
+       ]
+      },
+      "against": [],
+      "label": "1 of 5",
+      "match": "partial",
+      "checklist": "Rally-to-resistance checklist: 1 of 5 ticked."
+     },
+     "mixed": false
+    },
+    "candle_at_level": {
+     "long": {
+      "met": 0,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "level": "no",
+       "candle": "no",
+       "confirm": "no",
+       "volume": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 4",
+      "match": "partial",
+      "checklist": "Candle-at-support checklist: 0 of 4 ticked."
+     },
+     "short": {
+      "met": 0,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "level": "no",
+       "candle": "no",
+       "confirm": "no",
+       "volume": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 4",
+      "match": "partial",
+      "checklist": "Candle-at-resistance checklist: 0 of 4 ticked."
+     },
+     "mixed": false
+    },
+    "squeeze_break": {
+     "long": {
+      "met": 1,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "squeeze": "no",
+       "break": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "obv_rising"
+       ]
+      },
+      "against": [],
+      "label": "1 of 3",
+      "match": "partial",
+      "checklist": "Squeeze-break (up) checklist: 1 of 3 ticked."
+     },
+     "short": {
+      "met": 0,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "squeeze": "no",
+       "break": "no",
+       "volume": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 3",
+      "match": "partial",
+      "checklist": "Squeeze-break (down) checklist: 0 of 3 ticked."
+     },
+     "mixed": false
+    },
+    "channel_break": {
+     "long": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "break": "no",
+       "trend": "no",
+       "strength": "yes",
+       "volume": "no"
+      },
+      "met_by": {
+       "strength": [
+        "adx_trending"
+       ]
+      },
+      "against": [],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Channel-break (up) checklist: 1 of 4 ticked."
+     },
+     "short": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "break": "no",
+       "trend": "no",
+       "strength": "yes",
+       "volume": "no"
+      },
+      "met_by": {
+       "strength": [
+        "adx_trending"
+       ]
+      },
+      "against": [],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Channel-break (down) checklist: 1 of 4 ticked."
+     },
+     "mixed": false
+    },
+    "trend_agreement": {
+     "long": {
+      "met": 3,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "ma": "no",
+       "dm": "no",
+       "strength": "yes",
+       "momentum": "yes",
+       "volume": "yes"
+      },
+      "met_by": {
+       "strength": [
+        "adx_trending"
+       ],
+       "momentum": [
+        "macd_above_trigger"
+       ],
+       "volume": [
+        "obv_rising"
+       ]
+      },
+      "against": [],
+      "label": "3 of 5",
+      "match": "partial",
+      "checklist": "Trend-agreement (up) checklist: 3 of 5 ticked."
+     },
+     "short": {
+      "met": 2,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "ma": "no",
+       "dm": "yes",
+       "strength": "yes",
+       "momentum": "no",
+       "volume": "no"
+      },
+      "met_by": {
+       "dm": [
+        "di_down"
+       ],
+       "strength": [
+        "adx_trending"
+       ]
+      },
+      "against": [],
+      "label": "2 of 5",
+      "match": "partial",
+      "checklist": "Trend-agreement (down) checklist: 2 of 5 ticked."
+     },
+     "mixed": true
+    },
+    "range_reversal": {
+     "long": {
+      "met": 0,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "range": "no",
+       "level": "no",
+       "oscillator": "no",
+       "candle": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 4",
+      "match": "partial",
+      "checklist": "Range-reversal (up) checklist: 0 of 4 ticked."
+     },
+     "short": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "range": "no",
+       "level": "no",
+       "oscillator": "yes",
+       "candle": "no"
+      },
+      "met_by": {
+       "oscillator": [
+        "stoch_overbought"
+       ]
+      },
+      "against": [],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Range-reversal (down) checklist: 1 of 4 ticked."
+     },
+     "mixed": false
+    }
+   }
+  },
+  {
+   "symbol": "jpm",
+   "name": "JPMorgan (JPM)",
+   "asset_class": "stock",
+   "as_of": "2026-10-30",
+   "bars_used": 1464,
+   "first_bar": "2021-01-04",
+   "has_volume": true,
+   "has_real_open": true,
+   "chart": null,
+   "conditions": {
+    "trend_up_ma": {
+     "state": "no",
+     "detail": "3 of 4 tests pass; not met: 50-day rising over 10 bars."
+    },
+    "trend_down_ma": {
+     "state": "no",
+     "detail": "1 of 4 tests pass; not met: close below the 200-day average; 50-day below the 200-day; 200-day falling over 20 bars."
+    },
+    "weekly_trend_up": {
+     "state": "no",
+     "detail": "Weekly impulse was blue (week ending 30 October 2026)."
+    },
+    "weekly_trend_down": {
+     "state": "no",
+     "detail": "Weekly impulse was blue (week ending 30 October 2026)."
+    },
+    "adx_trending": {
+     "state": "no",
+     "detail": "ADX(14) 14.3; test: 25 or more."
+    },
+    "adx_no_trend": {
+     "state": "yes",
+     "detail": "ADX(14) 14.3; test: below 20.",
+     "since": "2026-10-21"
+    },
+    "di_up": {
+     "state": "no",
+     "detail": "+DI 23.8, -DI 24.1."
+    },
+    "di_down": {
+     "state": "yes",
+     "detail": "+DI 23.8, -DI 24.1.",
+     "since": "2026-10-30"
+    },
+    "rsi_oversold": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 52.8, 58.1, 49.0; test: below 30 on any."
+    },
+    "rsi_overbought": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 52.8, 58.1, 49.0; test: above 70 on any."
+    },
+    "rsi_low_40": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 52.8, 58.1, 49.0; test: 40 or under on any."
+    },
+    "rsi_high_60": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 52.8, 58.1, 49.0; test: 60 or over on any."
+    },
+    "stoch_oversold": {
+     "state": "no",
+     "detail": "Slow stochastic %K 71.8; test: below 20."
+    },
+    "stoch_overbought": {
+     "state": "no",
+     "detail": "Slow stochastic %K 71.8; test: above 80."
+    },
+    "macd_above_trigger": {
+     "state": "yes",
+     "detail": "MACD line above its 9-bar average line.",
+     "since": "2026-10-13"
+    },
+    "macd_below_trigger": {
+     "state": "no",
+     "detail": "MACD line above its 9-bar average line."
+    },
+    "macd_hist_rising": {
+     "state": "no",
+     "detail": "MACD histogram fell on this bar."
+    },
+    "macd_hist_falling": {
+     "state": "yes",
+     "detail": "MACD histogram fell on this bar.",
+     "since": "2026-10-30"
+    },
+    "divergence_up": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the divergence detector passes the cut test and is signed off (spec 3.3, problem A)"
+    },
+    "divergence_down": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the divergence detector passes the cut test and is signed off (spec 3.3, problem A)"
+    },
+    "bb_close_above_upper": {
+     "state": "no",
+     "detail": "Close inside the bands."
+    },
+    "bb_close_below_lower": {
+     "state": "no",
+     "detail": "Close inside the bands."
+    },
+    "bb_squeeze_recent": {
+     "state": "yes",
+     "detail": "BandWidth at its 125-bar low on 26 October 2026.",
+     "since": "2026-10-23",
+     "found": [
+      {
+       "slug": "bollinger-squeeze",
+       "end": "2026-10-26"
+      }
+     ]
+    },
+    "donchian_high_break": {
+     "state": "no",
+     "detail": "Close inside the highest high of the previous 20 bars."
+    },
+    "donchian_low_break": {
+     "state": "no",
+     "detail": "Close inside the lowest low of the previous 20 bars."
+    },
+    "above_prev_high": {
+     "state": "no",
+     "detail": "High not above the previous bar's high."
+    },
+    "below_prev_low": {
+     "state": "yes",
+     "detail": "Low below the previous bar's low.",
+     "since": "2026-10-30"
+    },
+    "volume_high": {
+     "state": "no",
+     "detail": "Volume 1.15 times the average of the 20 bars before."
+    },
+    "obv_rising": {
+     "state": "yes",
+     "detail": "On-balance volume above its 20-bar average.",
+     "since": "2026-10-15"
+    },
+    "obv_falling": {
+     "state": "no",
+     "detail": "On-balance volume above its 20-bar average."
+    },
+    "at_support": {
+     "state": "no",
+     "detail": "No unbroken support zone known."
+    },
+    "at_resistance": {
+     "state": "no",
+     "detail": "No unbroken resistance zone known."
+    },
+    "broke_resistance": {
+     "state": "no",
+     "detail": "No close through an unbroken resistance zone in the last 3 bars."
+    },
+    "broke_support": {
+     "state": "no",
+     "detail": "No close through an unbroken support zone in the last 3 bars."
+    },
+    "doji": {
+     "state": "no",
+     "detail": "No doji on this bar or the one before."
+    },
+    "reversal_candle_up": {
+     "state": "no",
+     "detail": "None of the nine listed reversal candles ends on this bar or the one before."
+    },
+    "reversal_candle_down": {
+     "state": "no",
+     "detail": "None of the nine listed reversal candles ends on this bar or the one before."
+    },
+    "candle_confirmed_up": {
+     "state": "no",
+     "detail": "No reversal candle or doji from 1 to 3 bars ago has had a close above its high."
+    },
+    "candle_confirmed_down": {
+     "state": "no",
+     "detail": "No reversal candle or doji from 1 to 3 bars ago has had a close below its low."
+    },
+    "pattern_break_up": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the chart pattern detectors pass the cut test and are signed off (spec 3.3 and 4.2)"
+    },
+    "pattern_break_down": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the chart pattern detectors pass the cut test and are signed off (spec 3.3 and 4.2)"
+    }
+   },
+   "levels": [],
+   "patterns": [
+    {
+     "slug": "doji",
+     "name": "Doji",
+     "direction": 0,
+     "start": "2026-10-26",
+     "end": "2026-10-26",
+     "first_seen": "2026-10-26",
+     "lag_bars": 0,
+     "status": "recent",
+     "note": "Indecision. No side until a later close confirms.",
+     "levels": {}
+    }
+   ],
+   "recipes": {
+    "triple_screen": {
+     "long": {
+      "met": 0,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "tide": "no",
+       "wave": "no",
+       "entry": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 3",
+      "match": "partial",
+      "checklist": "Triple-screen (up) checklist: 0 of 3 ticked."
+     },
+     "short": {
+      "met": 1,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "tide": "no",
+       "wave": "no",
+       "entry": "yes"
+      },
+      "met_by": {
+       "entry": [
+        "below_prev_low"
+       ]
+      },
+      "against": [],
+      "label": "1 of 3",
+      "match": "partial",
+      "checklist": "Triple-screen (down) checklist: 1 of 3 ticked."
+     },
+     "mixed": false
+    },
+    "pullback_support": {
+     "long": {
+      "met": 0,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "trend": "no",
+       "oscillator": "no",
+       "level": "no",
+       "candle": "no",
+       "confirm": "no"
+      },
+      "met_by": {},
+      "against": [
+       "macd_hist_falling"
+      ],
+      "label": "0 of 5",
+      "match": "partial",
+      "checklist": "Pullback-to-support checklist: 0 of 5 ticked. Against: MACD histogram below its value one bar ago."
+     },
+     "short": {
+      "met": 0,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "trend": "no",
+       "oscillator": "no",
+       "level": "no",
+       "candle": "no",
+       "confirm": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 5",
+      "match": "partial",
+      "checklist": "Rally-to-resistance checklist: 0 of 5 ticked."
+     },
+     "mixed": false
+    },
+    "candle_at_level": {
+     "long": {
+      "met": 0,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "level": "no",
+       "candle": "no",
+       "confirm": "no",
+       "volume": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 4",
+      "match": "partial",
+      "checklist": "Candle-at-support checklist: 0 of 4 ticked."
+     },
+     "short": {
+      "met": 0,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "level": "no",
+       "candle": "no",
+       "confirm": "no",
+       "volume": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 4",
+      "match": "partial",
+      "checklist": "Candle-at-resistance checklist: 0 of 4 ticked."
+     },
+     "mixed": false
+    },
+    "squeeze_break": {
+     "long": {
+      "met": 2,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "squeeze": "yes",
+       "break": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "squeeze": [
+        "bb_squeeze_recent"
+       ],
+       "volume": [
+        "obv_rising"
+       ]
+      },
+      "against": [],
+      "label": "2 of 3",
+      "match": "near match",
+      "checklist": "Squeeze-break (up) checklist: 2 of 3 ticked."
+     },
+     "short": {
+      "met": 1,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "squeeze": "yes",
+       "break": "no",
+       "volume": "no"
+      },
+      "met_by": {
+       "squeeze": [
+        "bb_squeeze_recent"
+       ]
+      },
+      "against": [],
+      "label": "1 of 3",
+      "match": "partial",
+      "checklist": "Squeeze-break (down) checklist: 1 of 3 ticked."
+     },
+     "mixed": false
+    },
+    "channel_break": {
+     "long": {
+      "met": 0,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "break": "no",
+       "trend": "no",
+       "strength": "no",
+       "volume": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 4",
+      "match": "partial",
+      "checklist": "Channel-break (up) checklist: 0 of 4 ticked."
+     },
+     "short": {
+      "met": 0,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "break": "no",
+       "trend": "no",
+       "strength": "no",
+       "volume": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 4",
+      "match": "partial",
+      "checklist": "Channel-break (down) checklist: 0 of 4 ticked."
+     },
+     "mixed": false
+    },
+    "trend_agreement": {
+     "long": {
+      "met": 2,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "ma": "no",
+       "dm": "no",
+       "strength": "no",
+       "momentum": "yes",
+       "volume": "yes"
+      },
+      "met_by": {
+       "momentum": [
+        "macd_above_trigger"
+       ],
+       "volume": [
+        "obv_rising"
+       ]
+      },
+      "against": [],
+      "label": "2 of 5",
+      "match": "partial",
+      "checklist": "Trend-agreement (up) checklist: 2 of 5 ticked."
+     },
+     "short": {
+      "met": 1,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "ma": "no",
+       "dm": "yes",
+       "strength": "no",
+       "momentum": "no",
+       "volume": "no"
+      },
+      "met_by": {
+       "dm": [
+        "di_down"
+       ]
+      },
+      "against": [],
+      "label": "1 of 5",
+      "match": "partial",
+      "checklist": "Trend-agreement (down) checklist: 1 of 5 ticked."
+     },
+     "mixed": false
+    },
+    "range_reversal": {
+     "long": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "range": "yes",
+       "level": "no",
+       "oscillator": "no",
+       "candle": "no"
+      },
+      "met_by": {
+       "range": [
+        "adx_no_trend"
+       ]
+      },
+      "against": [
+       "bb_squeeze_recent"
+      ],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Range-reversal (up) checklist: 1 of 4 ticked. Against: Bollinger BandWidth at its lowest of the last 125 bars, on any of the last 10 bars."
+     },
+     "short": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "range": "yes",
+       "level": "no",
+       "oscillator": "no",
+       "candle": "no"
+      },
+      "met_by": {
+       "range": [
+        "adx_no_trend"
+       ]
+      },
+      "against": [
+       "bb_squeeze_recent"
+      ],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Range-reversal (down) checklist: 1 of 4 ticked. Against: Bollinger BandWidth at its lowest of the last 125 bars, on any of the last 10 bars."
+     },
+     "mixed": false
+    }
+   }
+  },
+  {
+   "symbol": "msft",
+   "name": "Microsoft (MSFT)",
+   "asset_class": "stock",
+   "as_of": "2026-10-30",
+   "bars_used": 1464,
+   "first_bar": "2021-01-04",
+   "has_volume": true,
+   "has_real_open": true,
+   "chart": null,
+   "conditions": {
+    "trend_up_ma": {
+     "state": "yes",
+     "detail": "All four tests pass: close above the 200-day average; 50-day above the 200-day; 50-day rising over 10 bars; 200-day rising over 20 bars.",
+     "since": "2026-09-18"
+    },
+    "trend_down_ma": {
+     "state": "no",
+     "detail": "0 of 4 tests pass; not met: close below the 200-day average; 50-day below the 200-day; 50-day falling over 10 bars; 200-day falling over 20 bars."
+    },
+    "weekly_trend_up": {
+     "state": "no",
+     "detail": "Weekly impulse was blue (week ending 30 October 2026)."
+    },
+    "weekly_trend_down": {
+     "state": "no",
+     "detail": "Weekly impulse was blue (week ending 30 October 2026)."
+    },
+    "adx_trending": {
+     "state": "no",
+     "detail": "ADX(14) 22.6; test: 25 or more."
+    },
+    "adx_no_trend": {
+     "state": "no",
+     "detail": "ADX(14) 22.6; test: below 20."
+    },
+    "di_up": {
+     "state": "no",
+     "detail": "+DI 16.9, -DI 21.8."
+    },
+    "di_down": {
+     "state": "yes",
+     "detail": "+DI 16.9, -DI 21.8.",
+     "since": "2026-10-29"
+    },
+    "rsi_oversold": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 56.1, 55.4, 49.0; test: below 30 on any."
+    },
+    "rsi_overbought": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 56.1, 55.4, 49.0; test: above 70 on any."
+    },
+    "rsi_low_40": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 56.1, 55.4, 49.0; test: 40 or under on any."
+    },
+    "rsi_high_60": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 56.1, 55.4, 49.0; test: 60 or over on any."
+    },
+    "stoch_oversold": {
+     "state": "no",
+     "detail": "Slow stochastic %K 34.8; test: below 20."
+    },
+    "stoch_overbought": {
+     "state": "no",
+     "detail": "Slow stochastic %K 34.8; test: above 80."
+    },
+    "macd_above_trigger": {
+     "state": "no",
+     "detail": "MACD line below its 9-bar average line."
+    },
+    "macd_below_trigger": {
+     "state": "yes",
+     "detail": "MACD line below its 9-bar average line.",
+     "since": "2026-10-19"
+    },
+    "macd_hist_rising": {
+     "state": "no",
+     "detail": "MACD histogram fell on this bar."
+    },
+    "macd_hist_falling": {
+     "state": "yes",
+     "detail": "MACD histogram fell on this bar.",
+     "since": "2026-10-30"
+    },
+    "divergence_up": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the divergence detector passes the cut test and is signed off (spec 3.3, problem A)"
+    },
+    "divergence_down": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the divergence detector passes the cut test and is signed off (spec 3.3, problem A)"
+    },
+    "bb_close_above_upper": {
+     "state": "no",
+     "detail": "Close inside the bands."
+    },
+    "bb_close_below_lower": {
+     "state": "no",
+     "detail": "Close inside the bands."
+    },
+    "bb_squeeze_recent": {
+     "state": "yes",
+     "detail": "BandWidth at its 125-bar low on 30 October 2026.",
+     "since": "2026-10-29",
+     "found": [
+      {
+       "slug": "bollinger-squeeze",
+       "end": "2026-10-30"
+      }
+     ]
+    },
+    "donchian_high_break": {
+     "state": "no",
+     "detail": "Close inside the highest high of the previous 20 bars."
+    },
+    "donchian_low_break": {
+     "state": "no",
+     "detail": "Close inside the lowest low of the previous 20 bars."
+    },
+    "above_prev_high": {
+     "state": "no",
+     "detail": "High not above the previous bar's high."
+    },
+    "below_prev_low": {
+     "state": "yes",
+     "detail": "Low below the previous bar's low.",
+     "since": "2026-10-28"
+    },
+    "volume_high": {
+     "state": "yes",
+     "detail": "Volume 1.69 times the average of the 20 bars before.",
+     "since": "2026-10-29"
+    },
+    "obv_rising": {
+     "state": "no",
+     "detail": "On-balance volume below its 20-bar average."
+    },
+    "obv_falling": {
+     "state": "yes",
+     "detail": "On-balance volume below its 20-bar average.",
+     "since": "2026-10-28"
+    },
+    "at_support": {
+     "state": "no",
+     "detail": "No unbroken support zone known."
+    },
+    "at_resistance": {
+     "state": "no",
+     "detail": "No unbroken resistance zone known."
+    },
+    "broke_resistance": {
+     "state": "no",
+     "detail": "No close through an unbroken resistance zone in the last 3 bars."
+    },
+    "broke_support": {
+     "state": "no",
+     "detail": "No close through an unbroken support zone in the last 3 bars."
+    },
+    "doji": {
+     "state": "no",
+     "detail": "No doji on this bar or the one before."
+    },
+    "reversal_candle_up": {
+     "state": "no",
+     "detail": "None of the nine listed reversal candles ends on this bar or the one before."
+    },
+    "reversal_candle_down": {
+     "state": "no",
+     "detail": "None of the nine listed reversal candles ends on this bar or the one before."
+    },
+    "candle_confirmed_up": {
+     "state": "no",
+     "detail": "No reversal candle or doji from 1 to 3 bars ago has had a close above its high."
+    },
+    "candle_confirmed_down": {
+     "state": "yes",
+     "detail": "Doji on 28 October 2026, then a close below its low on 30 October 2026.",
+     "since": "2026-10-30",
+     "guide": "doji",
+     "found": [
+      {
+       "slug": "doji",
+       "end": "2026-10-28"
+      }
+     ]
+    },
+    "pattern_break_up": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the chart pattern detectors pass the cut test and are signed off (spec 3.3 and 4.2)"
+    },
+    "pattern_break_down": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the chart pattern detectors pass the cut test and are signed off (spec 3.3 and 4.2)"
+    }
+   },
+   "levels": [],
+   "patterns": [
+    {
+     "slug": "doji",
+     "name": "Doji",
+     "direction": 0,
+     "start": "2026-10-28",
+     "end": "2026-10-28",
+     "first_seen": "2026-10-28",
+     "lag_bars": 0,
+     "status": "new",
+     "note": "Indecision. No side until a later close confirms.",
+     "levels": {}
+    }
+   ],
+   "recipes": {
+    "triple_screen": {
+     "long": {
+      "met": 0,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "tide": "no",
+       "wave": "no",
+       "entry": "no"
+      },
+      "met_by": {},
+      "against": [
+       "candle_confirmed_down"
+      ],
+      "label": "0 of 3",
+      "match": "partial",
+      "checklist": "Triple-screen (up) checklist: 0 of 3 ticked. Against: A reversal candle or doji 1 to 3 bars ago, then a close below its low."
+     },
+     "short": {
+      "met": 1,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "tide": "no",
+       "wave": "no",
+       "entry": "yes"
+      },
+      "met_by": {
+       "entry": [
+        "below_prev_low"
+       ]
+      },
+      "against": [],
+      "label": "1 of 3",
+      "match": "partial",
+      "checklist": "Triple-screen (down) checklist: 1 of 3 ticked."
+     },
+     "mixed": false
+    },
+    "pullback_support": {
+     "long": {
+      "met": 1,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "trend": "yes",
+       "oscillator": "no",
+       "level": "no",
+       "candle": "no",
+       "confirm": "no"
+      },
+      "met_by": {
+       "trend": [
+        "trend_up_ma"
+       ]
+      },
+      "against": [
+       "macd_hist_falling"
+      ],
+      "label": "1 of 5",
+      "match": "partial",
+      "checklist": "Pullback-to-support checklist: 1 of 5 ticked. Against: MACD histogram below its value one bar ago."
+     },
+     "short": {
+      "met": 1,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "trend": "no",
+       "oscillator": "no",
+       "level": "no",
+       "candle": "no",
+       "confirm": "yes"
+      },
+      "met_by": {
+       "confirm": [
+        "candle_confirmed_down"
+       ]
+      },
+      "against": [],
+      "label": "1 of 5",
+      "match": "partial",
+      "checklist": "Rally-to-resistance checklist: 1 of 5 ticked."
+     },
+     "mixed": false
+    },
+    "candle_at_level": {
+     "long": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "level": "no",
+       "candle": "no",
+       "confirm": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Candle-at-support checklist: 1 of 4 ticked."
+     },
+     "short": {
+      "met": 2,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "level": "no",
+       "candle": "no",
+       "confirm": "yes",
+       "volume": "yes"
+      },
+      "met_by": {
+       "confirm": [
+        "candle_confirmed_down"
+       ],
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [
+       "trend_up_ma"
+      ],
+      "label": "2 of 4",
+      "match": "partial",
+      "checklist": "Candle-at-resistance checklist: 2 of 4 ticked. Against: Price above a rising 200-day average, with the 50-day above it and rising."
+     },
+     "mixed": false
+    },
+    "squeeze_break": {
+     "long": {
+      "met": 2,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "squeeze": "yes",
+       "break": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "squeeze": [
+        "bb_squeeze_recent"
+       ],
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "2 of 3",
+      "match": "near match",
+      "checklist": "Squeeze-break (up) checklist: 2 of 3 ticked."
+     },
+     "short": {
+      "met": 2,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "squeeze": "yes",
+       "break": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "squeeze": [
+        "bb_squeeze_recent"
+       ],
+       "volume": [
+        "volume_high",
+        "obv_falling"
+       ]
+      },
+      "against": [],
+      "label": "2 of 3",
+      "match": "near match",
+      "checklist": "Squeeze-break (down) checklist: 2 of 3 ticked."
+     },
+     "mixed": true
+    },
+    "channel_break": {
+     "long": {
+      "met": 2,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "break": "no",
+       "trend": "yes",
+       "strength": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "trend": [
+        "trend_up_ma"
+       ],
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "2 of 4",
+      "match": "partial",
+      "checklist": "Channel-break (up) checklist: 2 of 4 ticked."
+     },
+     "short": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "break": "no",
+       "trend": "no",
+       "strength": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Channel-break (down) checklist: 1 of 4 ticked."
+     },
+     "mixed": false
+    },
+    "trend_agreement": {
+     "long": {
+      "met": 1,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "ma": "yes",
+       "dm": "no",
+       "strength": "no",
+       "momentum": "no",
+       "volume": "no"
+      },
+      "met_by": {
+       "ma": [
+        "trend_up_ma"
+       ]
+      },
+      "against": [
+       "candle_confirmed_down"
+      ],
+      "label": "1 of 5",
+      "match": "partial",
+      "checklist": "Trend-agreement (up) checklist: 1 of 5 ticked. Against: A reversal candle or doji 1 to 3 bars ago, then a close below its low."
+     },
+     "short": {
+      "met": 3,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "ma": "no",
+       "dm": "yes",
+       "strength": "no",
+       "momentum": "yes",
+       "volume": "yes"
+      },
+      "met_by": {
+       "dm": [
+        "di_down"
+       ],
+       "momentum": [
+        "macd_below_trigger"
+       ],
+       "volume": [
+        "obv_falling"
+       ]
+      },
+      "against": [],
+      "label": "3 of 5",
+      "match": "partial",
+      "checklist": "Trend-agreement (down) checklist: 3 of 5 ticked."
+     },
+     "mixed": false
+    },
+    "range_reversal": {
+     "long": {
+      "met": 0,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "range": "no",
+       "level": "no",
+       "oscillator": "no",
+       "candle": "no"
+      },
+      "met_by": {},
+      "against": [
+       "bb_squeeze_recent"
+      ],
+      "label": "0 of 4",
+      "match": "partial",
+      "checklist": "Range-reversal (up) checklist: 0 of 4 ticked. Against: Bollinger BandWidth at its lowest of the last 125 bars, on any of the last 10 bars."
+     },
+     "short": {
+      "met": 0,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "range": "no",
+       "level": "no",
+       "oscillator": "no",
+       "candle": "no"
+      },
+      "met_by": {},
+      "against": [
+       "bb_squeeze_recent"
+      ],
+      "label": "0 of 4",
+      "match": "partial",
+      "checklist": "Range-reversal (down) checklist: 0 of 4 ticked. Against: Bollinger BandWidth at its lowest of the last 125 bars, on any of the last 10 bars."
+     },
+     "mixed": false
+    }
+   }
+  },
+  {
+   "symbol": "nvda",
+   "name": "Nvidia (NVDA)",
+   "asset_class": "stock",
+   "as_of": "2026-10-30",
+   "bars_used": 1464,
+   "first_bar": "2021-01-04",
+   "has_volume": true,
+   "has_real_open": true,
+   "chart": null,
+   "conditions": {
+    "trend_up_ma": {
+     "state": "no",
+     "detail": "3 of 4 tests pass; not met: 50-day rising over 10 bars."
+    },
+    "trend_down_ma": {
+     "state": "no",
+     "detail": "1 of 4 tests pass; not met: close below the 200-day average; 50-day below the 200-day; 200-day falling over 20 bars."
+    },
+    "weekly_trend_up": {
+     "state": "no",
+     "detail": "Weekly impulse was red (week ending 30 October 2026)."
+    },
+    "weekly_trend_down": {
+     "state": "yes",
+     "detail": "Weekly 13-week EMA and weekly MACD histogram both fell (week ending 30 October 2026).",
+     "since": "2026-10-16"
+    },
+    "adx_trending": {
+     "state": "no",
+     "detail": "ADX(14) 19.8; test: 25 or more."
+    },
+    "adx_no_trend": {
+     "state": "yes",
+     "detail": "ADX(14) 19.8; test: below 20.",
+     "since": "2026-08-19"
+    },
+    "di_up": {
+     "state": "no",
+     "detail": "+DI 16.8, -DI 38.1."
+    },
+    "di_down": {
+     "state": "yes",
+     "detail": "+DI 16.8, -DI 38.1.",
+     "since": "2026-10-12"
+    },
+    "rsi_oversold": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 43.9, 42.3, 35.1; test: below 30 on any."
+    },
+    "rsi_overbought": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 43.9, 42.3, 35.1; test: above 70 on any."
+    },
+    "rsi_low_40": {
+     "state": "yes",
+     "detail": "RSI(14) over the last 3 bars: 43.9, 42.3, 35.1; test: 40 or under on any.",
+     "since": "2026-10-30"
+    },
+    "rsi_high_60": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 43.9, 42.3, 35.1; test: 60 or over on any."
+    },
+    "stoch_oversold": {
+     "state": "yes",
+     "detail": "Slow stochastic %K 18.0; test: below 20.",
+     "since": "2026-10-30"
+    },
+    "stoch_overbought": {
+     "state": "no",
+     "detail": "Slow stochastic %K 18.0; test: above 80."
+    },
+    "macd_above_trigger": {
+     "state": "no",
+     "detail": "MACD line below its 9-bar average line."
+    },
+    "macd_below_trigger": {
+     "state": "yes",
+     "detail": "MACD line below its 9-bar average line.",
+     "since": "2026-10-12"
+    },
+    "macd_hist_rising": {
+     "state": "no",
+     "detail": "MACD histogram fell on this bar."
+    },
+    "macd_hist_falling": {
+     "state": "yes",
+     "detail": "MACD histogram fell on this bar.",
+     "since": "2026-10-30"
+    },
+    "divergence_up": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the divergence detector passes the cut test and is signed off (spec 3.3, problem A)"
+    },
+    "divergence_down": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the divergence detector passes the cut test and is signed off (spec 3.3, problem A)"
+    },
+    "bb_close_above_upper": {
+     "state": "no",
+     "detail": "Close inside the bands."
+    },
+    "bb_close_below_lower": {
+     "state": "no",
+     "detail": "Close inside the bands."
+    },
+    "bb_squeeze_recent": {
+     "state": "no",
+     "detail": "BandWidth not at its 125-bar low in the last 10 bars."
+    },
+    "donchian_high_break": {
+     "state": "no",
+     "detail": "Close inside the highest high of the previous 20 bars."
+    },
+    "donchian_low_break": {
+     "state": "yes",
+     "detail": "Close beyond the lowest low of the previous 20 bars.",
+     "since": "2026-10-30"
+    },
+    "above_prev_high": {
+     "state": "no",
+     "detail": "High not above the previous bar's high."
+    },
+    "below_prev_low": {
+     "state": "yes",
+     "detail": "Low below the previous bar's low.",
+     "since": "2026-10-28"
+    },
+    "volume_high": {
+     "state": "yes",
+     "detail": "Volume 1.69 times the average of the 20 bars before.",
+     "since": "2026-10-30"
+    },
+    "obv_rising": {
+     "state": "no",
+     "detail": "On-balance volume below its 20-bar average."
+    },
+    "obv_falling": {
+     "state": "yes",
+     "detail": "On-balance volume below its 20-bar average.",
+     "since": "2026-10-15"
+    },
+    "at_support": {
+     "state": "no",
+     "detail": "No unbroken support zone known."
+    },
+    "at_resistance": {
+     "state": "no",
+     "detail": "No unbroken resistance zone known."
+    },
+    "broke_resistance": {
+     "state": "no",
+     "detail": "No close through an unbroken resistance zone in the last 3 bars."
+    },
+    "broke_support": {
+     "state": "no",
+     "detail": "No close through an unbroken support zone in the last 3 bars."
+    },
+    "doji": {
+     "state": "no",
+     "detail": "No doji on this bar or the one before."
+    },
+    "reversal_candle_up": {
+     "state": "no",
+     "detail": "None of the nine listed reversal candles ends on this bar or the one before."
+    },
+    "reversal_candle_down": {
+     "state": "no",
+     "detail": "None of the nine listed reversal candles ends on this bar or the one before."
+    },
+    "candle_confirmed_up": {
+     "state": "no",
+     "detail": "No reversal candle or doji from 1 to 3 bars ago has had a close above its high."
+    },
+    "candle_confirmed_down": {
+     "state": "no",
+     "detail": "No reversal candle or doji from 1 to 3 bars ago has had a close below its low."
+    },
+    "pattern_break_up": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the chart pattern detectors pass the cut test and are signed off (spec 3.3 and 4.2)"
+    },
+    "pattern_break_down": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the chart pattern detectors pass the cut test and are signed off (spec 3.3 and 4.2)"
+    }
+   },
+   "levels": [],
+   "patterns": [
+    {
+     "slug": "doji",
+     "name": "Doji",
+     "direction": 0,
+     "start": "2026-10-20",
+     "end": "2026-10-20",
+     "first_seen": "2026-10-20",
+     "lag_bars": 0,
+     "status": "recent",
+     "note": "Indecision. No side until a later close confirms.",
+     "levels": {}
+    },
+    {
+     "slug": "doji",
+     "name": "Doji",
+     "direction": 0,
+     "start": "2026-10-23",
+     "end": "2026-10-23",
+     "first_seen": "2026-10-23",
+     "lag_bars": 0,
+     "status": "recent",
+     "note": "Indecision. No side until a later close confirms.",
+     "levels": {}
+    }
+   ],
+   "recipes": {
+    "triple_screen": {
+     "long": {
+      "met": 1,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "tide": "no",
+       "wave": "yes",
+       "entry": "no"
+      },
+      "met_by": {
+       "wave": [
+        "stoch_oversold",
+        "rsi_low_40"
+       ]
+      },
+      "against": [
+       "weekly_trend_down"
+      ],
+      "label": "1 of 3",
+      "match": "partial",
+      "checklist": "Triple-screen (up) checklist: 1 of 3 ticked. Against: Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
+     },
+     "short": {
+      "met": 2,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "tide": "yes",
+       "wave": "no",
+       "entry": "yes"
+      },
+      "met_by": {
+       "tide": [
+        "weekly_trend_down"
+       ],
+       "entry": [
+        "below_prev_low"
+       ]
+      },
+      "against": [],
+      "label": "2 of 3",
+      "match": "near match",
+      "checklist": "Triple-screen (down) checklist: 2 of 3 ticked."
+     },
+     "mixed": false
+    },
+    "pullback_support": {
+     "long": {
+      "met": 1,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "trend": "no",
+       "oscillator": "yes",
+       "level": "no",
+       "candle": "no",
+       "confirm": "no"
+      },
+      "met_by": {
+       "oscillator": [
+        "rsi_low_40",
+        "stoch_oversold"
+       ]
+      },
+      "against": [
+       "macd_hist_falling",
+       "weekly_trend_down"
+      ],
+      "label": "1 of 5",
+      "match": "partial",
+      "checklist": "Pullback-to-support checklist: 1 of 5 ticked. Against: MACD histogram below its value one bar ago; Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
+     },
+     "short": {
+      "met": 0,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "trend": "no",
+       "oscillator": "no",
+       "level": "no",
+       "candle": "no",
+       "confirm": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 5",
+      "match": "partial",
+      "checklist": "Rally-to-resistance checklist: 0 of 5 ticked."
+     },
+     "mixed": false
+    },
+    "candle_at_level": {
+     "long": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "level": "no",
+       "candle": "no",
+       "confirm": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Candle-at-support checklist: 1 of 4 ticked."
+     },
+     "short": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "level": "no",
+       "candle": "no",
+       "confirm": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Candle-at-resistance checklist: 1 of 4 ticked."
+     },
+     "mixed": false
+    },
+    "squeeze_break": {
+     "long": {
+      "met": 1,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "squeeze": "no",
+       "break": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "1 of 3",
+      "match": "partial",
+      "checklist": "Squeeze-break (up) checklist: 1 of 3 ticked."
+     },
+     "short": {
+      "met": 1,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "squeeze": "no",
+       "break": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high",
+        "obv_falling"
+       ]
+      },
+      "against": [],
+      "label": "1 of 3",
+      "match": "partial",
+      "checklist": "Squeeze-break (down) checklist: 1 of 3 ticked."
+     },
+     "mixed": false
+    },
+    "channel_break": {
+     "long": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "break": "no",
+       "trend": "no",
+       "strength": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Channel-break (up) checklist: 1 of 4 ticked."
+     },
+     "short": {
+      "met": 2,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "break": "yes",
+       "trend": "no",
+       "strength": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "break": [
+        "donchian_low_break"
+       ],
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "2 of 4",
+      "match": "partial",
+      "checklist": "Channel-break (down) checklist: 2 of 4 ticked."
+     },
+     "mixed": false
+    },
+    "trend_agreement": {
+     "long": {
+      "met": 0,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "ma": "no",
+       "dm": "no",
+       "strength": "no",
+       "momentum": "no",
+       "volume": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 5",
+      "match": "partial",
+      "checklist": "Trend-agreement (up) checklist: 0 of 5 ticked."
+     },
+     "short": {
+      "met": 3,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "ma": "no",
+       "dm": "yes",
+       "strength": "no",
+       "momentum": "yes",
+       "volume": "yes"
+      },
+      "met_by": {
+       "dm": [
+        "di_down"
+       ],
+       "momentum": [
+        "macd_below_trigger"
+       ],
+       "volume": [
+        "obv_falling"
+       ]
+      },
+      "against": [],
+      "label": "3 of 5",
+      "match": "partial",
+      "checklist": "Trend-agreement (down) checklist: 3 of 5 ticked."
+     },
+     "mixed": false
+    },
+    "range_reversal": {
+     "long": {
+      "met": 2,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "range": "yes",
+       "level": "no",
+       "oscillator": "yes",
+       "candle": "no"
+      },
+      "met_by": {
+       "range": [
+        "adx_no_trend"
+       ],
+       "oscillator": [
+        "stoch_oversold"
+       ]
+      },
+      "against": [
+       "donchian_low_break"
+      ],
+      "label": "2 of 4",
+      "match": "partial",
+      "checklist": "Range-reversal (up) checklist: 2 of 4 ticked. Against: Close below the lowest low of the 20 bars before."
+     },
+     "short": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "range": "yes",
+       "level": "no",
+       "oscillator": "no",
+       "candle": "no"
+      },
+      "met_by": {
+       "range": [
+        "adx_no_trend"
+       ]
+      },
+      "against": [],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Range-reversal (down) checklist: 1 of 4 ticked."
+     },
+     "mixed": false
+    }
+   }
+  },
+  {
+   "symbol": "qqq",
+   "name": "Nasdaq 100 ETF (QQQ)",
+   "asset_class": "etf",
+   "as_of": "2026-10-30",
+   "bars_used": 1464,
+   "first_bar": "2021-01-04",
+   "has_volume": true,
+   "has_real_open": true,
+   "chart": null,
+   "conditions": {
+    "trend_up_ma": {
+     "state": "no",
+     "detail": "3 of 4 tests pass; not met: 50-day rising over 10 bars."
+    },
+    "trend_down_ma": {
+     "state": "no",
+     "detail": "1 of 4 tests pass; not met: close below the 200-day average; 50-day below the 200-day; 200-day falling over 20 bars."
+    },
+    "weekly_trend_up": {
+     "state": "no",
+     "detail": "Weekly impulse was red (week ending 30 October 2026)."
+    },
+    "weekly_trend_down": {
+     "state": "yes",
+     "detail": "Weekly 13-week EMA and weekly MACD histogram both fell (week ending 30 October 2026).",
+     "since": "2026-10-16"
+    },
+    "adx_trending": {
+     "state": "yes",
+     "detail": "ADX(14) 27.2; test: 25 or more.",
+     "since": "2026-10-26"
+    },
+    "adx_no_trend": {
+     "state": "no",
+     "detail": "ADX(14) 27.2; test: below 20."
+    },
+    "di_up": {
+     "state": "no",
+     "detail": "+DI 16.2, -DI 45.1."
+    },
+    "di_down": {
+     "state": "yes",
+     "detail": "+DI 16.2, -DI 45.1.",
+     "since": "2026-10-12"
+    },
+    "rsi_oversold": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 49.6, 44.4, 34.9; test: below 30 on any."
+    },
+    "rsi_overbought": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 49.6, 44.4, 34.9; test: above 70 on any."
+    },
+    "rsi_low_40": {
+     "state": "yes",
+     "detail": "RSI(14) over the last 3 bars: 49.6, 44.4, 34.9; test: 40 or under on any.",
+     "since": "2026-10-30"
+    },
+    "rsi_high_60": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 49.6, 44.4, 34.9; test: 60 or over on any."
+    },
+    "stoch_oversold": {
+     "state": "no",
+     "detail": "Slow stochastic %K 29.3; test: below 20."
+    },
+    "stoch_overbought": {
+     "state": "no",
+     "detail": "Slow stochastic %K 29.3; test: above 80."
+    },
+    "macd_above_trigger": {
+     "state": "no",
+     "detail": "MACD line below its 9-bar average line."
+    },
+    "macd_below_trigger": {
+     "state": "yes",
+     "detail": "MACD line below its 9-bar average line.",
+     "since": "2026-10-13"
+    },
+    "macd_hist_rising": {
+     "state": "no",
+     "detail": "MACD histogram fell on this bar."
+    },
+    "macd_hist_falling": {
+     "state": "yes",
+     "detail": "MACD histogram fell on this bar.",
+     "since": "2026-10-30"
+    },
+    "divergence_up": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the divergence detector passes the cut test and is signed off (spec 3.3, problem A)"
+    },
+    "divergence_down": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the divergence detector passes the cut test and is signed off (spec 3.3, problem A)"
+    },
+    "bb_close_above_upper": {
+     "state": "no",
+     "detail": "Close inside the bands."
+    },
+    "bb_close_below_lower": {
+     "state": "no",
+     "detail": "Close inside the bands."
+    },
+    "bb_squeeze_recent": {
+     "state": "no",
+     "detail": "BandWidth not at its 125-bar low in the last 10 bars."
+    },
+    "donchian_high_break": {
+     "state": "no",
+     "detail": "Close inside the highest high of the previous 20 bars."
+    },
+    "donchian_low_break": {
+     "state": "yes",
+     "detail": "Close beyond the lowest low of the previous 20 bars.",
+     "since": "2026-10-30"
+    },
+    "above_prev_high": {
+     "state": "no",
+     "detail": "High not above the previous bar's high."
+    },
+    "below_prev_low": {
+     "state": "yes",
+     "detail": "Low below the previous bar's low.",
+     "since": "2026-10-29"
+    },
+    "volume_high": {
+     "state": "yes",
+     "detail": "Volume 2.32 times the average of the 20 bars before.",
+     "since": "2026-10-30"
+    },
+    "obv_rising": {
+     "state": "no",
+     "detail": "On-balance volume below its 20-bar average."
+    },
+    "obv_falling": {
+     "state": "yes",
+     "detail": "On-balance volume below its 20-bar average.",
+     "since": "2026-10-14"
+    },
+    "at_support": {
+     "state": "no",
+     "detail": "No unbroken support zone known."
+    },
+    "at_resistance": {
+     "state": "no",
+     "detail": "No unbroken resistance zone known."
+    },
+    "broke_resistance": {
+     "state": "no",
+     "detail": "No close through an unbroken resistance zone in the last 3 bars."
+    },
+    "broke_support": {
+     "state": "no",
+     "detail": "No close through an unbroken support zone in the last 3 bars."
+    },
+    "doji": {
+     "state": "no",
+     "detail": "No doji on this bar or the one before."
+    },
+    "reversal_candle_up": {
+     "state": "no",
+     "detail": "None of the nine listed reversal candles ends on this bar or the one before."
+    },
+    "reversal_candle_down": {
+     "state": "no",
+     "detail": "None of the nine listed reversal candles ends on this bar or the one before."
+    },
+    "candle_confirmed_up": {
+     "state": "no",
+     "detail": "No reversal candle or doji from 1 to 3 bars ago has had a close above its high."
+    },
+    "candle_confirmed_down": {
+     "state": "no",
+     "detail": "No reversal candle or doji from 1 to 3 bars ago has had a close below its low."
+    },
+    "pattern_break_up": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the chart pattern detectors pass the cut test and are signed off (spec 3.3 and 4.2)"
+    },
+    "pattern_break_down": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the chart pattern detectors pass the cut test and are signed off (spec 3.3 and 4.2)"
+    }
+   },
+   "levels": [],
+   "patterns": [],
+   "recipes": {
+    "triple_screen": {
+     "long": {
+      "met": 1,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "tide": "no",
+       "wave": "yes",
+       "entry": "no"
+      },
+      "met_by": {
+       "wave": [
+        "rsi_low_40"
+       ]
+      },
+      "against": [
+       "weekly_trend_down"
+      ],
+      "label": "1 of 3",
+      "match": "partial",
+      "checklist": "Triple-screen (up) checklist: 1 of 3 ticked. Against: Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
+     },
+     "short": {
+      "met": 2,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "tide": "yes",
+       "wave": "no",
+       "entry": "yes"
+      },
+      "met_by": {
+       "tide": [
+        "weekly_trend_down"
+       ],
+       "entry": [
+        "below_prev_low"
+       ]
+      },
+      "against": [],
+      "label": "2 of 3",
+      "match": "near match",
+      "checklist": "Triple-screen (down) checklist: 2 of 3 ticked."
+     },
+     "mixed": false
+    },
+    "pullback_support": {
+     "long": {
+      "met": 1,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "trend": "no",
+       "oscillator": "yes",
+       "level": "no",
+       "candle": "no",
+       "confirm": "no"
+      },
+      "met_by": {
+       "oscillator": [
+        "rsi_low_40"
+       ]
+      },
+      "against": [
+       "macd_hist_falling",
+       "weekly_trend_down"
+      ],
+      "label": "1 of 5",
+      "match": "partial",
+      "checklist": "Pullback-to-support checklist: 1 of 5 ticked. Against: MACD histogram below its value one bar ago; Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
+     },
+     "short": {
+      "met": 0,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "trend": "no",
+       "oscillator": "no",
+       "level": "no",
+       "candle": "no",
+       "confirm": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 5",
+      "match": "partial",
+      "checklist": "Rally-to-resistance checklist: 0 of 5 ticked."
+     },
+     "mixed": false
+    },
+    "candle_at_level": {
+     "long": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "level": "no",
+       "candle": "no",
+       "confirm": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Candle-at-support checklist: 1 of 4 ticked."
+     },
+     "short": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "level": "no",
+       "candle": "no",
+       "confirm": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Candle-at-resistance checklist: 1 of 4 ticked."
+     },
+     "mixed": false
+    },
+    "squeeze_break": {
+     "long": {
+      "met": 1,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "squeeze": "no",
+       "break": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "1 of 3",
+      "match": "partial",
+      "checklist": "Squeeze-break (up) checklist: 1 of 3 ticked."
+     },
+     "short": {
+      "met": 1,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "squeeze": "no",
+       "break": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high",
+        "obv_falling"
+       ]
+      },
+      "against": [],
+      "label": "1 of 3",
+      "match": "partial",
+      "checklist": "Squeeze-break (down) checklist: 1 of 3 ticked."
+     },
+     "mixed": false
+    },
+    "channel_break": {
+     "long": {
+      "met": 2,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "break": "no",
+       "trend": "no",
+       "strength": "yes",
+       "volume": "yes"
+      },
+      "met_by": {
+       "strength": [
+        "adx_trending"
+       ],
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "2 of 4",
+      "match": "partial",
+      "checklist": "Channel-break (up) checklist: 2 of 4 ticked."
+     },
+     "short": {
+      "met": 3,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "break": "yes",
+       "trend": "no",
+       "strength": "yes",
+       "volume": "yes"
+      },
+      "met_by": {
+       "break": [
+        "donchian_low_break"
+       ],
+       "strength": [
+        "adx_trending"
+       ],
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "3 of 4",
+      "match": "near match",
+      "checklist": "Channel-break (down) checklist: 3 of 4 ticked."
+     },
+     "mixed": true
+    },
+    "trend_agreement": {
+     "long": {
+      "met": 1,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "ma": "no",
+       "dm": "no",
+       "strength": "yes",
+       "momentum": "no",
+       "volume": "no"
+      },
+      "met_by": {
+       "strength": [
+        "adx_trending"
+       ]
+      },
+      "against": [],
+      "label": "1 of 5",
+      "match": "partial",
+      "checklist": "Trend-agreement (up) checklist: 1 of 5 ticked."
+     },
+     "short": {
+      "met": 4,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "ma": "no",
+       "dm": "yes",
+       "strength": "yes",
+       "momentum": "yes",
+       "volume": "yes"
+      },
+      "met_by": {
+       "dm": [
+        "di_down"
+       ],
+       "strength": [
+        "adx_trending"
+       ],
+       "momentum": [
+        "macd_below_trigger"
+       ],
+       "volume": [
+        "obv_falling"
+       ]
+      },
+      "against": [],
+      "label": "4 of 5",
+      "match": "near match",
+      "checklist": "Trend-agreement (down) checklist: 4 of 5 ticked."
+     },
+     "mixed": false
+    },
+    "range_reversal": {
+     "long": {
+      "met": 0,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "range": "no",
+       "level": "no",
+       "oscillator": "no",
+       "candle": "no"
+      },
+      "met_by": {},
+      "against": [
+       "donchian_low_break"
+      ],
+      "label": "0 of 4",
+      "match": "partial",
+      "checklist": "Range-reversal (up) checklist: 0 of 4 ticked. Against: Close below the lowest low of the 20 bars before."
+     },
+     "short": {
+      "met": 0,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "range": "no",
+       "level": "no",
+       "oscillator": "no",
+       "candle": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 4",
+      "match": "partial",
+      "checklist": "Range-reversal (down) checklist: 0 of 4 ticked."
+     },
+     "mixed": false
+    }
+   }
+  },
+  {
+   "symbol": "spy",
+   "name": "S&P 500 ETF (SPY)",
+   "asset_class": "etf",
+   "as_of": "2026-10-30",
+   "bars_used": 1464,
+   "first_bar": "2021-01-04",
+   "has_volume": true,
+   "has_real_open": true,
+   "chart": null,
+   "conditions": {
+    "trend_up_ma": {
+     "state": "no",
+     "detail": "3 of 4 tests pass; not met: 50-day rising over 10 bars."
+    },
+    "trend_down_ma": {
+     "state": "no",
+     "detail": "1 of 4 tests pass; not met: close below the 200-day average; 50-day below the 200-day; 200-day falling over 20 bars."
+    },
+    "weekly_trend_up": {
+     "state": "no",
+     "detail": "Weekly impulse was red (week ending 30 October 2026)."
+    },
+    "weekly_trend_down": {
+     "state": "yes",
+     "detail": "Weekly 13-week EMA and weekly MACD histogram both fell (week ending 30 October 2026).",
+     "since": "2026-10-23"
+    },
+    "adx_trending": {
+     "state": "no",
+     "detail": "ADX(14) 15.3; test: 25 or more."
+    },
+    "adx_no_trend": {
+     "state": "yes",
+     "detail": "ADX(14) 15.3; test: below 20.",
+     "since": "2026-08-21"
+    },
+    "di_up": {
+     "state": "no",
+     "detail": "+DI 18.0, -DI 37.3."
+    },
+    "di_down": {
+     "state": "yes",
+     "detail": "+DI 18.0, -DI 37.3.",
+     "since": "2026-10-14"
+    },
+    "rsi_oversold": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 53.3, 50.6, 40.2; test: below 30 on any."
+    },
+    "rsi_overbought": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 53.3, 50.6, 40.2; test: above 70 on any."
+    },
+    "rsi_low_40": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 53.3, 50.6, 40.2; test: 40 or under on any."
+    },
+    "rsi_high_60": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 53.3, 50.6, 40.2; test: 60 or over on any."
+    },
+    "stoch_oversold": {
+     "state": "no",
+     "detail": "Slow stochastic %K 45.4; test: below 20."
+    },
+    "stoch_overbought": {
+     "state": "no",
+     "detail": "Slow stochastic %K 45.4; test: above 80."
+    },
+    "macd_above_trigger": {
+     "state": "no",
+     "detail": "MACD line below its 9-bar average line."
+    },
+    "macd_below_trigger": {
+     "state": "yes",
+     "detail": "MACD line below its 9-bar average line.",
+     "since": "2026-10-15"
+    },
+    "macd_hist_rising": {
+     "state": "no",
+     "detail": "MACD histogram fell on this bar."
+    },
+    "macd_hist_falling": {
+     "state": "yes",
+     "detail": "MACD histogram fell on this bar.",
+     "since": "2026-10-30"
+    },
+    "divergence_up": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the divergence detector passes the cut test and is signed off (spec 3.3, problem A)"
+    },
+    "divergence_down": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the divergence detector passes the cut test and is signed off (spec 3.3, problem A)"
+    },
+    "bb_close_above_upper": {
+     "state": "no",
+     "detail": "Close below the lower band."
+    },
+    "bb_close_below_lower": {
+     "state": "yes",
+     "detail": "Close below the lower band.",
+     "since": "2026-10-30"
+    },
+    "bb_squeeze_recent": {
+     "state": "no",
+     "detail": "BandWidth not at its 125-bar low in the last 10 bars."
+    },
+    "donchian_high_break": {
+     "state": "no",
+     "detail": "Close inside the highest high of the previous 20 bars."
+    },
+    "donchian_low_break": {
+     "state": "yes",
+     "detail": "Close beyond the lowest low of the previous 20 bars.",
+     "since": "2026-10-30"
+    },
+    "above_prev_high": {
+     "state": "no",
+     "detail": "High not above the previous bar's high."
+    },
+    "below_prev_low": {
+     "state": "yes",
+     "detail": "Low below the previous bar's low.",
+     "since": "2026-10-29"
+    },
+    "volume_high": {
+     "state": "yes",
+     "detail": "Volume 2.06 times the average of the 20 bars before.",
+     "since": "2026-10-30"
+    },
+    "obv_rising": {
+     "state": "no",
+     "detail": "On-balance volume below its 20-bar average."
+    },
+    "obv_falling": {
+     "state": "yes",
+     "detail": "On-balance volume below its 20-bar average.",
+     "since": "2026-10-29"
+    },
+    "at_support": {
+     "state": "no",
+     "detail": "No unbroken support zone within 0.5 ATR of this bar."
+    },
+    "at_resistance": {
+     "state": "no",
+     "detail": "No unbroken resistance zone within 0.5 ATR of this bar."
+    },
+    "broke_resistance": {
+     "state": "no",
+     "detail": "No close through an unbroken resistance zone in the last 3 bars."
+    },
+    "broke_support": {
+     "state": "no",
+     "detail": "No close through an unbroken support zone in the last 3 bars."
+    },
+    "doji": {
+     "state": "no",
+     "detail": "No doji on this bar or the one before."
+    },
+    "reversal_candle_up": {
+     "state": "no",
+     "detail": "None of the nine listed reversal candles ends on this bar or the one before."
+    },
+    "reversal_candle_down": {
+     "state": "no",
+     "detail": "None of the nine listed reversal candles ends on this bar or the one before."
+    },
+    "candle_confirmed_up": {
+     "state": "no",
+     "detail": "No reversal candle or doji from 1 to 3 bars ago has had a close above its high."
+    },
+    "candle_confirmed_down": {
+     "state": "no",
+     "detail": "No reversal candle or doji from 1 to 3 bars ago has had a close below its low."
+    },
+    "pattern_break_up": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the chart pattern detectors pass the cut test and are signed off (spec 3.3 and 4.2)"
+    },
+    "pattern_break_down": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the chart pattern detectors pass the cut test and are signed off (spec 3.3 and 4.2)"
+    }
+   },
+   "levels": [
+    {
+     "kind": "support",
+     "top": 731.53,
+     "bottom": 722.59,
+     "touches": 3,
+     "first_touch": "2026-05-19",
+     "last_touch": "2026-07-29",
+     "known_since": "2026-07-31",
+     "distance_atr": 3.13,
+     "near": false
+    },
+    {
+     "kind": "resistance",
+     "top": 779.37,
+     "bottom": 774.03,
+     "touches": 3,
+     "first_touch": "2026-08-13",
+     "last_touch": "2026-09-22",
+     "known_since": "2026-10-01",
+     "distance_atr": 2.37,
+     "near": false
+    },
+    {
+     "kind": "resistance",
+     "top": 781.62,
+     "bottom": 774.03,
+     "touches": 4,
+     "first_touch": "2026-08-13",
+     "last_touch": "2026-10-06",
+     "known_since": "2026-10-14",
+     "distance_atr": 2.37,
+     "near": false
+    }
+   ],
+   "patterns": [
+    {
+     "slug": "doji",
+     "name": "Doji",
+     "direction": 0,
+     "start": "2026-10-23",
+     "end": "2026-10-23",
+     "first_seen": "2026-10-23",
+     "lag_bars": 0,
+     "status": "recent",
+     "note": "Indecision. No side until a later close confirms.",
+     "levels": {}
+    }
+   ],
+   "recipes": {
+    "triple_screen": {
+     "long": {
+      "met": 0,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "tide": "no",
+       "wave": "no",
+       "entry": "no"
+      },
+      "met_by": {},
+      "against": [
+       "weekly_trend_down"
+      ],
+      "label": "0 of 3",
+      "match": "partial",
+      "checklist": "Triple-screen (up) checklist: 0 of 3 ticked. Against: Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
+     },
+     "short": {
+      "met": 2,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "tide": "yes",
+       "wave": "no",
+       "entry": "yes"
+      },
+      "met_by": {
+       "tide": [
+        "weekly_trend_down"
+       ],
+       "entry": [
+        "below_prev_low"
+       ]
+      },
+      "against": [],
+      "label": "2 of 3",
+      "match": "near match",
+      "checklist": "Triple-screen (down) checklist: 2 of 3 ticked."
+     },
+     "mixed": false
+    },
+    "pullback_support": {
+     "long": {
+      "met": 0,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "trend": "no",
+       "oscillator": "no",
+       "level": "no",
+       "candle": "no",
+       "confirm": "no"
+      },
+      "met_by": {},
+      "against": [
+       "macd_hist_falling",
+       "weekly_trend_down"
+      ],
+      "label": "0 of 5",
+      "match": "partial",
+      "checklist": "Pullback-to-support checklist: 0 of 5 ticked. Against: MACD histogram below its value one bar ago; Weekly 13-week EMA and weekly MACD histogram both falling (Elder impulse red, last finished week)."
+     },
+     "short": {
+      "met": 0,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "trend": "no",
+       "oscillator": "no",
+       "level": "no",
+       "candle": "no",
+       "confirm": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 5",
+      "match": "partial",
+      "checklist": "Rally-to-resistance checklist: 0 of 5 ticked."
+     },
+     "mixed": false
+    },
+    "candle_at_level": {
+     "long": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "level": "no",
+       "candle": "no",
+       "confirm": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Candle-at-support checklist: 1 of 4 ticked."
+     },
+     "short": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "level": "no",
+       "candle": "no",
+       "confirm": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Candle-at-resistance checklist: 1 of 4 ticked."
+     },
+     "mixed": false
+    },
+    "squeeze_break": {
+     "long": {
+      "met": 1,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "squeeze": "no",
+       "break": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "1 of 3",
+      "match": "partial",
+      "checklist": "Squeeze-break (up) checklist: 1 of 3 ticked."
+     },
+     "short": {
+      "met": 2,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "squeeze": "no",
+       "break": "yes",
+       "volume": "yes"
+      },
+      "met_by": {
+       "break": [
+        "bb_close_below_lower"
+       ],
+       "volume": [
+        "volume_high",
+        "obv_falling"
+       ]
+      },
+      "against": [],
+      "label": "2 of 3",
+      "match": "near match",
+      "checklist": "Squeeze-break (down) checklist: 2 of 3 ticked."
+     },
+     "mixed": false
+    },
+    "channel_break": {
+     "long": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "break": "no",
+       "trend": "no",
+       "strength": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Channel-break (up) checklist: 1 of 4 ticked."
+     },
+     "short": {
+      "met": 2,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "break": "yes",
+       "trend": "no",
+       "strength": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "break": [
+        "donchian_low_break"
+       ],
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "2 of 4",
+      "match": "partial",
+      "checklist": "Channel-break (down) checklist: 2 of 4 ticked."
+     },
+     "mixed": false
+    },
+    "trend_agreement": {
+     "long": {
+      "met": 0,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "ma": "no",
+       "dm": "no",
+       "strength": "no",
+       "momentum": "no",
+       "volume": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 5",
+      "match": "partial",
+      "checklist": "Trend-agreement (up) checklist: 0 of 5 ticked."
+     },
+     "short": {
+      "met": 3,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "ma": "no",
+       "dm": "yes",
+       "strength": "no",
+       "momentum": "yes",
+       "volume": "yes"
+      },
+      "met_by": {
+       "dm": [
+        "di_down"
+       ],
+       "momentum": [
+        "macd_below_trigger"
+       ],
+       "volume": [
+        "obv_falling"
+       ]
+      },
+      "against": [],
+      "label": "3 of 5",
+      "match": "partial",
+      "checklist": "Trend-agreement (down) checklist: 3 of 5 ticked."
+     },
+     "mixed": false
+    },
+    "range_reversal": {
+     "long": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "range": "yes",
+       "level": "no",
+       "oscillator": "no",
+       "candle": "no"
+      },
+      "met_by": {
+       "range": [
+        "adx_no_trend"
+       ]
+      },
+      "against": [
+       "donchian_low_break"
+      ],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Range-reversal (up) checklist: 1 of 4 ticked. Against: Close below the lowest low of the 20 bars before."
+     },
+     "short": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "range": "yes",
+       "level": "no",
+       "oscillator": "no",
+       "candle": "no"
+      },
+      "met_by": {
+       "range": [
+        "adx_no_trend"
+       ]
+      },
+      "against": [],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Range-reversal (down) checklist: 1 of 4 ticked."
+     },
+     "mixed": false
+    }
+   }
+  },
+  {
+   "symbol": "tsla",
+   "name": "Tesla (TSLA)",
+   "asset_class": "stock",
+   "as_of": "2026-10-30",
+   "bars_used": 1464,
+   "first_bar": "2021-01-04",
+   "has_volume": true,
+   "has_real_open": true,
+   "chart": null,
+   "conditions": {
+    "trend_up_ma": {
+     "state": "no",
+     "detail": "2 of 4 tests pass; not met: 50-day above the 200-day; 200-day rising over 20 bars."
+    },
+    "trend_down_ma": {
+     "state": "no",
+     "detail": "2 of 4 tests pass; not met: close below the 200-day average; 50-day falling over 10 bars."
+    },
+    "weekly_trend_up": {
+     "state": "yes",
+     "detail": "Weekly 13-week EMA and weekly MACD histogram both rose (week ending 30 October 2026).",
+     "since": "2026-10-23"
+    },
+    "weekly_trend_down": {
+     "state": "no",
+     "detail": "Weekly impulse was green (week ending 30 October 2026)."
+    },
+    "adx_trending": {
+     "state": "no",
+     "detail": "ADX(14) 15.3; test: 25 or more."
+    },
+    "adx_no_trend": {
+     "state": "yes",
+     "detail": "ADX(14) 15.3; test: below 20.",
+     "since": "2026-09-29"
+    },
+    "di_up": {
+     "state": "yes",
+     "detail": "+DI 30.9, -DI 24.1.",
+     "since": "2026-10-26"
+    },
+    "di_down": {
+     "state": "no",
+     "detail": "+DI 30.9, -DI 24.1."
+    },
+    "rsi_oversold": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 63.6, 63.0, 60.9; test: below 30 on any."
+    },
+    "rsi_overbought": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 63.6, 63.0, 60.9; test: above 70 on any."
+    },
+    "rsi_low_40": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 63.6, 63.0, 60.9; test: 40 or under on any."
+    },
+    "rsi_high_60": {
+     "state": "yes",
+     "detail": "RSI(14) over the last 3 bars: 63.6, 63.0, 60.9; test: 60 or over on any.",
+     "since": "2026-10-26"
+    },
+    "stoch_oversold": {
+     "state": "no",
+     "detail": "Slow stochastic %K 86.3; test: below 20."
+    },
+    "stoch_overbought": {
+     "state": "yes",
+     "detail": "Slow stochastic %K 86.3; test: above 80.",
+     "since": "2026-10-27"
+    },
+    "macd_above_trigger": {
+     "state": "yes",
+     "detail": "MACD line above its 9-bar average line.",
+     "since": "2026-10-26"
+    },
+    "macd_below_trigger": {
+     "state": "no",
+     "detail": "MACD line above its 9-bar average line."
+    },
+    "macd_hist_rising": {
+     "state": "no",
+     "detail": "MACD histogram fell on this bar."
+    },
+    "macd_hist_falling": {
+     "state": "yes",
+     "detail": "MACD histogram fell on this bar.",
+     "since": "2026-10-30"
+    },
+    "divergence_up": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the divergence detector passes the cut test and is signed off (spec 3.3, problem A)"
+    },
+    "divergence_down": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the divergence detector passes the cut test and is signed off (spec 3.3, problem A)"
+    },
+    "bb_close_above_upper": {
+     "state": "no",
+     "detail": "Close inside the bands."
+    },
+    "bb_close_below_lower": {
+     "state": "no",
+     "detail": "Close inside the bands."
+    },
+    "bb_squeeze_recent": {
+     "state": "no",
+     "detail": "BandWidth not at its 125-bar low in the last 10 bars."
+    },
+    "donchian_high_break": {
+     "state": "no",
+     "detail": "Close inside the highest high of the previous 20 bars."
+    },
+    "donchian_low_break": {
+     "state": "no",
+     "detail": "Close inside the lowest low of the previous 20 bars."
+    },
+    "above_prev_high": {
+     "state": "no",
+     "detail": "High not above the previous bar's high."
+    },
+    "below_prev_low": {
+     "state": "yes",
+     "detail": "Low below the previous bar's low.",
+     "since": "2026-10-30"
+    },
+    "volume_high": {
+     "state": "no",
+     "detail": "Volume 1.13 times the average of the 20 bars before."
+    },
+    "obv_rising": {
+     "state": "no",
+     "detail": "On-balance volume below its 20-bar average."
+    },
+    "obv_falling": {
+     "state": "yes",
+     "detail": "On-balance volume below its 20-bar average.",
+     "since": "2026-10-28"
+    },
+    "at_support": {
+     "state": "no",
+     "detail": "No unbroken support zone known."
+    },
+    "at_resistance": {
+     "state": "no",
+     "detail": "No unbroken resistance zone known."
+    },
+    "broke_resistance": {
+     "state": "no",
+     "detail": "No close through an unbroken resistance zone in the last 3 bars."
+    },
+    "broke_support": {
+     "state": "no",
+     "detail": "No close through an unbroken support zone in the last 3 bars."
+    },
+    "doji": {
+     "state": "no",
+     "detail": "No doji on this bar or the one before."
+    },
+    "reversal_candle_up": {
+     "state": "no",
+     "detail": "None of the nine listed reversal candles ends on this bar or the one before."
+    },
+    "reversal_candle_down": {
+     "state": "no",
+     "detail": "None of the nine listed reversal candles ends on this bar or the one before."
+    },
+    "candle_confirmed_up": {
+     "state": "no",
+     "detail": "No reversal candle or doji from 1 to 3 bars ago has had a close above its high."
+    },
+    "candle_confirmed_down": {
+     "state": "no",
+     "detail": "No reversal candle or doji from 1 to 3 bars ago has had a close below its low."
+    },
+    "pattern_break_up": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the chart pattern detectors pass the cut test and are signed off (spec 3.3 and 4.2)"
+    },
+    "pattern_break_down": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the chart pattern detectors pass the cut test and are signed off (spec 3.3 and 4.2)"
+    }
+   },
+   "levels": [],
+   "patterns": [
+    {
+     "slug": "doji",
+     "name": "Doji",
+     "direction": 0,
+     "start": "2026-10-22",
+     "end": "2026-10-22",
+     "first_seen": "2026-10-22",
+     "lag_bars": 0,
+     "status": "recent",
+     "note": "Indecision. No side until a later close confirms.",
+     "levels": {}
+    },
+    {
+     "slug": "gravestone-doji",
+     "name": "Gravestone doji",
+     "direction": 0,
+     "start": "2026-10-22",
+     "end": "2026-10-22",
+     "first_seen": "2026-10-22",
+     "lag_bars": 0,
+     "status": "recent",
+     "note": "No side on its own: shape only, no prior move.",
+     "levels": {}
+    },
+    {
+     "slug": "pin-bar",
+     "name": "Pin bar (down)",
+     "direction": -1,
+     "start": "2026-10-22",
+     "end": "2026-10-22",
+     "first_seen": "2026-10-22",
+     "lag_bars": 0,
+     "status": "recent",
+     "note": "Needs a later close below the pattern's low to confirm.",
+     "levels": {}
+    },
+    {
+     "slug": "doji",
+     "name": "Doji",
+     "direction": 0,
+     "start": "2026-10-23",
+     "end": "2026-10-23",
+     "first_seen": "2026-10-23",
+     "lag_bars": 0,
+     "status": "recent",
+     "note": "Indecision. No side until a later close confirms.",
+     "levels": {}
+    }
+   ],
+   "recipes": {
+    "triple_screen": {
+     "long": {
+      "met": 1,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "tide": "yes",
+       "wave": "no",
+       "entry": "no"
+      },
+      "met_by": {
+       "tide": [
+        "weekly_trend_up"
+       ]
+      },
+      "against": [],
+      "label": "1 of 3",
+      "match": "partial",
+      "checklist": "Triple-screen (up) checklist: 1 of 3 ticked."
+     },
+     "short": {
+      "met": 2,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "tide": "no",
+       "wave": "yes",
+       "entry": "yes"
+      },
+      "met_by": {
+       "wave": [
+        "stoch_overbought",
+        "rsi_high_60"
+       ],
+       "entry": [
+        "below_prev_low"
+       ]
+      },
+      "against": [
+       "weekly_trend_up"
+      ],
+      "label": "2 of 3",
+      "match": "near match",
+      "checklist": "Triple-screen (down) checklist: 2 of 3 ticked. Against: Weekly 13-week EMA and weekly MACD histogram both rising (Elder impulse green, last finished week)."
+     },
+     "mixed": false
+    },
+    "pullback_support": {
+     "long": {
+      "met": 0,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "trend": "no",
+       "oscillator": "no",
+       "level": "no",
+       "candle": "no",
+       "confirm": "no"
+      },
+      "met_by": {},
+      "against": [
+       "macd_hist_falling"
+      ],
+      "label": "0 of 5",
+      "match": "partial",
+      "checklist": "Pullback-to-support checklist: 0 of 5 ticked. Against: MACD histogram below its value one bar ago."
+     },
+     "short": {
+      "met": 1,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "trend": "no",
+       "oscillator": "yes",
+       "level": "no",
+       "candle": "no",
+       "confirm": "no"
+      },
+      "met_by": {
+       "oscillator": [
+        "rsi_high_60",
+        "stoch_overbought"
+       ]
+      },
+      "against": [
+       "weekly_trend_up"
+      ],
+      "label": "1 of 5",
+      "match": "partial",
+      "checklist": "Rally-to-resistance checklist: 1 of 5 ticked. Against: Weekly 13-week EMA and weekly MACD histogram both rising (Elder impulse green, last finished week)."
+     },
+     "mixed": false
+    },
+    "candle_at_level": {
+     "long": {
+      "met": 0,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "level": "no",
+       "candle": "no",
+       "confirm": "no",
+       "volume": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 4",
+      "match": "partial",
+      "checklist": "Candle-at-support checklist: 0 of 4 ticked."
+     },
+     "short": {
+      "met": 0,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "level": "no",
+       "candle": "no",
+       "confirm": "no",
+       "volume": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 4",
+      "match": "partial",
+      "checklist": "Candle-at-resistance checklist: 0 of 4 ticked."
+     },
+     "mixed": false
+    },
+    "squeeze_break": {
+     "long": {
+      "met": 0,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "squeeze": "no",
+       "break": "no",
+       "volume": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 3",
+      "match": "partial",
+      "checklist": "Squeeze-break (up) checklist: 0 of 3 ticked."
+     },
+     "short": {
+      "met": 1,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "squeeze": "no",
+       "break": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "obv_falling"
+       ]
+      },
+      "against": [],
+      "label": "1 of 3",
+      "match": "partial",
+      "checklist": "Squeeze-break (down) checklist: 1 of 3 ticked."
+     },
+     "mixed": false
+    },
+    "channel_break": {
+     "long": {
+      "met": 0,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "break": "no",
+       "trend": "no",
+       "strength": "no",
+       "volume": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 4",
+      "match": "partial",
+      "checklist": "Channel-break (up) checklist: 0 of 4 ticked."
+     },
+     "short": {
+      "met": 0,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "break": "no",
+       "trend": "no",
+       "strength": "no",
+       "volume": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 4",
+      "match": "partial",
+      "checklist": "Channel-break (down) checklist: 0 of 4 ticked."
+     },
+     "mixed": false
+    },
+    "trend_agreement": {
+     "long": {
+      "met": 2,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "ma": "no",
+       "dm": "yes",
+       "strength": "no",
+       "momentum": "yes",
+       "volume": "no"
+      },
+      "met_by": {
+       "dm": [
+        "di_up"
+       ],
+       "momentum": [
+        "macd_above_trigger"
+       ]
+      },
+      "against": [],
+      "label": "2 of 5",
+      "match": "partial",
+      "checklist": "Trend-agreement (up) checklist: 2 of 5 ticked."
+     },
+     "short": {
+      "met": 1,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "ma": "no",
+       "dm": "no",
+       "strength": "no",
+       "momentum": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "obv_falling"
+       ]
+      },
+      "against": [],
+      "label": "1 of 5",
+      "match": "partial",
+      "checklist": "Trend-agreement (down) checklist: 1 of 5 ticked."
+     },
+     "mixed": false
+    },
+    "range_reversal": {
+     "long": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "range": "yes",
+       "level": "no",
+       "oscillator": "no",
+       "candle": "no"
+      },
+      "met_by": {
+       "range": [
+        "adx_no_trend"
+       ]
+      },
+      "against": [],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Range-reversal (up) checklist: 1 of 4 ticked."
+     },
+     "short": {
+      "met": 2,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "range": "yes",
+       "level": "no",
+       "oscillator": "yes",
+       "candle": "no"
+      },
+      "met_by": {
+       "range": [
+        "adx_no_trend"
+       ],
+       "oscillator": [
+        "stoch_overbought"
+       ]
+      },
+      "against": [],
+      "label": "2 of 4",
+      "match": "partial",
+      "checklist": "Range-reversal (down) checklist: 2 of 4 ticked."
+     },
+     "mixed": false
+    }
+   }
+  },
+  {
+   "symbol": "xom",
+   "name": "Exxon Mobil (XOM)",
+   "asset_class": "stock",
+   "as_of": "2026-10-30",
+   "bars_used": 1464,
+   "first_bar": "2021-01-04",
+   "has_volume": true,
+   "has_real_open": true,
+   "chart": null,
+   "conditions": {
+    "trend_up_ma": {
+     "state": "yes",
+     "detail": "All four tests pass: close above the 200-day average; 50-day above the 200-day; 50-day rising over 10 bars; 200-day rising over 20 bars.",
+     "since": "2026-08-10"
+    },
+    "trend_down_ma": {
+     "state": "no",
+     "detail": "0 of 4 tests pass; not met: close below the 200-day average; 50-day below the 200-day; 50-day falling over 10 bars; 200-day falling over 20 bars."
+    },
+    "weekly_trend_up": {
+     "state": "yes",
+     "detail": "Weekly 13-week EMA and weekly MACD histogram both rose (week ending 30 October 2026).",
+     "since": "2026-10-09"
+    },
+    "weekly_trend_down": {
+     "state": "no",
+     "detail": "Weekly impulse was green (week ending 30 October 2026)."
+    },
+    "adx_trending": {
+     "state": "yes",
+     "detail": "ADX(14) 30.9; test: 25 or more.",
+     "since": "2026-10-16"
+    },
+    "adx_no_trend": {
+     "state": "no",
+     "detail": "ADX(14) 30.9; test: below 20."
+    },
+    "di_up": {
+     "state": "yes",
+     "detail": "+DI 28.8, -DI 11.1.",
+     "since": "2026-09-24"
+    },
+    "di_down": {
+     "state": "no",
+     "detail": "+DI 28.8, -DI 11.1."
+    },
+    "rsi_oversold": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 67.2, 68.7, 73.0; test: below 30 on any."
+    },
+    "rsi_overbought": {
+     "state": "yes",
+     "detail": "RSI(14) over the last 3 bars: 67.2, 68.7, 73.0; test: above 70 on any.",
+     "since": "2026-10-30"
+    },
+    "rsi_low_40": {
+     "state": "no",
+     "detail": "RSI(14) over the last 3 bars: 67.2, 68.7, 73.0; test: 40 or under on any."
+    },
+    "rsi_high_60": {
+     "state": "yes",
+     "detail": "RSI(14) over the last 3 bars: 67.2, 68.7, 73.0; test: 60 or over on any.",
+     "since": "2026-10-08"
+    },
+    "stoch_oversold": {
+     "state": "no",
+     "detail": "Slow stochastic %K 88.0; test: below 20."
+    },
+    "stoch_overbought": {
+     "state": "yes",
+     "detail": "Slow stochastic %K 88.0; test: above 80.",
+     "since": "2026-10-08"
+    },
+    "macd_above_trigger": {
+     "state": "yes",
+     "detail": "MACD line above its 9-bar average line.",
+     "since": "2026-10-06"
+    },
+    "macd_below_trigger": {
+     "state": "no",
+     "detail": "MACD line above its 9-bar average line."
+    },
+    "macd_hist_rising": {
+     "state": "yes",
+     "detail": "MACD histogram rose on this bar.",
+     "since": "2026-10-30"
+    },
+    "macd_hist_falling": {
+     "state": "no",
+     "detail": "MACD histogram rose on this bar."
+    },
+    "divergence_up": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the divergence detector passes the cut test and is signed off (spec 3.3, problem A)"
+    },
+    "divergence_down": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the divergence detector passes the cut test and is signed off (spec 3.3, problem A)"
+    },
+    "bb_close_above_upper": {
+     "state": "no",
+     "detail": "Close inside the bands."
+    },
+    "bb_close_below_lower": {
+     "state": "no",
+     "detail": "Close inside the bands."
+    },
+    "bb_squeeze_recent": {
+     "state": "no",
+     "detail": "BandWidth not at its 125-bar low in the last 10 bars."
+    },
+    "donchian_high_break": {
+     "state": "yes",
+     "detail": "Close beyond the highest high of the previous 20 bars.",
+     "since": "2026-10-30"
+    },
+    "donchian_low_break": {
+     "state": "no",
+     "detail": "Close inside the lowest low of the previous 20 bars."
+    },
+    "above_prev_high": {
+     "state": "yes",
+     "detail": "High above the previous bar's high.",
+     "since": "2026-10-29"
+    },
+    "below_prev_low": {
+     "state": "no",
+     "detail": "Low not below the previous bar's low."
+    },
+    "volume_high": {
+     "state": "yes",
+     "detail": "Volume 1.90 times the average of the 20 bars before.",
+     "since": "2026-10-30"
+    },
+    "obv_rising": {
+     "state": "yes",
+     "detail": "On-balance volume above its 20-bar average.",
+     "since": "2026-09-18"
+    },
+    "obv_falling": {
+     "state": "no",
+     "detail": "On-balance volume above its 20-bar average."
+    },
+    "at_support": {
+     "state": "no",
+     "detail": "No unbroken support zone known."
+    },
+    "at_resistance": {
+     "state": "no",
+     "detail": "No unbroken resistance zone known."
+    },
+    "broke_resistance": {
+     "state": "no",
+     "detail": "No close through an unbroken resistance zone in the last 3 bars."
+    },
+    "broke_support": {
+     "state": "no",
+     "detail": "No close through an unbroken support zone in the last 3 bars."
+    },
+    "doji": {
+     "state": "no",
+     "detail": "No doji on this bar or the one before."
+    },
+    "reversal_candle_up": {
+     "state": "no",
+     "detail": "None of the nine listed reversal candles ends on this bar or the one before."
+    },
+    "reversal_candle_down": {
+     "state": "no",
+     "detail": "None of the nine listed reversal candles ends on this bar or the one before."
+    },
+    "candle_confirmed_up": {
+     "state": "no",
+     "detail": "No reversal candle or doji from 1 to 3 bars ago has had a close above its high."
+    },
+    "candle_confirmed_down": {
+     "state": "no",
+     "detail": "No reversal candle or doji from 1 to 3 bars ago has had a close below its low."
+    },
+    "pattern_break_up": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the chart pattern detectors pass the cut test and are signed off (spec 3.3 and 4.2)"
+    },
+    "pattern_break_down": {
+     "state": "na",
+     "detail": "Cannot be judged on this market.",
+     "why": "switched off until the chart pattern detectors pass the cut test and are signed off (spec 3.3 and 4.2)"
+    }
+   },
+   "levels": [],
+   "patterns": [
+    {
+     "slug": "doji",
+     "name": "Doji",
+     "direction": 0,
+     "start": "2026-10-19",
+     "end": "2026-10-19",
+     "first_seen": "2026-10-19",
+     "lag_bars": 0,
+     "status": "recent",
+     "note": "Indecision. No side until a later close confirms.",
+     "levels": {}
+    },
+    {
+     "slug": "tweezer-tops",
+     "name": "Tweezer tops",
+     "direction": -1,
+     "start": "2026-10-16",
+     "end": "2026-10-19",
+     "first_seen": "2026-10-19",
+     "lag_bars": 0,
+     "status": "recent",
+     "note": "Needs a later close below the pattern's low to confirm.",
+     "levels": {}
+    }
+   ],
+   "recipes": {
+    "triple_screen": {
+     "long": {
+      "met": 2,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "tide": "yes",
+       "wave": "no",
+       "entry": "yes"
+      },
+      "met_by": {
+       "tide": [
+        "weekly_trend_up"
+       ],
+       "entry": [
+        "above_prev_high"
+       ]
+      },
+      "against": [],
+      "label": "2 of 3",
+      "match": "near match",
+      "checklist": "Triple-screen (up) checklist: 2 of 3 ticked."
+     },
+     "short": {
+      "met": 1,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "tide": "no",
+       "wave": "yes",
+       "entry": "no"
+      },
+      "met_by": {
+       "wave": [
+        "stoch_overbought",
+        "rsi_high_60"
+       ]
+      },
+      "against": [
+       "weekly_trend_up"
+      ],
+      "label": "1 of 3",
+      "match": "partial",
+      "checklist": "Triple-screen (down) checklist: 1 of 3 ticked. Against: Weekly 13-week EMA and weekly MACD histogram both rising (Elder impulse green, last finished week)."
+     },
+     "mixed": false
+    },
+    "pullback_support": {
+     "long": {
+      "met": 1,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "trend": "yes",
+       "oscillator": "no",
+       "level": "no",
+       "candle": "no",
+       "confirm": "no"
+      },
+      "met_by": {
+       "trend": [
+        "trend_up_ma"
+       ]
+      },
+      "against": [],
+      "label": "1 of 5",
+      "match": "partial",
+      "checklist": "Pullback-to-support checklist: 1 of 5 ticked."
+     },
+     "short": {
+      "met": 1,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "trend": "no",
+       "oscillator": "yes",
+       "level": "no",
+       "candle": "no",
+       "confirm": "no"
+      },
+      "met_by": {
+       "oscillator": [
+        "rsi_overbought",
+        "rsi_high_60",
+        "stoch_overbought"
+       ]
+      },
+      "against": [
+       "macd_hist_rising",
+       "weekly_trend_up"
+      ],
+      "label": "1 of 5",
+      "match": "partial",
+      "checklist": "Rally-to-resistance checklist: 1 of 5 ticked. Against: MACD histogram above its value one bar ago; Weekly 13-week EMA and weekly MACD histogram both rising (Elder impulse green, last finished week)."
+     },
+     "mixed": false
+    },
+    "candle_at_level": {
+     "long": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "level": "no",
+       "candle": "no",
+       "confirm": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Candle-at-support checklist: 1 of 4 ticked."
+     },
+     "short": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "level": "no",
+       "candle": "no",
+       "confirm": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [
+       "trend_up_ma"
+      ],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Candle-at-resistance checklist: 1 of 4 ticked. Against: Price above a rising 200-day average, with the 50-day above it and rising."
+     },
+     "mixed": false
+    },
+    "squeeze_break": {
+     "long": {
+      "met": 1,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "squeeze": "no",
+       "break": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high",
+        "obv_rising"
+       ]
+      },
+      "against": [
+       "rsi_overbought"
+      ],
+      "label": "1 of 3",
+      "match": "partial",
+      "checklist": "Squeeze-break (up) checklist: 1 of 3 ticked. Against: RSI(14) above 70 on this bar or either of the two before."
+     },
+     "short": {
+      "met": 1,
+      "judged": 3,
+      "of": 3,
+      "parts": {
+       "squeeze": "no",
+       "break": "no",
+       "volume": "yes"
+      },
+      "met_by": {
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "1 of 3",
+      "match": "partial",
+      "checklist": "Squeeze-break (down) checklist: 1 of 3 ticked."
+     },
+     "mixed": false
+    },
+    "channel_break": {
+     "long": {
+      "met": 4,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "break": "yes",
+       "trend": "yes",
+       "strength": "yes",
+       "volume": "yes"
+      },
+      "met_by": {
+       "break": [
+        "donchian_high_break"
+       ],
+       "trend": [
+        "trend_up_ma"
+       ],
+       "strength": [
+        "adx_trending"
+       ],
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [
+       "rsi_overbought"
+      ],
+      "label": "4 of 4",
+      "match": "full match",
+      "checklist": "Channel-break (up) checklist: 4 of 4 ticked. Against: RSI(14) above 70 on this bar or either of the two before."
+     },
+     "short": {
+      "met": 2,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "break": "no",
+       "trend": "no",
+       "strength": "yes",
+       "volume": "yes"
+      },
+      "met_by": {
+       "strength": [
+        "adx_trending"
+       ],
+       "volume": [
+        "volume_high"
+       ]
+      },
+      "against": [],
+      "label": "2 of 4",
+      "match": "partial",
+      "checklist": "Channel-break (down) checklist: 2 of 4 ticked."
+     },
+     "mixed": true
+    },
+    "trend_agreement": {
+     "long": {
+      "met": 5,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "ma": "yes",
+       "dm": "yes",
+       "strength": "yes",
+       "momentum": "yes",
+       "volume": "yes"
+      },
+      "met_by": {
+       "ma": [
+        "trend_up_ma"
+       ],
+       "dm": [
+        "di_up"
+       ],
+       "strength": [
+        "adx_trending"
+       ],
+       "momentum": [
+        "macd_above_trigger"
+       ],
+       "volume": [
+        "obv_rising"
+       ]
+      },
+      "against": [],
+      "label": "5 of 5",
+      "match": "full match",
+      "checklist": "Trend-agreement (up) checklist: 5 of 5 ticked."
+     },
+     "short": {
+      "met": 1,
+      "judged": 5,
+      "of": 5,
+      "parts": {
+       "ma": "no",
+       "dm": "no",
+       "strength": "yes",
+       "momentum": "no",
+       "volume": "no"
+      },
+      "met_by": {
+       "strength": [
+        "adx_trending"
+       ]
+      },
+      "against": [],
+      "label": "1 of 5",
+      "match": "partial",
+      "checklist": "Trend-agreement (down) checklist: 1 of 5 ticked."
+     },
+     "mixed": false
+    },
+    "range_reversal": {
+     "long": {
+      "met": 0,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "range": "no",
+       "level": "no",
+       "oscillator": "no",
+       "candle": "no"
+      },
+      "met_by": {},
+      "against": [],
+      "label": "0 of 4",
+      "match": "partial",
+      "checklist": "Range-reversal (up) checklist: 0 of 4 ticked."
+     },
+     "short": {
+      "met": 1,
+      "judged": 4,
+      "of": 4,
+      "parts": {
+       "range": "no",
+       "level": "no",
+       "oscillator": "yes",
+       "candle": "no"
+      },
+      "met_by": {
+       "oscillator": [
+        "stoch_overbought",
+        "rsi_overbought"
+       ]
+      },
+      "against": [
+       "donchian_high_break"
+      ],
+      "label": "1 of 4",
+      "match": "partial",
+      "checklist": "Range-reversal (down) checklist: 1 of 4 ticked. Against: Close above the highest high of the 20 bars before."
+     },
+     "mixed": false
+    }
+   }
+  }
+ ]
+}
