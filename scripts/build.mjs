@@ -3,12 +3,13 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import path from 'node:path';
 import { marked } from 'marked';
-import { loadPosts, longDate } from './posts.mjs';
+import { loadPosts, longDate, TODAY } from './posts.mjs';
+import { loadScanner, scannerPage, SCAN_DIR } from './scanner.mjs';
 import { ROOT, SITE, STATES, PURPOSES, STATE_BY_SLUG, PURPOSE_BY_SLUG, loadCatalogue, loadItems, loadDir, parseFrontMatter, readJSON, esc } from './lib.mjs';
 import { addHeadingIds, tocHtml, insertBeforeFirstBlock, linkGlossary } from './html.mjs';
 import { loadVideos, mediaHtml, videoLd, VIDEO_JS } from './video.mjs';
 
-const DIST = path.join(ROOT, 'dist');
+const DIST = path.resolve(process.env.DIST || path.join(ROOT, 'dist'));   // DIST overrides the output folder (tests build previews elsewhere)
 fs.rmSync(DIST, { recursive: true, force: true });
 const cat = loadCatalogue();
 const bySlug = Object.fromEntries(cat.items.map((i) => [i.slug, i]));
@@ -25,6 +26,9 @@ const SITE_CSS = fs.readFileSync(path.join(ROOT, 'shared', 'styles', 'tokens.css
 const CSS_V = vHash(SITE_CSS);
 const SEARCH_JS = fs.readFileSync(path.join(ROOT, 'src', 'search.js'), 'utf8');
 const SEARCH_JS_V = vHash(SEARCH_JS);
+// Scanner (goal #45): built only when the nightly scan file has been committed (data/scanner/scanner.json).
+const SCAN = loadScanner(SCAN_DIR(ROOT));
+const SCANNER_JS = fs.readFileSync(path.join(ROOT, 'src', 'scanner.js'), 'utf8');
 // "Last reviewed" dates ("14 November 2026") are the honest dateModified; the build date is not.
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 function isoDate(text) {
@@ -81,6 +85,7 @@ const NAV = () => [
   ...(POSTS.livePillars.length ? [['/guide/', 'Guides']] : []),
   ['/a-z/', 'A–Z'], ['/market/', 'By market'], ['/use/', 'By use'], ['/type/', 'By type'], ['/compare/', 'Compare'],
   ...(POSTS.liveAnswers.length ? [['/answers/', 'Answers']] : []),
+  ...(SCAN ? [['/scanner/', 'Scanner']] : []),
   ['/glossary/', 'Glossary'],
   ['/search/', 'Search'],
 ];
@@ -442,6 +447,24 @@ if (POSTS.liveAnswers.length) {
     body: `${crumbsHtml([['Home', '/'], ['Answers', '/answers/']])}<h1>Questions answered</h1><p class="lead">One question per page, answered in the first two sentences. New answers go out several times a week: <a href="/feed.xml">follow by RSS</a>.</p>${groups.map((g) => `<h2>${esc(livePillar[g]?.data.title || g)}</h2><ul class="list">${POSTS.liveAnswers.filter((a) => a.data.pillar === g).reverse().map((a) => `<li><a href="/answers/${a.data.slug}/">${esc(a.data.title)}</a> <small>${esc(longDate(a.data.publish))}</small></li>`).join('')}</ul>`).join('')}` }));
 }
 
+// ---------- scanner (goal #45): textbook checklists on the nightly scan; no ad slot on this page ----------
+if (SCAN) {
+  const scanRender = new Function(SCANNER_JS + '\nreturn scanRender;')();
+  const s = scannerPage({ ...SCAN, today: TODAY, pub, bySlug, answersByGuide, pillarsByGuide, esc, longDate, riskNote: RISK_NOTE, render: scanRender });
+  for (const pr of s.problems) console.warn(`scanner: ${pr}`);
+  if (s.stale.stale) console.warn(`scanner: data from ${s.stale.date} is ${s.stale.days} days old; page marked stale`);
+  const p = '/scanner/';
+  const crumbs = [['Home', '/'], ['Scanner', p]];
+  fs.mkdirSync(path.join(DIST, 'assets'), { recursive: true });
+  fs.writeFileSync(path.join(DIST, 'assets', 'scanner.js'), SCANNER_JS);
+  page(p, layout({ title: `Scanner: textbook checklists for US stocks and funds | ${SITE.brand}`, path: p,
+    desc: 'Pick a US stock or fund and see which textbook checklists are ticked on the latest daily bar, what goes against them, and recent candlestick patterns.',
+    jsonld: [crumbsLd(crumbs)],
+    body: `${crumbsHtml(crumbs)}<article class="scanner${s.stale.stale ? ' is-stale' : ''}">${s.body}</article>`
+      + `<script type="application/json" id="scan-data">${s.json}</script><script src="/assets/scanner.js?v=${vHash(SCANNER_JS)}" defer></script>` }));
+  LASTMOD[p] = s.stale.date;
+}
+
 // Home
 const homeLd = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.brand, url: SITE.url, inLanguage: 'en-GB' },
@@ -451,6 +474,7 @@ const latest = items.map((i) => i.data);
 page('/', layout({ title: `${SITE.brand}: every technical indicator and trading method explained`, desc: 'A free, plain-English reference to every technical indicator, chart pattern, candlestick and trading method: what it is, the formula, how to read it and when it works.', path: '/', jsonld: homeLd,
   body: `<section class="hero"><h1>Every technical indicator and trading method, explained</h1><p class="lead">A free reference to ${cat.items.length} indicators, chart patterns, candlesticks and methods. Every guide answers the same questions in the same place: what it is, the formula, how to read it, when it works and the mistakes to avoid.</p></section>
 <form class="search" role="search" action="/search/"><label for="q">Search the guides</label><input id="q" name="q" type="search" placeholder="For example RSI or head and shoulders"></form>
+${SCAN ? `<h2>Scanner</h2><p>Pick one of 10 US stocks and funds and see which textbook checklists are ticked on the latest daily bar, and what goes against them. <a href="/scanner/">Open the scanner</a>.</p>` : ''}
 ${POSTS.livePillars.length ? `<h2>Complete guides</h2><ul class="list">${POSTS.livePillars.map((x) => `<li><a href="/guide/${x.data.slug}/">${esc(x.data.title)}</a></li>`).join('')}</ul>` : ''}
 ${POSTS.liveAnswers.length ? `<h2>Latest answers</h2><ul class="list">${POSTS.liveAnswers.slice(-6).reverse().map((a) => `<li><a href="/answers/${a.data.slug}/">${esc(a.data.title)}</a> <small>${esc(longDate(a.data.publish))}</small></li>`).join('')}</ul><p><a href="/answers/">All answers</a> · <a href="/feed.xml">Follow new posts by RSS</a></p>` : ''}
 <h2>Browse by market</h2><ul class="cards">${Object.values(STATES).map(([s, n]) => `<li><a href="/market/${s}/"><b>${n}</b> <small>${cat.items.filter((i) => i.states.includes(s)).length} guides</small></a></li>`).join('')}</ul>

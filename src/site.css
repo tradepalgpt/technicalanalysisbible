@@ -116,3 +116,25 @@ details.group>ul{margin:0;padding:4px 14px 12px 32px}
 /* Previous / next answer in the same topic */
 .pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
 .pager a{min-height:44px;display:inline-flex;align-items:center}
+/* Scanner page (goal #45): checklists, never scored beyond "N of M ticked" */
+.scan-pick select,.scan-bundles button{min-height:44px;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 12px}
+.scan-pick label{font-weight:600;margin-right:8px}
+.scan-bundles button{margin:3px 2px;cursor:pointer}
+.scan-bundles button:focus-visible,.scan-pick select:focus-visible,.scan-box input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.scan-risk,.scan-stale{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);background:var(--surface);padding:10px 14px;font-size:.92rem}
+.scan-stale{border-left-color:var(--down)}
+.scan-for{font-size:1.05rem}
+.scan-list{list-style:none;padding:0}
+.scan-list li{padding:8px 0;border-bottom:1px solid var(--line)}
+.scan-st{display:inline-block;min-width:6.5em;font-weight:600;font-size:.85rem}
+.st-yes .scan-st{color:var(--up)}
+.st-no .scan-st,.st-na .scan-st{color:var(--muted)}
+.scan-links{display:block;font-size:.85rem}
+.scan-check{border:1px solid var(--line);border-radius:var(--radius);padding:4px 14px;margin:12px 0;background:var(--surface)}
+.scan-check h4{font-family:var(--font-serif);font-size:1.05rem;margin:.6em 0 .2em}
+.scan-sub{font-size:.9rem;color:var(--muted);margin:.2em 0}
+.scan-against{font-size:.92rem}
+.scan-fam fieldset{border:0;margin:0;padding:4px 14px 12px}
+.scan-sr,.scan-fam legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.scan-box{display:flex;gap:8px;align-items:flex-start;padding:4px 0}
+.scan-box input{width:20px;height:20px;margin-top:4px;flex:none}
