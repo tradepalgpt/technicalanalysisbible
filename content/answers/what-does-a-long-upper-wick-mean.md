@@ -44,15 +44,15 @@ The second row surprises many people. A long upper wick after a fall is read as 
 
 ## What our test found
 
-We tested the two named patterns built on a long upper wick, using daily bars for 10 US stocks and funds (SPY, QQQ, IWM, Apple, Microsoft, Nvidia, Tesla, Amazon, JPMorgan, Exxon) over the tuning period, January 2021 to October 2025, with a stop one average daily range from the signal close, a 2R target, a 20-day limit, and random entries as the comparison.
+We tested the two named patterns built on a long upper wick, using daily bars for 10 US stocks and funds (SPY, QQQ, IWM, Apple, Microsoft, Nvidia, Tesla, Amazon, JPMorgan, Exxon) over the tuning period, January 2021 to October 2025, with a stop one average daily range from the signal close, a 2R target, a 20-day limit, and random entries as the comparison. Our detectors require a real prior trend and an extreme, so they find fewer, cleaner examples than a loose definition.
 
-- **Shooting star (sell after a rise):** 111 trades, edge over random entry +0.07R per trade (95% range -0.16 to +0.30). **No evidence of an edge.**
-- **Inverted hammer (buy after a fall):** 96 trades, edge +0.38R per trade (95% range +0.01 to +0.75). **Exploratory, not a tested result.** On 39 further markets over the same tuning period it gave 420 trades and an edge of +0.20R. A test on held-back data is being reviewed.
-- **Gravestone doji:** 18 trades, too few to report.
+- **Shooting star (sell after a rise):** 19 trades in almost five years, too few to measure. Our rules need 30 before we publish any figure.
+- **Inverted hammer (buy after a fall):** none found. Our detector needs a real fall, the candle at the low of it and a confirming bar; on these 10 markets that never happened. An earlier run with a looser detector gave 420 trades and an edge of +0.20R per trade on 39 other markets (**exploratory, not a tested result**). Those figures have not been re-run under the new rule.
+- **Gravestone doji:** 2 trades, too few to measure.
 
 ([How we test](/methods/).)
 
-The surprising part, which neither guide has: in this sample, the "obvious" bearish reading of a long upper wick did nothing over random entry, while the less obvious bullish reading after a fall was the more interesting result. Our test markets rose strongly over the period, which works against short trades, so treat that contrast with care.
+The surprising part, which neither guide has: in their strict form, the named long-upper-wick patterns were rare on these markets. Together they gave 21 trades in almost five years. That is too few to say whether either reading, bearish after a rise or bullish after a fall, beats random entry.
 
 ## How to judge a long upper wick
 
@@ -74,4 +74,4 @@ A trader selling at the next open of 1.0933 with a stop one average range above 
 
 ## Verdict
 
-A long upper wick means higher prices were tried and rejected within the period. It is most meaningful after a rise, at a level, on a daily or higher chart. On its own, the shooting star version showed no evidence of an edge in our tuning-period test; the inverted hammer version, after a fall, was more interesting and is still exploratory. For the mirror image, see [What does a long lower wick mean?](/answers/what-does-a-long-lower-wick-mean/), and for all single-candle patterns, the [candlestick patterns guide](/guide/candlestick-patterns/).
+A long upper wick means higher prices were tried and rejected within the period. It is most meaningful after a rise, at a level, on a daily or higher chart. In our tuning-period test the named versions were too rare to measure in their strict form: 19 shooting star trades, 2 gravestone doji trades and no inverted hammers. For the mirror image, see [What does a long lower wick mean?](/answers/what-does-a-long-lower-wick-mean/), and for all single-candle patterns, the [candlestick patterns guide](/guide/candlestick-patterns/).

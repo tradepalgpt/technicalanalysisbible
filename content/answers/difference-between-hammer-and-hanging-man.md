@@ -50,25 +50,23 @@ Because the shape is identical, the whole difference comes down to the trend rul
 - the close is higher or lower than it was 5 or 10 candles ago;
 - the candle forms at a new high or low for the last 10 to 20 candles.
 
-A [moving average](/moving-average-crossover/) rule is the simplest to apply consistently. When this test was run, the detectors used a simple rule: the direction of the last 10 bars. They have since been tightened. A fall now needs the close below its 10-bar average, a net drop of at least 3 average true ranges, and the candle's low at the lowest of those 10 bars. These figures have not been re-run under the new rule. Two screeners with different trend rules will label the same candle differently, and one will call it a hammer while another calls it nothing at all.
+A [moving average](/moving-average-crossover/) rule is the simplest to apply consistently. Our detectors use a strict rule. For a hammer, a fall needs the close below its 10-bar average, a net drop of at least 3 average true ranges, and the candle's low at the lowest of those 10 bars. The hanging man mirrors this after a rise and also needs a confirming bar. Rules like these require a real prior trend and an extreme, so they find fewer, cleaner examples than a loose definition. Two screeners with different trend rules will label the same candle differently, and one will call it a hammer while another calls it nothing at all.
 
 ## What our test found
 
 We tested both on daily bars for 10 US stocks and funds (SPY, QQQ, IWM, Apple, Microsoft, Nvidia, Tesla, Amazon, JPMorgan, Exxon) over the tuning period, January 2021 to October 2025. Hammers were bought and hanging men were sold at the next open, with a 2R target and a 20-day limit, and compared with random entries in the same markets and quarters.
 
-| Pattern | Stop | Trades | Edge over random entry, R per trade | 95% range | Same-day exits | Label |
-|---|---|---|---|---|---|---|
-| Hammer (long) | 1 ATR from close | 191 | +0.02 | -0.18 to +0.24 | 26% | No evidence of an edge |
-| Hammer (long) | Under the low | 195 | +0.04 | -0.16 to +0.25 | 40% | No evidence of an edge |
-| Hanging man (short) | 1 ATR from close | 180 | -0.04 | -0.23 to +0.17 | 25% | No evidence of an edge |
-| Hanging man (short) | Above the high | 191 | -0.05 | -0.20 to +0.09 | 82% | No evidence of an edge |
+| Pattern | Trades found | What we publish |
+|---|---|---|
+| Hammer (long) | 13 | No figure: too few to measure |
+| Hanging man (short) | 5 | No figure: too few to measure |
 
-([How we test](/methods/).)
+Under the strict rule, our detector found 13 hammer trades and 5 hanging man trades in almost five years on these 10 markets. The counts were the same with either stop rule. Our rules need at least 30 trades before we publish an edge, a range or a same-day-exit figure, so we publish none for either pattern. ([How we test](/methods/).)
 
 Two things stand out that a pattern guide will not tell you:
 
-1. **Neither pattern beat random entry** in this sample, traded mechanically without location or confirmation.
-2. **A stop above the hanging man's high failed badly on daily bars.** 82% of those trades exited on the day they were entered. The hanging man's high is its close or near it, so a stop just above it sits right where the next day opens. The hanging man needs a wider stop than its shape suggests.
+1. **In their strict form, both are rare.** A hammer or hanging man with a real trend before it and its low at the extreme turned up a handful of times a year across 10 large markets. Chart scans with a loose rule label many more candles this way. So we cannot say, from this sample, whether either pattern does better than random entry.
+2. **A stop just above the hanging man's high is tight by construction.** The hanging man's high is its close or near it, so a stop just above it sits close to where the next day opens. We have no hanging man figure for this, but the doji shows the same problem: with the stop just beyond the pattern, 71% of our doji short trades ended on the day they were entered, against 24% with a stop one ATR away.
 
 The test sample also flatters long trades: these 10 markets rose strongly over the period, so selling any pattern after a rise was swimming against the tide.
 
@@ -86,4 +84,4 @@ Same candle, opposite trades, different stops.
 
 ## Verdict
 
-The hammer and hanging man differ only in the trend before them, so the trend rule you use matters as much as the candle. The hanging man is the weaker of the two and needs confirmation and a wider stop. In our tuning-period test neither showed evidence of an edge over random entry. For the mirror-image pair, see [Inverted hammer vs shooting star](/answers/inverted-hammer-vs-shooting-star/), and for where these fit among all patterns, the [candlestick patterns guide](/guide/candlestick-patterns/).
+The hammer and hanging man differ only in the trend before them, so the trend rule you use matters as much as the candle. The hanging man is the weaker of the two and needs confirmation and a wider stop. Under our strict detector neither appeared often enough to measure: 13 hammer trades and 5 hanging man trades in almost five years on 10 US stocks and funds. For the mirror-image pair, see [Inverted hammer vs shooting star](/answers/inverted-hammer-vs-shooting-star/), and for where these fit among all patterns, the [candlestick patterns guide](/guide/candlestick-patterns/).

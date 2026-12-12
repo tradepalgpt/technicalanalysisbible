@@ -50,9 +50,9 @@ The advance block and deliberation variants are the soldiers losing step. Some t
 
 The strict pattern is rarer than its fame suggests. Three long bodies in a row, each opening inside the last and closing near its high, is a lot to ask.
 
-On daily bars for 10 large US stocks and funds (SPY, QQQ, IWM, Apple, Microsoft, Nvidia, Tesla, Amazon, JPMorgan, Exxon), January 2021 to October 2025, the tuning period, our detector found **5 three white soldiers trades** and **3 three black crows trades**. The advance block gave 13 and the deliberation pattern 1. All are below our 30-trade minimum, so we publish no test result for any of them. ([How we test](/methods/).)
+On daily bars for 10 large US stocks and funds (SPY, QQQ, IWM, Apple, Microsoft, Nvidia, Tesla, Amazon, JPMorgan, Exxon), January 2021 to October 2025, the tuning period, our detector found **11 three white soldiers trades** and **6 three black crows trades**. The advance block and the deliberation pattern, which our detectors treat as bearish warnings, gave 2 and 1. All are below our 30-trade minimum, so we publish no test result for any of them. ([How we test](/methods/).)
 
-That count is what the guide does not show. Over almost five years, on markets that rose strongly, a strict three white soldiers formed only a handful of times. Most "three white soldiers" seen on screeners use looser rules, such as allowing gaps between candles or not requiring closes near the high.
+That count is what the guide does not show. Over almost five years, on markets that rose strongly, a strict three white soldiers formed only about a dozen times. Most "three white soldiers" seen on screeners use looser rules, such as allowing gaps between candles or not requiring closes near the high.
 
 ## How traders use it
 
@@ -78,4 +78,4 @@ That is the pattern's trade-off: the clearest sign of buyers in control arrives 
 
 ## Verdict
 
-Three white soldiers are bullish: three strong green candles in a row are the clearest candlestick picture of buyers taking control. They are most meaningful after a fall or a base, and least after a long rally, where they can mark a stretched move. Strictly defined, they are rare; we found 5 on 10 US markets in almost five years, too few to test. For the single-candle version of the same strength, see [What does a marubozu candle mean?](/answers/what-does-a-marubozu-candle-mean/), and the three-candle section of the [candlestick patterns guide](/guide/candlestick-patterns/).
+Three white soldiers are bullish: three strong green candles in a row are the clearest candlestick picture of buyers taking control. They are most meaningful after a fall or a base, and least after a long rally, where they can mark a stretched move. Strictly defined, they are rare; we found 11 on 10 US markets in almost five years, too few to test. For the single-candle version of the same strength, see [What does a marubozu candle mean?](/answers/what-does-a-marubozu-candle-mean/), and the three-candle section of the [candlestick patterns guide](/guide/candlestick-patterns/).

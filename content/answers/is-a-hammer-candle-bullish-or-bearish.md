@@ -1,7 +1,7 @@
 ---
 slug: is-a-hammer-candle-bullish-or-bearish
 title: Is a hammer candle bullish or bearish?
-description: A hammer is read as bullish, but only after a fall. What our test of 191 hammer trades found, and what makes one worth acting on.
+description: A hammer is read as bullish, but only after a fall. Why our strict detector found just 13 hammer trades in five years, and what traders add.
 query: is a hammer candle bullish or bearish
 pillar: candlestick-patterns
 publish: 2026-12-02
@@ -12,7 +12,7 @@ value: [data, example, verdict, table, chart]
 chart: hammer
 ---
 
-A hammer candle is read as bullish: it shows sellers pushed price down and buyers drove it back up to close near the high. But it is only a hammer after a fall; the same shape after a rise is a bearish hanging man, and on its own the hammer showed no evidence of an edge in our test.
+A hammer candle is read as bullish: it shows sellers pushed price down and buyers drove it back up to close near the high. But it is only a hammer after a fall; the same shape after a rise is a bearish hanging man, and in our test the strict hammer was too rare to measure.
 
 ## Why the hammer is read as bullish
 
@@ -40,11 +40,11 @@ The third row is the one most people forget. A hammer-shaped candle in the middl
 
 We ran a hammer detector on daily bars for 10 large US stocks and funds (SPY, QQQ, IWM, Apple, Microsoft, Nvidia, Tesla, Amazon, JPMorgan and Exxon) over the tuning period, January 2021 to October 2025. Each hammer was bought at the next day's open, with a stop one average daily range from the signal close, a target of twice the risk (2R), and a 20-day time limit. Every trade was compared with random entries on the same markets in the same quarters.
 
-Result: **191 trades, edge over random entry +0.02R per trade** (95% range -0.18 to +0.24). Label: **no evidence of an edge**. With the stop just under the hammer's low instead, 195 trades gave an edge of +0.04R, also no evidence of an edge, and 40% of those trades were stopped out on the day they were entered. ([How we test](/methods/).)
+Result: **13 trades** in almost five years, with either stop. Our rules need at least 30 trades before we publish an edge, a range or a same-day-exit figure, so we publish none. Label: **too few to measure**. ([How we test](/methods/).)
 
-That figure is what the guide does not tell you. Mechanically, "buy every hammer after a 10-bar dip" did about as well as buying on random days. The bullish reading of the hammer is a description of the candle, not a reliable prediction.
+That count is what the guide does not tell you. Under a strict definition the hammer is rare: fewer than three a year across 10 large markets. So this sample cannot say whether buying every textbook hammer does better than buying on random days. The bullish reading of the hammer is a description of the candle; whether it predicts anything is not measured here.
 
-Two cautions on that result. First, our "after a fall" rule was a simple 10-bar direction, so many test hammers came after shallow dips. When this test was run, the detectors used a simple rule: the direction of the last 10 bars. They have since been tightened. A fall now needs the close below its 10-bar average, a net drop of at least 3 average true ranges, and the candle's low at the lowest of those 10 bars. These figures have not been re-run under the new rule. Second, the test ignores location entirely. A hammer at a twice-tested support level is a different thing from a hammer in open space, and our detector cannot see the difference.
+Two cautions on that result. First, the count depends on the definition. Our detectors require a real prior trend and an extreme, so they find fewer, cleaner examples than a loose definition. A fall needs the close below its 10-bar average, a net drop of at least 3 average true ranges, and the hammer's low at the lowest of those 10 bars. A looser rule finds many more hammers, most of them after shallow dips. Second, the test ignores location entirely. A hammer at a twice-tested support level is a different thing from a hammer in open space, and our detector cannot see the difference.
 
 ## What makes a hammer worth acting on
 
@@ -72,4 +72,4 @@ Compare that with a hammer of the same shape on a stock that has drifted between
 
 ## Verdict
 
-The hammer is a bullish candle in the sense that it describes buyers winning the period after a fall. It is not a bullish signal on its own: in our tuning-period test of 191 trades it did no better than random entry. Treat it as a reason to look closer at a level you already care about, not as a reason to buy. For how it compares with its bearish twin, see [What is the difference between a hammer and a hanging man?](/answers/difference-between-hammer-and-hanging-man/), and for the full family of patterns, the [candlestick patterns guide](/guide/candlestick-patterns/).
+The hammer is a bullish candle in the sense that it describes buyers winning the period after a fall. Whether it is a bullish signal on its own, our test cannot say: under a strict definition it produced 13 trades in almost five years on 10 markets, too few to measure. Traders who use it treat it as a reason to look closer at a level they already watch, not as a signal by itself. For how it compares with its bearish twin, see [What is the difference between a hammer and a hanging man?](/answers/difference-between-hammer-and-hanging-man/), and for the full family of patterns, the [candlestick patterns guide](/guide/candlestick-patterns/).

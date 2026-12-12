@@ -12,7 +12,7 @@ chart: candlestick-chart
 
 Candlestick patterns are shapes made by one, two or three price bars that traders read as signs of who is in control: buyers or sellers. This guide explains how to read a single candle, walks through the main single, two-candle and three-candle patterns, shows why the surrounding chart matters more than the shape, and reports what happened when we tested 45 pattern detectors against random entries.
 
-The short version, before the detail: candlesticks are an excellent way to *read* a chart and a weak way to *predict* one on their own. In our tests most patterns did no better than entering at random. A few looked interesting enough to test further. None has yet earned anything stronger than the label "exploratory". That is not a reason to ignore candlesticks. It is a reason to use them the way experienced traders do: as a description of what just happened at a place on the chart that already matters.
+The short version, before the detail: candlesticks are an excellent way to *read* a chart and a weak way to *predict* one on their own. In our tests, under strict definitions, most patterns were too rare to measure, and none of those common enough to measure did clearly better than entering at random. None has yet earned anything stronger than the label "exploratory". That is not a reason to ignore candlesticks. It is a reason to use them the way experienced traders do: as a description of what just happened at a place on the chart that already matters.
 
 ## What a candlestick shows
 
@@ -264,7 +264,7 @@ There is no standard answer. Common rules include:
 - the close lower than it was 5 or 10 candles ago;
 - a run of lower highs and lower lows (see [market structure](/market-structure/)).
 
-When this test was run, the detectors used a simple rule: the direction of the last 10 bars. They have since been tightened. A fall now needs the close below its 10-bar average, a net drop of at least 3 average true ranges, and the candle's low at the lowest of those 10 bars. These figures have not been re-run under the new rule. Under the old rule, many of the "hammers" in our tests came after shallow dips, not deep falls. A pattern that only matters after a deep fall would look weak under that rule. When you read any statistic about a candlestick pattern, including ours, ask how "after a trend" was defined.
+Our detectors use a strict rule. A fall needs the close below its 10-bar average, a net drop of at least 3 average true ranges, and the candle's low at the lowest of those 10 bars. An earlier version used a loose rule, the direction of the last 10 bars, and many of its "hammers" came after shallow dips. The strict rule finds far fewer: 13 hammer trades in almost five years on our 10 markets. When you read any statistic about a candlestick pattern, including ours, ask how "after a trend" was defined.
 
 ### 2. Location: support, resistance and key levels
 
@@ -357,71 +357,71 @@ This section reports our own tests. Every figure here comes from the **tuning pe
 
 ### The method in brief
 
-- **Detectors:** 45 candlestick pattern detectors, each with its default settings, applied by code to every daily bar. Four (doji, long-legged doji, mat hold and spinning top) give no direction on their own and could not be tested as trades.
+- **Detectors:** 45 candlestick pattern detectors, each with its default settings, applied by code to every daily bar. The detectors require a real prior trend and the candle at an extreme of the recent move, so they find fewer, cleaner examples than a loose definition would. Two (long-legged doji and spinning top) give no direction and could not be tested as trades. The plain doji gives no direction either; we traded it with a study rule of our own, against the prior 10-bar move, and no trade when there was no clear prior move. Eight patterns did not appear at all in these markets: abandoned baby, counterattack lines, falling three methods, inverted hammer, ladder bottom, mat hold, rising three methods and three-line strike.
 - **Markets:** daily bars for 10 large US stocks and index funds: SPY, QQQ, IWM, Apple, Microsoft, Nvidia, Tesla, Amazon, JPMorgan and Exxon.
 - **Period:** trades from January 2021 to October 2025, the tuning period. The most recent 12 months were held back unseen.
 - **Trade rules:** entry at the next day's open; target twice the real risk at the fill (2R); out after 20 days if neither stop nor target is hit; spread paid on the way in and out. Every pattern was tested long or short in its usual direction, with two stop rules: just beyond the pattern, and one ATR from the signal close.
-- **Variants:** 110 combinations of pattern, side and stop rule were tried. Only the 36 with at least 30 trades were assessed.
+- **Variants:** 88 combinations of pattern, side and stop rule were tried. Only the 10 with at least 30 trades were assessed.
 - **Comparison:** every result is compared with **random entries** on the same markets, same side, same risk size and same calendar quarter. The "edge over random entry" is the difference between the pattern's result and the random entries' result, in R per trade.
 
 ### Known limits
 
 - The 10 markets were chosen knowing they had done well over the period, which flatters buying. SPY and QQQ hold many of the same companies, so this is closer to four or five independent markets than ten.
 - Daily bars cannot show whether the stop or target was hit first on a day that touched both; we assume the stop.
-- Testing 110 variants means some will look good by luck. We adjust for that with the Benjamini-Hochberg method, and no variant passed after the adjustment.
+- Testing 88 variants means some will look good by luck. We adjust for that with the Benjamini-Hochberg method, and no variant passed after the adjustment.
 
-### What showed no evidence of an edge
+### What the detectors found often enough to measure
 
-The most popular patterns did no better than random entries in this sample. Each figure below is from the tuning period (10 US stocks and funds, January 2021 to October 2025), with the stop one ATR from the signal close, and carries the label **no evidence of an edge**:
+Only three patterns reached 30 trades in this sample: the bearish engulfing, the doji and the marubozu. The marubozu figures (30 to 35 trades per variant, exploratory) are on [its own page](/marubozu/). The other two, with the stop one ATR from the signal close, tuning period (10 US stocks and funds, January 2021 to October 2025):
 
 | Pattern | Side | Trades | Edge over random entry, R per trade | 95% range | Label |
 |---|---|---|---|---|---|
-| Hammer | Long | 191 | +0.02 | -0.18 to +0.24 | No evidence of an edge |
-| Hanging man | Short | 180 | -0.04 | -0.23 to +0.17 | No evidence of an edge |
-| Bullish engulfing | Long | 132 | -0.05 | -0.30 to +0.21 | No evidence of an edge |
-| Bearish engulfing | Short | 202 | -0.06 | -0.25 to +0.14 | No evidence of an edge |
-| Shooting star | Short | 111 | +0.07 | -0.16 to +0.30 | No evidence of an edge |
-| Doji, traded long after a fall | Long | 300 | -0.08 | -0.25 to +0.10 | No evidence of an edge |
-| Doji, traded short after a rise | Short | 507 | +0.09 | -0.03 to +0.22 | No evidence of an edge |
+| Bearish engulfing | Short | 48 | -0.21 | -0.61 to +0.19 | Exploratory, not a tested result |
+| Doji, traded long after a fall | Long | 58 | +0.37 | -0.08 to +0.86 | Exploratory, not a tested result |
+| Doji, traded short after a rise | Short | 148 | +0.08 | -0.13 to +0.30 | No evidence of an edge |
 
-The "95% range" is the spread of plausible values for the edge given the sample. Every one of these ranges includes zero, which means the result is consistent with the pattern adding nothing over random entry. The doji short came closest, with a p of 0.047 before adjustment, but after adjusting for the 36 variants assessed its adjusted p was 0.54: easily explained by luck. ([How we test](/methods/).)
+The "95% range" is the spread of plausible values for the edge given the sample. Every one of these ranges includes zero, which means the result is consistent with the pattern adding nothing over random entry. The bearish engulfing did worse than random entries on this sample. The doji long came closest to standing out, with a p of 0.021 before adjustment, but after adjusting for the 10 variants assessed its adjusted p was 0.210: easily explained by luck. It also has 58 trades, under the 100 our rules need for a headline, so it is labelled exploratory. ([How we test](/methods/).)
 
-The hammer result is worth dwelling on, because the hammer is the pattern most people learn first. Across 191 trades, it did almost exactly as well as random entries on the same markets in the same quarters. That does not mean hammers are useless. It means that a hammer, found by a rule and traded mechanically with no regard for location, did not add anything in this sample. Context, which our mechanical test ignores, may be where the value is.
+### Too few to measure
 
-### What was exploratory
+Most of the best-known patterns were rare under the strict definitions. Over almost five years of daily bars on 10 markets, they produced fewer than 30 trades, so under our rules we publish no result for them:
 
-A handful of variants did better than random entries in the tuning period. None passed the adjustment for the number of variants tried, and some had fewer than the 100 trades our rules need for a headline. They are labelled **exploratory, not a tested result**.
+| Pattern | Side | Trades |
+|---|---|---|
+| Hammer | Long | 13 |
+| Hanging man | Short | 5 |
+| Inverted hammer | Long | None found |
+| Shooting star | Short | 19 (21 with the stop beyond the pattern) |
+| Bullish engulfing | Long | 18 |
+| Bullish harami | Long | 6 |
+| Bearish harami | Short | 24 |
+| Tweezer tops | Short | 17 |
+| Tweezer bottoms | Long | 9 |
+| Three outside up | Long | 9 |
+| Three outside down | Short | 15 |
 
-| Pattern | Side, stop | Trades | Edge over random entry, R per trade | 95% range | Label |
-|---|---|---|---|---|---|
-| Inverted hammer | Long, 1 ATR | 96 | +0.38 | +0.01 to +0.75 | Exploratory, not a tested result |
-| Tweezer tops | Short, 1 ATR | 59 | +0.37 | +0.03 to +0.71 | Exploratory, not a tested result |
-| Bullish harami | Long, beyond pattern | 58 | +0.27 | -0.14 to +0.71 | Exploratory, not a tested result |
-| Bullish engulfing | Long, beyond pattern | 127 | +0.10 | -0.10 to +0.31 | Exploratory, not a tested result |
+The hammer result is worth dwelling on, because the hammer is the pattern most people learn first. Under the strict rule, a real fall with the hammer's low at the bottom of it, our detector found 13 hammer trades in almost five years on these 10 markets, too few to measure. So we cannot say whether a textbook hammer, traded mechanically, does better than random entries. Context, which our mechanical test ignores, was not measured either.
 
-All four: tuning period, 10 US stocks and funds, January 2021 to October 2025; 110 variants tried. ([How we test](/methods/).)
+Many three-candle and gap patterns were rarer still: the morning star (4), evening star (10), morning doji star (1), evening doji star (2), three white soldiers (11), three black crows (6), kicker (2 long, 1 short), piercing line (5), dark cloud cover (6), dragonfly doji (3) and gravestone doji (2). The abandoned baby did not appear at all. Some of these are among the most written-about patterns. On large, liquid US stocks, in their strict form, they are rare.
 
-The two that stood out, the inverted hammer and tweezer tops, were then re-run on 39 different markets: 26 members of the Dow Jones Industrial Average (as of January 2021) that were not in the first study, the 11 Select Sector SPDR funds, gold and bitcoin. This was still the tuning period, and the rules for "holds" were written down before any new data was fetched.
+### The earlier follow-up on 39 markets
 
-- **Inverted hammer (long, stop 1 ATR):** 420 trades, 39 markets, January 2021 to October 2025, tuning period. Edge over random entry +0.20R per trade (95% range +0.07 to +0.33). **Exploratory, not a tested result.** A test on data held back from both runs has been run and its result is being reviewed before we publish it.
-- **Tweezer tops (short, stop 1 ATR):** 215 trades, 39 markets, February 2021 to October 2025, tuning period. Edge over random entry -0.07R per trade (95% range -0.24 to +0.13). **No evidence of an edge** on the wider markets; the first result did not carry over.
+An earlier run, with looser detectors, picked out the inverted hammer and tweezer tops and re-ran them on 39 different markets: 26 members of the Dow Jones Industrial Average (as of January 2021) that were not in the first study, the 11 Select Sector SPDR funds, gold and bitcoin. This was still the tuning period. These figures come from the looser detectors and have not been re-run under the new rule:
 
-The tweezer tops result is a useful lesson. A pattern that looked strong on 59 trades in 10 markets fell apart on 215 trades in 39 others. Small samples flatter.
+- **Inverted hammer (long, stop 1 ATR):** 420 trades, 39 markets, January 2021 to October 2025, tuning period. Edge over random entry +0.20R per trade (95% range +0.07 to +0.33). **Exploratory, not a tested result.** A held-back test of that looser rule is under review; it is not the rule our detector now uses.
+- **Tweezer tops (short, stop 1 ATR):** 215 trades, 39 markets, February 2021 to October 2025, tuning period. Edge over random entry -0.07R per trade (95% range -0.24 to +0.13). **No evidence of an edge** on the wider markets.
 
 ### The stop-rule lesson
 
-One finding was clear across patterns: **the stop just beyond the pattern was often too tight on daily bars**. With that stop, 82% of hanging man trades and 82% of inverted hammer trades exited on the day they were entered, and 62 to 69% of doji trades did. The pattern's extreme is usually close to the next day's open, and ordinary noise reaches it. A stop based on the market's normal range (one ATR) kept same-day exits at around 20 to 26%. (Tuning period, 10 US stocks and funds, January 2021 to October 2025; exploratory, not a tested result; [how we test](/methods/).)
+For the doji, **the stop just beyond the pattern was too tight on daily bars**. With that stop, 62% of doji long trades and 71% of doji short trades exited on the day they were entered, against 21% and 24% with a stop one ATR from the signal close. A doji has a small range, so its extreme sits close to the next day's open, and ordinary noise reaches it. Patterns with a bigger range showed the opposite. The bearish engulfing had 23% same-day exits with the stop beyond the pattern and 31% with the one-ATR stop. The marubozu had 6% and 0% with the stop beyond the pattern, against 34% and 21% with the one-ATR stop. (Tuning period, 10 US stocks and funds, January 2021 to October 2025; exploratory, not a tested result; [how we test](/methods/).)
 
-If you trade single-candle patterns on daily charts with a stop right under the wick, expect many trades to end the day you enter them.
-
-### Too rare to test
-
-Many named patterns barely appeared. Over almost five years of daily bars on 10 markets, our detectors, even with the gap rule relaxed, produced fewer than 30 trades for: the morning star (9), evening star (16), morning doji star (3), evening doji star (8), three white soldiers (5), three black crows (3), abandoned baby (0), kicker (7 long, 9 short), piercing line (27), dark cloud cover (23), dragonfly doji (8) and gravestone doji (18). Under our rules we publish no result for any of them. Some of these are among the most written-about patterns. On large, liquid US stocks they are rare.
+So a stop at the wick is only as wide as the candle. On a small candle it was usually hit the day the trade began.
 
 ### What to take from this
 
-- Most well-known patterns, traded mechanically, did no better than random entry in our sample.
-- A few looked interesting; the more we tested them, the smaller the effect became, which is what you would expect if luck played a part.
+- Under strict definitions, most well-known patterns were too rare to measure in our sample. Only 3 of 35 directional patterns reached 30 trades.
+- None of the patterns we could measure did clearly better than random entry after adjusting for the number of variants tried. The bearish engulfing did worse.
+- Patterns that looked interesting under looser rules became too rare to measure under strict ones. The one that was checked on wider markets, tweezer tops, did not hold up there.
 - How you set the stop changed the results as much as which pattern you traded.
 - None of this tests context. A trader who only takes hammers at strong support after a sharp fall is doing something our test did not measure.
 
@@ -448,7 +448,7 @@ The spot currency market trades 24 hours a day, five days a week, with no single
 
 Crypto trades 24 hours a day, seven days a week. There is no natural daily close; most exchanges use midnight UTC, but not all. There are almost no gaps between candles on a single exchange. Weekend sessions are often thinner, and moves on thin liquidity can produce long wicks that look like strong rejection but reflect a few large orders. Prices also differ slightly between exchanges, so a wick on one exchange may not appear on another.
 
-In our wider follow-up, bitcoin produced only 9 inverted hammer trades and 13 tweezer top trades over the tuning period. That is far too few to say anything about crypto on its own.
+In our wider follow-up, which used the earlier, looser detectors and has not been re-run, bitcoin produced only 9 inverted hammer trades and 13 tweezer top trades over the tuning period. That is far too few to say anything about crypto on its own.
 
 ### Futures
 
@@ -552,36 +552,36 @@ The table below brings the main patterns together. "Our test result" uses the st
 
 | Pattern | Type | Candles | Direction | Needs confirmation? | Our test result |
 |---|---|---|---|---|---|
-| [Hammer](/hammer/) | Reversal | 1 | Bullish | Usually | 191 trades, edge +0.02R: no evidence of an edge |
-| [Hanging man](/hanging-man/) | Reversal | 1 | Bearish | Yes | 180 trades, edge -0.04R: no evidence of an edge |
-| [Inverted hammer](/inverted-hammer/) | Reversal | 1 | Bullish | Yes | 96 trades, edge +0.38R: exploratory, not a tested result; held-back test under review |
-| [Shooting star](/shooting-star/) | Reversal | 1 | Bearish | Usually | 111 trades, edge +0.07R: no evidence of an edge |
-| [Doji](/doji/) | Indecision | 1 | Either | Yes | 300 long / 507 short trades: no evidence of an edge |
+| [Hammer](/hammer/) | Reversal | 1 | Bullish | Usually | 13 trades: too few to measure |
+| [Hanging man](/hanging-man/) | Reversal | 1 | Bearish | Yes | 5 trades: too few to measure |
+| [Inverted hammer](/inverted-hammer/) | Reversal | 1 | Bullish | Yes | None found in our 10 markets under the strict rule |
+| [Shooting star](/shooting-star/) | Reversal | 1 | Bearish | Usually | 19 trades: too few to measure |
+| [Doji](/doji/) | Indecision | 1 | Either | Yes | 58 long trades, edge +0.37R: exploratory, not a tested result; 148 short trades, edge +0.08R: no evidence of an edge |
 | [Marubozu](/marubozu/) | Strength | 1 | Either | No | 30 to 35 trades per variant: exploratory, not a tested result |
-| [Bullish engulfing](/bullish-engulfing/) | Reversal | 2 | Bullish | Often | 132 trades, edge -0.05R: no evidence of an edge |
-| [Bearish engulfing](/bearish-engulfing/) | Reversal | 2 | Bearish | Often | 202 trades, edge -0.06R: no evidence of an edge |
-| [Bullish harami](/bullish-harami/) | Reversal | 2 | Bullish | Yes | 58 trades, edge +0.23R: exploratory, not a tested result |
-| [Bearish harami](/bearish-harami/) | Reversal | 2 | Bearish | Yes | 78 trades, edge -0.04R: no evidence of an edge |
-| [Piercing line](/piercing-line/) | Reversal | 2 | Bullish | Often | 27 trades: too few to report |
-| [Dark cloud cover](/dark-cloud-cover/) | Reversal | 2 | Bearish | Often | 23 trades: too few to report |
-| [Tweezer tops](/tweezer-tops/) | Reversal | 2 | Bearish | Yes | 59 trades, then 215 on 39 markets: no evidence of an edge on the wider markets |
-| [Tweezer bottoms](/tweezer-bottoms/) | Reversal | 2 | Bullish | Yes | 33 trades, edge -0.20R: no evidence of an edge |
-| [Morning star](/morning-star/) | Reversal | 3 | Bullish | Built in | 9 trades: too few to report |
-| [Evening star](/evening-star/) | Reversal | 3 | Bearish | Built in | 16 trades: too few to report |
-| [Three white soldiers](/three-white-soldiers/) | Reversal / continuation | 3 | Bullish | Built in | 5 trades: too few to report |
-| [Three black crows](/three-black-crows/) | Reversal / continuation | 3 | Bearish | Built in | 3 trades: too few to report |
-| [Three outside up](/three-outside-up-down/) | Reversal | 3 | Bullish | Built in | 61 trades, edge +0.12R: exploratory, not a tested result |
-| [Three outside down](/three-outside-up-down/) | Reversal | 3 | Bearish | Built in | 80 trades, edge -0.27R: no evidence of an edge |
+| [Bullish engulfing](/bullish-engulfing/) | Reversal | 2 | Bullish | Often | 18 trades: too few to measure |
+| [Bearish engulfing](/bearish-engulfing/) | Reversal | 2 | Bearish | Often | 48 trades, edge -0.21R: exploratory, not a tested result |
+| [Bullish harami](/bullish-harami/) | Reversal | 2 | Bullish | Yes | 6 trades: too few to measure |
+| [Bearish harami](/bearish-harami/) | Reversal | 2 | Bearish | Yes | 24 trades: too few to measure |
+| [Piercing line](/piercing-line/) | Reversal | 2 | Bullish | Often | 5 trades: too few to measure |
+| [Dark cloud cover](/dark-cloud-cover/) | Reversal | 2 | Bearish | Often | 6 trades: too few to measure |
+| [Tweezer tops](/tweezer-tops/) | Reversal | 2 | Bearish | Yes | 17 trades: too few to measure |
+| [Tweezer bottoms](/tweezer-bottoms/) | Reversal | 2 | Bullish | Yes | 9 trades: too few to measure |
+| [Morning star](/morning-star/) | Reversal | 3 | Bullish | Built in | 4 trades: too few to measure |
+| [Evening star](/evening-star/) | Reversal | 3 | Bearish | Built in | 10 trades: too few to measure |
+| [Three white soldiers](/three-white-soldiers/) | Reversal / continuation | 3 | Bullish | Built in | 11 trades: too few to measure |
+| [Three black crows](/three-black-crows/) | Reversal / continuation | 3 | Bearish | Built in | 6 trades: too few to measure |
+| [Three outside up](/three-outside-up-down/) | Reversal | 3 | Bullish | Built in | 9 trades: too few to measure |
+| [Three outside down](/three-outside-up-down/) | Reversal | 3 | Bearish | Built in | 15 trades: too few to measure |
 
 ## FAQ
 
 **Which candlestick pattern is the most reliable?**
 
-No pattern has shown a dependable edge in our tests so far, and published rankings disagree. Three-candle patterns include their own confirmation, so many writers rank them higher, but they are rare and late. In our tuning-period test the inverted hammer did best against random entries, and it is labelled exploratory while a test on held-back data is reviewed. Reliability comes mostly from context: trend, level, volume and timeframe.
+No pattern has shown a dependable edge in our tests so far, and published rankings disagree. Three-candle patterns include their own confirmation, so many writers rank them higher, but they are rare and late. In our tuning-period test, under strict definitions, most patterns were too rare to measure, and none of those we could measure did clearly better than random entries after adjustment. Reliability comes mostly from context: trend, level, volume and timeframe.
 
 **Do candlestick patterns work?**
 
-As descriptions of what buyers and sellers did, yes. As stand-alone predictions, the evidence is weak. In our test of 110 variants on 10 US stocks and funds from January 2021 to October 2025 (tuning period), the best-known patterns showed no evidence of an edge over random entries. Many traders use them as a timing tool at strong levels; our test did not measure that. See [Do candlestick patterns work?](/answers/do-candlestick-patterns-work/).
+As descriptions of what buyers and sellers did, yes. As stand-alone predictions, the evidence is weak. In our test of 88 variants on 10 US stocks and funds from January 2021 to October 2025 (tuning period), most of the best-known patterns were too rare to measure under strict definitions, and none of those we could measure did clearly better than random entries. Many traders use them as a timing tool at strong levels; our test did not measure that. See [Do candlestick patterns work?](/answers/do-candlestick-patterns-work/).
 
 **How many candlestick patterns are there?**
 

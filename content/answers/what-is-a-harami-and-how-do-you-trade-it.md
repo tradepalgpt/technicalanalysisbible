@@ -1,7 +1,7 @@
 ---
 slug: what-is-a-harami-and-how-do-you-trade-it
 title: What is a harami and how do you trade it?
-description: A harami is a small candle inside the previous long body, a sign the move has stalled. How to trade it, and how bullish and bearish harami fared in our test.
+description: A harami is a small candle inside the previous long body, a sign the move has stalled. How it is traded, and why our test found too few to measure.
 query: harami candlestick how to trade
 pillar: candlestick-patterns
 publish: 2027-01-04
@@ -43,23 +43,22 @@ The bearish harami is the mirror.
 
 ## What our test found
 
-Daily bars for 10 US stocks and funds (SPY, QQQ, IWM, Apple, Microsoft, Nvidia, Tesla, Amazon, JPMorgan, Exxon), January 2021 to October 2025, tuning period. Entry at the next open without a separate confirmation candle, 2R target, 20-day limit, costs both ways, compared with random entries in the same markets and quarters.
+Daily bars for 10 US stocks and funds (SPY, QQQ, IWM, Apple, Microsoft, Nvidia, Tesla, Amazon, JPMorgan, Exxon), January 2021 to October 2025, tuning period. Entry at the next open without a separate confirmation candle, 2R target, 20-day limit, costs both ways, compared with random entries in the same markets and quarters. Our detectors require a real prior trend and an extreme, so they find fewer, cleaner examples than a loose definition.
 
-| Pattern | Stop | Trades | Edge over random entry, R per trade | 95% range | Label |
-|---|---|---|---|---|---|
-| Bullish harami | 1 ATR from close | 58 | +0.23 | -0.18 to +0.69 | Exploratory, not a tested result |
-| Bullish harami | Beyond the pattern | 58 | +0.27 | -0.14 to +0.71 | Exploratory, not a tested result |
-| Bearish harami | 1 ATR from close | 78 | -0.04 | -0.34 to +0.32 | No evidence of an edge |
-| Bearish harami | Beyond the pattern | 79 | -0.32 | -0.61 to -0.01 | No evidence of an edge |
-| Harami cross | Either | 14 long, 27 short | Not reported | Too few trades | |
-| Three inside up / down | Either | 20 long, 28 short | Not reported | Too few trades | |
+| Pattern | Trades | What we publish |
+|---|---|---|
+| Bullish harami | 6 | No figure: too few to measure |
+| Bearish harami | 24 | No figure: too few to measure |
+| Harami cross | 2 long, 8 short | No figure: too few to measure |
+| Three inside up / down | 2 long, 9 short | No figure: too few to measure |
+
+The counts were the same with either stop. Our rules need at least 30 trades before we publish an edge or a range.
 
 ([How we test](/methods/).)
 
 What this adds to the harami guides:
 
-- **The bullish harami looked better than random entry, but the sample is small.** 58 trades is well under the 100 our rules need for a headline, and the ranges include zero. It is a pattern we would want to see on more markets before saying more.
-- **The bearish harami did worse with a stop just beyond the pattern.** 41% of those trades exited on the entry day. Our 10 markets rose strongly over the period, which works against short trades in general.
+- **Under a strict definition the harami is rare.** With a real trend before it, our detector found 6 bullish and 24 bearish haramis in almost five years on 10 markets. So this sample cannot say whether either does better than random entry.
 - **The harami cross and the three inside patterns, often called the stronger versions, were too rare** to measure on these markets.
 
 ## Worked example
@@ -72,4 +71,4 @@ Day 3 closes at 198.40, above Day 1's open of 198: a three inside up. A trader b
 
 ## Verdict
 
-A harami shows a stall, not a reversal, so it is usually read with confirmation and a stop beyond the pattern's extreme. In our tuning-period test the bullish harami was exploratory, not a tested result, on only 58 trades; the bearish harami showed no evidence of an edge; and the harami cross was too rare to measure. The pattern is a reason to watch the next candle closely. See [Bullish engulfing vs piercing line](/answers/bullish-engulfing-vs-piercing-line/) for the patterns that show a takeover rather than a stall, and the [candlestick patterns guide](/guide/candlestick-patterns/) for the rest.
+A harami shows a stall, not a reversal, so it is usually read with confirmation and a stop beyond the pattern's extreme. In our tuning-period test, under a strict definition, every version was too rare to measure: 6 bullish and 24 bearish haramis, and fewer still of the harami cross. The pattern is a reason to watch the next candle closely. See [Bullish engulfing vs piercing line](/answers/bullish-engulfing-vs-piercing-line/) for the patterns that show a takeover rather than a stall, and the [candlestick patterns guide](/guide/candlestick-patterns/) for the rest.

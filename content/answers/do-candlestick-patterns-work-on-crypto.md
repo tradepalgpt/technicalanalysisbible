@@ -50,7 +50,7 @@ Our main candlestick study used US stocks and funds. Bitcoin was added in a foll
 - **Inverted hammer on bitcoin:** 9 trades.
 - **Tweezer tops on bitcoin:** 13 trades.
 
-Both are far below our 30-trade minimum, so we publish no result for bitcoin on its own, and we would not draw any conclusion from them. ([How we test](/methods/).) Across all 39 markets combined, the inverted hammer result (420 trades, edge over random entry +0.20R per trade) is **exploratory, not a tested result**, with a held-back test under review; tweezer tops showed **no evidence of an edge** (215 trades, -0.07R). Bitcoin was a tiny part of each.
+Both are far below our 30-trade minimum, so we publish no result for bitcoin on its own, and we would not draw any conclusion from them. ([How we test](/methods/).) Across all 39 markets combined, the inverted hammer result (420 trades, edge over random entry +0.20R per trade) is **exploratory, not a tested result**, with a held-back test under review; tweezer tops showed **no evidence of an edge** (215 trades, -0.07R). Bitcoin was a tiny part of each. These follow-up figures come from an earlier run with looser detectors and have not been re-run under the new rule; under the strict rule, the inverted hammer did not appear at all in our main 10 markets.
 
 That is the honest position: we have no tested crypto-specific finding, and anyone claiming precise crypto pattern statistics should tell you their sample, their daily close time and their comparison.
 

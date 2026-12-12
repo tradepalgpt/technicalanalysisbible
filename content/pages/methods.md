@@ -41,7 +41,7 @@ Random entries are taken on any day, not only after a fall. So a pattern that fi
 
 ## Fooling ourselves: the guards
 
-- **Many tries:** when we test 110 variations, some will look good by luck. We adjust for the number of tries (the Benjamini-Hochberg method) and report how many variants we tried.
+- **Many tries:** when we test 88 variations, some will look good by luck. We adjust for the number of tries (the Benjamini-Hochberg method) and report how many variants we tried.
 - **The unseen year:** the most recent 12 months of data are kept back. They are read once, for a result that has already passed its other checks, under a rule written down before the read.
 - **Freak trades:** every figure is also shown with the single best trade removed.
 - **Daily-bar limits:** on a daily chart we cannot always tell whether the stop or the target was hit first inside one day. We assume the stop, and report how often that happened.

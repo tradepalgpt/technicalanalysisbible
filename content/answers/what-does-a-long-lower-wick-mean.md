@@ -37,23 +37,22 @@ Several named patterns are, at heart, a long lower wick:
 
 ## What our test found
 
-Daily bars for 10 US stocks and funds (SPY, QQQ, IWM, Apple, Microsoft, Nvidia, Tesla, Amazon, JPMorgan, Exxon), January 2021 to October 2025, tuning period. Entry at the next open, 2R target, 20-day limit, costs both ways, compared with random entries in the same markets and quarters.
+Daily bars for 10 US stocks and funds (SPY, QQQ, IWM, Apple, Microsoft, Nvidia, Tesla, Amazon, JPMorgan, Exxon), January 2021 to October 2025, tuning period. Entry at the next open, 2R target, 20-day limit, costs both ways, compared with random entries in the same markets and quarters. Our detectors require a real prior trend and an extreme, so they find fewer, cleaner examples than a loose definition.
 
 | Pattern | Side | Stop | Trades | Edge over random entry, R per trade | Label |
 |---|---|---|---|---|---|
-| Hammer | Long | 1 ATR from close | 191 | +0.02 | No evidence of an edge |
-| Hammer | Long | Under the low | 195 | +0.04 | No evidence of an edge |
-| Hanging man | Short | 1 ATR from close | 180 | -0.04 | No evidence of an edge |
+| Hammer | Long | Either | 13 | Not reported | Too few trades |
+| Hanging man | Short | Either | 5 | Not reported | Too few trades |
 | Pin bar (long tail down) | Long | Either | 20 | Not reported | Too few trades |
-| Dragonfly doji | Long | Either | 8 | Not reported | Too few trades |
+| Dragonfly doji | Long | Either | 3 | Not reported | Too few trades |
 
 ([How we test](/methods/).)
 
-So a long lower wick, captured by these detectors and traded mechanically, did no better than random entries in this sample. Notice how rare the stricter versions were. Our pin bar detector, which requires the tail to stand out from nearby candles, produced 20 long trades in almost five years on 10 markets. The looser hammer rule produced about ten times as many. Stricter rules find fewer, and the count was too small to say whether they did better.
+So no long-lower-wick pattern was common enough in this sample to measure. In their strict form they were rare: 41 trades between the four of them in almost five years on 10 markets. The hammer, which needs a real fall with its low at the bottom of it, produced 13; the pin bar, which needs the tail to stand out from nearby candles, produced 20. In each case that is too few to say whether the pattern did better than random entries.
 
 ## Why the stop is the hard part
 
-The natural stop for a long lower wick is just under its low. The trouble on daily charts is that a long wick moves the stop a long way from the entry, which means a smaller position; while a short wick puts it close, inside the next day's normal movement. With the stop just under the hammer's low, 40% of our hammer trades ended on the day they were entered. A stop one average daily range from the close cut that to 26%.
+The natural stop for a long lower wick is just under its low. The trouble on daily charts is that a long wick moves the stop a long way from the entry, which means a smaller position; while a short wick puts it close, inside the next day's normal movement. We have no hammer figure for this, but the doji, another small candle, shows the effect: with the stop just beyond the doji, 62% of our doji long trades ended on the day they were entered. A stop one average daily range from the close cut that to 21%.
 
 ## How to judge a long lower wick
 
@@ -75,4 +74,4 @@ A trader buys at the next open, 2,376. A stop just under the hammer's low, at 2,
 
 ## Verdict
 
-A long lower wick means lower prices were tried and rejected inside the period. After a fall, at a level, with a confirming close, it is one of the clearer stories a chart tells. On its own, traded mechanically, the hammer version showed no evidence of an edge in our tuning-period test. Read the wick, then check where it sits. For the opposite shape, see [What does a long upper wick mean?](/answers/what-does-a-long-upper-wick-mean/); for the full family, the [candlestick patterns guide](/guide/candlestick-patterns/).
+A long lower wick means lower prices were tried and rejected inside the period. After a fall, at a level, with a confirming close, it is one of the clearer stories a chart tells. On its own, traded mechanically, the strict hammer version was too rare in our tuning-period test to measure: 13 trades in almost five years on 10 markets. Read the wick, then check where it sits. For the opposite shape, see [What does a long upper wick mean?](/answers/what-does-a-long-upper-wick-mean/); for the full family, the [candlestick patterns guide](/guide/candlestick-patterns/).

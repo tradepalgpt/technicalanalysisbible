@@ -47,14 +47,14 @@ That is why it is usually rated stronger. In a morning star, the middle candle s
 
 The classic rules need a gap below the first candle's close, then a strong recovery. On stocks that is possible because each day opens at a fresh auction. Even so, all three candles have to line up, and the third must close well into the first body.
 
-Our detectors applied their default rules, which do not insist on the gap, to daily bars for 10 large US stocks and funds (SPY, QQQ, IWM, Apple, Microsoft, Nvidia, Tesla, Amazon, JPMorgan, Exxon), January 2021 to October 2025, the tuning period. They found:
+Our detectors applied their default rules, which do not insist on the gap but do require a real prior trend, to daily bars for 10 large US stocks and funds (SPY, QQQ, IWM, Apple, Microsoft, Nvidia, Tesla, Amazon, JPMorgan, Exxon), January 2021 to October 2025, the tuning period. They found:
 
-- **Morning star: 9 trades.**
-- **Morning doji star: 3 trades.**
-- **Evening star: 16 trades.** Evening doji star: 8.
+- **Morning star: 4 trades.**
+- **Morning doji star: 1 trade.**
+- **Evening star: 10 trades.** Evening doji star: 2.
 - **Abandoned baby: 0.**
 
-All are under our 30-trade minimum, so we publish no result for any of them. ([How we test](/methods/).) This is the part the pattern guides cannot tell you: on liquid US markets, stars under these rules are very rare. You might wait a year or more to see a clean one on a single stock's daily chart.
+All are under our 30-trade minimum, so we publish no result for any of them. ([How we test](/methods/).) The detectors require a real prior trend and an extreme, so they find fewer, cleaner examples than a loose definition. This is the part the pattern guides cannot tell you: on liquid US markets, stars under these rules are very rare. You might wait a year or more to see a clean one on a single stock's daily chart.
 
 On markets that do not gap, such as forex and crypto, the gap rule almost never holds. Most traders and many platforms drop it, which makes the patterns much more common but also looser.
 
@@ -86,4 +86,4 @@ If Day 2 had closed at 53.90 instead of 53.40, the pattern would be an ordinary 
 
 ## Verdict
 
-The only difference is the middle candle: a doji in the morning doji star, a small body in the morning star. The doji version is usually rated slightly stronger, but both rely on the third candle and both are rare: our detectors found 9 morning stars and 3 morning doji stars on 10 US markets in almost five years, too few to measure. Treat them as signals you will rarely see cleanly. For the doji in the middle, see [How reliable is a doji?](/answers/how-reliable-is-a-doji/), and for how often other patterns appear, [Which candlestick patterns are most common?](/answers/which-candlestick-patterns-are-most-common/). The [candlestick patterns guide](/guide/candlestick-patterns/) covers all three-candle patterns.
+The only difference is the middle candle: a doji in the morning doji star, a small body in the morning star. The doji version is usually rated slightly stronger, but both rely on the third candle and both are rare: our detectors found 4 morning stars and 1 morning doji star on 10 US markets in almost five years, too few to measure. Clean examples are rare. For the doji in the middle, see [How reliable is a doji?](/answers/how-reliable-is-a-doji/), and for how often other patterns appear, [Which candlestick patterns are most common?](/answers/which-candlestick-patterns-are-most-common/). The [candlestick patterns guide](/guide/candlestick-patterns/) covers all three-candle patterns.

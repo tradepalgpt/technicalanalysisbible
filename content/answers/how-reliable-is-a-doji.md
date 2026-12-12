@@ -1,7 +1,7 @@
 ---
 slug: how-reliable-is-a-doji
 title: How reliable is a doji?
-description: A doji on its own is not a reliable signal. Our test of over 800 doji trades on 10 US markets found no edge over random entry; context decides.
+description: A doji on its own is a weak signal. In our test of about 200 doji trades on 10 US markets, none clearly beat random entry; context decides.
 query: how reliable is a doji
 pillar: candlestick-patterns
 publish: 2026-12-04
@@ -11,7 +11,7 @@ siblings: [do-you-need-confirmation-after-a-candlestick-pattern, morning-star-vs
 value: [data, table, verdict, example]
 ---
 
-A doji on its own is not a reliable reversal signal. In our test of more than 800 doji trades on 10 US markets, trading against the prior trend did no better than random entry; a doji is useful as a warning at a key level, confirmed by the next candle.
+A doji on its own is a weak reversal signal. In our test of 206 doji trades on 10 US markets, trading against the prior trend did not clearly beat random entry once we allowed for the number of variants tried; a doji is useful as a warning at a key level, confirmed by the next candle.
 
 ## What a doji tells you
 
@@ -24,28 +24,28 @@ But "possible" is doing a lot of work. Dojis are common. On a liquid daily chart
 Three things change how often a doji "works":
 
 - **The body limit.** There is no single definition of "almost equal". Many traders and platforms use a body under 5 to 10% of the candle's range. A looser limit finds more dojis and dilutes them.
-- **The direction you bet on.** A doji has no direction by itself. You have to decide whether to bet on a reversal (against the trend before it) or a pause. Our detector gives a doji no direction. For this test we traded it against the prior 10-bar move.
+- **The direction you bet on.** A doji has no direction by itself. You have to decide whether to bet on a reversal (against the trend before it) or a pause. Our detector gives a doji no direction. For this test we used a study rule of our own: trade against the prior 10-bar move, and no trade when there was no clear prior move.
 - **The type.** A [dragonfly doji](/dragonfly-doji/) (long lower shadow) and a [gravestone doji](/gravestone-doji/) (long upper shadow) carry a clear rejection; a plain doji or long-legged doji does not.
 
 A doji is also a close relative of the [spinning top](/spinning-top/): both have small bodies, but the spinning top has a visible body and is usually read as a weaker version of the same hesitation.
 
 ## What our test found
 
-We traded every doji against its prior 10-bar trend on daily bars for 10 US stocks and funds (SPY, QQQ, IWM, Apple, Microsoft, Nvidia, Tesla, Amazon, JPMorgan, Exxon), January 2021 to October 2025, the tuning period. Entry at the next open, target 2R, 20-day limit, spread paid both ways, compared with random entries in the same markets and quarters. When this test was run, the detectors used a simple rule: the direction of the last 10 bars. They have since been tightened. A fall now needs the close below its 10-bar average, a net drop of at least 3 average true ranges, and the candle's low at the lowest of those 10 bars. These figures have not been re-run under the new rule.
+We traded every doji against its prior 10-bar trend on daily bars for 10 US stocks and funds (SPY, QQQ, IWM, Apple, Microsoft, Nvidia, Tesla, Amazon, JPMorgan, Exxon), January 2021 to October 2025, the tuning period. Entry at the next open, target 2R, 20-day limit, spread paid both ways, compared with random entries in the same markets and quarters. A prior move counts only if it is a real trend: for a fall, the close below its 10-bar average and a net drop of at least 3 average true ranges. Our detectors require a real prior trend and an extreme, so they find fewer, cleaner examples than a loose definition.
 
 | Doji trade | Stop | Trades | Edge over random entry, R per trade | 95% range | Same-day exits | Label |
 |---|---|---|---|---|---|---|
-| Long after a fall | 1 ATR from close | 300 | -0.08 | -0.25 to +0.10 | 22% | No evidence of an edge |
-| Long after a fall | Beyond the doji | 320 | -0.11 | -0.29 to +0.05 | 62% | No evidence of an edge |
-| Short after a rise | 1 ATR from close | 507 | +0.09 | -0.03 to +0.22 | 23% | No evidence of an edge |
-| Short after a rise | Beyond the doji | 573 | +0.02 | -0.10 to +0.16 | 69% | No evidence of an edge |
+| Long after a fall | 1 ATR from close | 58 | +0.37 | -0.08 to +0.86 | 21% | Exploratory, not a tested result |
+| Long after a fall | Beyond the doji | 60 | -0.03 | -0.37 to +0.34 | 62% | Exploratory, not a tested result |
+| Short after a rise | 1 ATR from close | 148 | +0.08 | -0.13 to +0.30 | 24% | No evidence of an edge |
+| Short after a rise | Beyond the doji | 156 | -0.01 | -0.21 to +0.18 | 71% | No evidence of an edge |
 
-The short-after-a-rise version came closest to standing out: its raw p was 0.047. But it was one of 36 variants assessed, and after adjusting for that, its adjusted p was 0.54, easily explained by luck. All four ranges include zero. ([How we test](/methods/).)
+The long-after-a-fall version with a one-ATR stop came closest to standing out: +0.37R per trade, raw p 0.021. But it was one of 10 variants assessed, and after adjusting for that, its adjusted p was 0.210, easily explained by luck. It has 58 trades, under the 100 our rules need for a headline, and these 10 markets rose strongly over the period, which flatters any long trade. With the stop beyond the doji, the same trades came out at -0.03R. All four ranges include zero. ([How we test](/methods/).)
 
 Two lessons from the table are not in the doji guide:
 
-1. **A stop just beyond the doji is too tight on daily bars.** A doji's range is small by definition, so a stop at its extreme sits inside normal noise. Between 62% and 69% of those trades ended on the day they were entered.
-2. **The dragonfly and gravestone versions are rare.** Our detectors found only 8 dragonfly doji trades and 18 gravestone doji trades over almost five years on 10 markets: too few to report.
+1. **A stop just beyond the doji is too tight on daily bars.** A doji's range is small by definition, so a stop at its extreme sits inside normal noise. 62% of the long trades and 71% of the short trades with that stop ended on the day they were entered, against 21% and 24% with a stop one ATR away.
+2. **The dragonfly and gravestone versions are rare.** Our detectors found only 3 dragonfly doji trades and 2 gravestone doji trades over almost five years on 10 markets: too few to measure.
 
 ## Making a doji more useful
 
@@ -69,4 +69,4 @@ Without the run, without the level, and without the confirming close, the same d
 
 ## Verdict
 
-A doji is reliable as a description: buyers and sellers drew the period. It is not reliable as a signal. In our tuning-period test of more than 800 doji trades it showed no evidence of an edge over random entry, with either stop. Traders read it as a warning at levels they already watch, wait for the next candle, and keep the stop outside the day's noise. For whether that confirmation step is worth its cost, see [Do you need confirmation after a candlestick pattern?](/answers/do-you-need-confirmation-after-a-candlestick-pattern/), and for the full picture, the [candlestick patterns guide](/guide/candlestick-patterns/).
+A doji is a clear description: buyers and sellers drew the period. As a signal, it is weak on our evidence. In our tuning-period test of 206 doji trades with a one-ATR stop (216 with the stop beyond the doji), no version clearly beat random entry after adjustment. The best-looking one, long after a fall with a one-ATR stop, is exploratory: 58 trades, and its range includes zero. Traders read it as a warning at levels they already watch, wait for the next candle, and keep the stop outside the day's noise. For whether that confirmation step is worth its cost, see [Do you need confirmation after a candlestick pattern?](/answers/do-you-need-confirmation-after-a-candlestick-pattern/), and for the full picture, the [candlestick patterns guide](/guide/candlestick-patterns/).

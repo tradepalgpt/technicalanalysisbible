@@ -39,20 +39,18 @@ A loose tolerance finds many tweezers; a strict one finds few. Two screeners can
 
 ## What our tests found
 
-First pass: daily bars for 10 US stocks and funds (SPY, QQQ, IWM, Apple, Microsoft, Nvidia, Tesla, Amazon, JPMorgan, Exxon), January 2021 to October 2025, tuning period. Entry at the next open, 2R target, 20-day limit, costs both ways, compared with random entries in the same markets and quarters. 110 variants were tried in that pass.
+Daily bars for 10 US stocks and funds (SPY, QQQ, IWM, Apple, Microsoft, Nvidia, Tesla, Amazon, JPMorgan, Exxon), January 2021 to October 2025, tuning period. Entry at the next open, 2R target, 20-day limit, costs both ways, compared with random entries in the same markets and quarters. 88 variants were tried. Our detectors require a real prior trend and an extreme, so they find fewer, cleaner examples than a loose definition.
 
-| Pattern | Stop | Trades | Edge over random entry, R per trade | 95% range | Label |
-|---|---|---|---|---|---|
-| Tweezer tops (short) | 1 ATR from close | 59 | +0.37 | +0.03 to +0.71 | Exploratory, not a tested result |
-| Tweezer tops (short) | Above the highs | 59 | +0.11 | -0.24 to +0.45 | Exploratory, not a tested result |
-| Tweezer bottoms (long) | 1 ATR from close | 33 | -0.20 | -0.59 to +0.25 | No evidence of an edge |
-| Tweezer bottoms (long) | Below the lows | 33 | -0.20 | -0.55 to +0.23 | No evidence of an edge |
+| Pattern | Trades | What we publish |
+|---|---|---|
+| Tweezer tops (short) | 17 | No figure: too few to measure |
+| Tweezer bottoms (long) | 9 | No figure: too few to measure |
 
-Tweezer tops with the wider stop was the second-best of the 110 variants, on only 59 trades. A follow-up test on 39 different markets (26 Dow Jones Industrial Average members as of January 2021, 11 sector funds, gold and bitcoin), still in the tuning period, January 2021 to October 2025, gave **215 trades and an edge over random entry of -0.07R per trade** (95% range -0.24 to +0.13). Label: **no evidence of an edge**. The rules for what would count as holding up were written down before the new data was fetched. ([How we test](/methods/).)
+The counts were the same with either stop. Our rules need at least 30 trades before we publish an edge or a range.
 
-That is the most useful thing we can tell you about tweezers, and it is not in either guide: **a result that looked strong on 59 trades in 10 markets did not carry over to 215 trades in 39 others.** Small samples flatter. It is a good reason to treat any striking pattern statistic, from us or anyone, as a question rather than an answer until it has been repeated on new data.
+An earlier run, with looser detectors, found many more tweezer tops and ranked them among its best results on the same 10 markets. A follow-up test on 39 different markets (26 Dow Jones Industrial Average members as of January 2021, 11 sector funds, gold and bitcoin), still in the tuning period, January 2021 to October 2025, gave **215 trades and an edge over random entry of -0.07R per trade** (95% range -0.24 to +0.13). Label: **no evidence of an edge**. On those markets, 30% of tweezer top trades ended on the entry day even with the wider stop. The rules for what would count as holding up were written down before the new data was fetched. These follow-up figures come from the looser detectors and have not been re-run under the new rule. ([How we test](/methods/).)
 
-Note too that on the 39 markets, 30% of tweezer top trades ended on the entry day even with the wider stop.
+That is the most useful thing we can tell you about tweezers, and it is not in either guide: **a promising early result did not carry over to new markets, and under a strict definition the pattern is too rare on these markets to measure at all.** Small samples flatter. It is a good reason to treat any striking pattern statistic, from us or anyone, as a question rather than an answer until it has been repeated on new data.
 
 ## How traders use them
 
@@ -76,4 +74,4 @@ Notice the stop sits below the tweezer highs. A trader who wants it above them, 
 
 ## Verdict
 
-Tweezer tops and bottoms mean a level was tested twice in a row and held. That is a clear story, but in our tests it did not hold up: tweezer tops looked promising on 59 trades and showed no evidence of an edge on 215 trades across 39 further markets, and tweezer bottoms showed no evidence of an edge from the start. Use tweezers to mark levels, not as signals on their own. For the single-candle version of the same rejection, see [What does a long upper wick mean?](/answers/what-does-a-long-upper-wick-mean/), and the [candlestick patterns guide](/guide/candlestick-patterns/) for the full test.
+Tweezer tops and bottoms mean a level was tested twice in a row and held. That is a clear story, but our tests give it no support. Under a strict definition our detector found 17 tweezer tops and 9 tweezer bottoms in almost five years on 10 markets, too few to measure. A looser version, tested on 39 further markets, showed no evidence of an edge (215 trades). Many traders use tweezers to mark levels rather than as signals on their own. For the single-candle version of the same rejection, see [What does a long upper wick mean?](/answers/what-does-a-long-upper-wick-mean/), and the [candlestick patterns guide](/guide/candlestick-patterns/) for the full test.

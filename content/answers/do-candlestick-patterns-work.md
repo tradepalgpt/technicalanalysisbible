@@ -1,7 +1,7 @@
 ---
 slug: do-candlestick-patterns-work
 title: Do candlestick patterns work?
-description: Do candlestick patterns work? Our test of 110 variants against random entry found most famous patterns added nothing on their own. What does help.
+description: Do candlestick patterns work? In our test of 88 variants, most famous patterns were too rare to measure and none clearly beat random entry.
 query: do candlestick patterns work
 pillar: candlestick-patterns
 publish: 2026-12-11
@@ -11,7 +11,7 @@ siblings: [which-candlestick-patterns-are-most-common, do-you-need-confirmation-
 value: [data, table, verdict, example]
 ---
 
-Candlestick patterns work as a way of reading what buyers and sellers just did, but on their own they are weak predictions. In our test of 110 pattern variants against random entries, the best-known patterns showed no evidence of an edge; traders use them as timing tools at levels that already matter, which our test did not measure.
+Candlestick patterns work as a way of reading what buyers and sellers just did, but on their own they are weak predictions. In our test of 88 pattern variants against random entries, most famous patterns were too rare to measure in strict form, and none we could measure clearly beat random entry; traders use them as timing tools at levels that already matter, which our test did not measure.
 
 ## Two different questions
 
@@ -30,24 +30,27 @@ A second problem is what you compare with. If a market rose 80% over the test pe
 
 ## What our test found
 
-We built 45 candlestick detectors and ran them on daily bars for 10 large US stocks and funds (SPY, QQQ, IWM, Apple, Microsoft, Nvidia, Tesla, Amazon, JPMorgan, Exxon), January 2021 to October 2025, the tuning period. Each pattern was traded in its usual direction at the next open, with a 2R target, a 20-day limit, costs on both sides, and two stop rules. That gave 110 variants, of which 36 had the 30 trades needed to assess. Each was compared with random entries on the same markets, same side, same risk, same quarter.
+We built 45 candlestick detectors and ran them on daily bars for 10 large US stocks and funds (SPY, QQQ, IWM, Apple, Microsoft, Nvidia, Tesla, Amazon, JPMorgan, Exxon), January 2021 to October 2025, the tuning period. Each pattern was traded in its usual direction at the next open, with a 2R target, a 20-day limit, costs on both sides, and two stop rules. That gave 88 variants, of which 10 had the 30 trades needed to assess. The detectors require a real prior trend and an extreme, so they find fewer, cleaner examples than a loose definition. Each was compared with random entries on the same markets, same side, same risk, same quarter.
 
 | Pattern (stop 1 ATR) | Trades | Edge over random entry, R per trade | Label |
 |---|---|---|---|
-| Hammer | 191 | +0.02 | No evidence of an edge |
-| Bearish engulfing | 202 | -0.06 | No evidence of an edge |
-| Bullish engulfing | 132 | -0.05 | No evidence of an edge |
-| Hanging man | 180 | -0.04 | No evidence of an edge |
-| Shooting star | 111 | +0.07 | No evidence of an edge |
-| Doji, short after a rise | 507 | +0.09 | No evidence of an edge |
-| Inverted hammer | 96 | +0.38 | Exploratory, not a tested result |
+| Doji, short after a rise | 148 | +0.08 | No evidence of an edge |
+| Doji, long after a fall | 58 | +0.37 | Exploratory, not a tested result |
+| Bearish engulfing | 48 | -0.21 | Exploratory, not a tested result |
+| Shooting star | 19 | None published | Too few to measure |
+| Bullish engulfing | 18 | None published | Too few to measure |
+| Hammer | 13 | None published | Too few to measure |
+| Hanging man | 5 | None published | Too few to measure |
+| Inverted hammer | 0 | None published | None found in these markets |
 
-After adjusting for the number of variants tried, **no variant passed**. The inverted hammer, the best of the 110, was re-run on 39 other markets over the same tuning period: 420 trades, edge +0.20R per trade. It is still **exploratory, not a tested result**, and a test on held-back data is being reviewed. Tweezer tops, the second-best at first, showed no evidence of an edge when re-run on those 39 markets (215 trades, edge -0.07R). ([How we test](/methods/).)
+After adjusting for the number of variants tried, **no variant passed**. The doji long came closest, but its adjusted p was 0.210 and its 95% range, -0.08 to +0.86, includes zero. The bearish engulfing did worse than random entries. Under our rules a figure needs 30 trades, so the patterns below that line have no result at all. ([How we test](/methods/).)
+
+An earlier run, with looser detectors, picked out the inverted hammer and tweezer tops and re-ran them on 39 other markets. The inverted hammer gave 420 trades and an edge of +0.20R per trade (**exploratory, not a tested result**); tweezer tops gave 215 trades and -0.07R (**no evidence of an edge**). Those figures have not been re-run under the new rule, and the strict detector finds no inverted hammers at all in our first 10 markets, so they describe a looser pattern.
 
 Two more findings:
 
-- **Many famous patterns barely occur.** Even with the gap rule relaxed, our detectors found 9 morning star trades, 5 three white soldiers and no abandoned babies in almost five years on 10 markets.
-- **Stop placement mattered as much as the pattern.** Stops right beyond the pattern were often hit on the entry day: 82% of the time for the hanging man.
+- **Many famous patterns barely occur.** Even with the gap rule relaxed, our detectors found 4 morning star trades, 11 three white soldiers and no abandoned babies in almost five years on 10 markets.
+- **Stop placement mattered as much as the pattern.** For the doji long, the edge was +0.37R with a stop one ATR away and -0.03R with the stop just beyond the pattern, where 62% of trades ended on the entry day.
 
 ## Why traders still use them
 
@@ -61,7 +64,7 @@ This is an illustration with round numbers.
 
 Two traders watch the same stock for six months.
 
-**Trader A** buys every bullish engulfing pattern on the daily chart. Over six months there are eight. Based on our sample, there is no reason to expect them to do better than eight random entries.
+**Trader A** buys every bullish engulfing pattern on the daily chart. Over six months there are eight. Our sample cannot say how those eight will do: under our strict rule, the bullish engulfing produced only 18 trades in almost five years on 10 markets, too few to measure. Trader A is trusting a result nobody has measured.
 
 **Trader B** marks three levels in advance: 120, 112 and 105, each a prior turning point. She only buys a bullish candle pattern that forms within half an average daily range of one of them, after at least five lower closes. In six months, two patterns qualify. Each gets a stop one average range below the signal close and a 2R target.
 
@@ -69,4 +72,4 @@ Trader B's rule is not tested here, so we cannot tell you it works. But it is a 
 
 ## Verdict
 
-Candlestick patterns do not work as stand-alone predictions: in our tuning-period test, the best-known ones did no better than random entry. They do work as a precise, readable language for what happened at a level you already care about. Traders use them for timing and stop placement. Any rule worth relying on can be tested, with the results measured in R against random entry. The [candlestick patterns guide](/guide/candlestick-patterns/) sets out the full test, and [Which candlestick patterns are most common?](/answers/which-candlestick-patterns-are-most-common/) shows how often each one actually appears.
+Candlestick patterns have not been shown to work as stand-alone predictions: in our tuning-period test, most of the best-known ones were too rare to measure in their strict form, and none of those we could measure clearly beat random entry. They do work as a precise, readable language for what happened at a level you already care about. Traders use them for timing and stop placement. Any rule worth relying on can be tested, with the results measured in R against random entry. The [candlestick patterns guide](/guide/candlestick-patterns/) sets out the full test, and [Which candlestick patterns are most common?](/answers/which-candlestick-patterns-are-most-common/) shows how often each one actually appears.

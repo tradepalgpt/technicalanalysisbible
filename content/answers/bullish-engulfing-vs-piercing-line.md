@@ -11,7 +11,7 @@ siblings: [what-is-a-harami-and-how-do-you-trade-it, do-candlestick-patterns-wor
 value: [data, table, example, verdict]
 ---
 
-The bullish engulfing is usually ranked the stronger of the two, because its second candle closes above the whole of the first candle's body, while a piercing line only reaches past the midpoint. In practice the engulfing is also far more common, which made it the only one of the two we could test properly.
+The bullish engulfing is usually ranked the stronger of the two, because its second candle closes above the whole of the first candle's body, while a piercing line only reaches past the midpoint. In practice the engulfing is also more common, but under our strict detectors neither appeared often enough on our test markets to measure.
 
 ## How they differ
 
@@ -28,7 +28,7 @@ A [piercing line](/piercing-line/): the green candle opens below the red candle'
 | How much selling is erased | All of it | Over half |
 | Needs a gap? | Not by most definitions | Yes, in the classic version |
 | Usual ranking | Stronger | Weaker |
-| Our test, 10 US markets | 127 to 132 trades | 27 trades: too few to report |
+| Our test, 10 US markets | 18 trades: too few to measure | 5 trades: too few to measure |
 
 The usual ranking makes sense. A pattern that erases all the selling shows more buying power than one that erases half. If the green candle in a piercing line had kept going, it would have become an engulfing pattern.
 
@@ -40,17 +40,18 @@ The engulfing pattern, by most definitions, only needs the green candle to open 
 
 ## What our test found
 
-Daily bars for 10 US stocks and funds (SPY, QQQ, IWM, Apple, Microsoft, Nvidia, Tesla, Amazon, JPMorgan, Exxon), January 2021 to October 2025, tuning period. Entry at the next open, 2R target, 20-day limit, costs both ways, compared with random entries in the same markets and quarters.
+Daily bars for 10 US stocks and funds (SPY, QQQ, IWM, Apple, Microsoft, Nvidia, Tesla, Amazon, JPMorgan, Exxon), January 2021 to October 2025, tuning period. Entry at the next open, 2R target, 20-day limit, costs both ways, compared with random entries in the same markets and quarters. Our detectors require a real prior trend and an extreme, so they find fewer, cleaner examples than a loose definition.
 
-- **Bullish engulfing, stop 1 ATR from the signal close:** 132 trades, edge over random entry -0.05R per trade (95% range -0.30 to +0.21). **No evidence of an edge.**
-- **Bullish engulfing, stop just beyond the pattern:** 127 trades, edge +0.10R per trade (95% range -0.10 to +0.31). **Exploratory, not a tested result**; the range includes zero.
-- **Piercing line:** 27 trades in almost five years. Under our rules, fewer than 30 trades means no figure is published.
+- **Bullish engulfing:** 18 trades in almost five years, with either stop.
+- **Piercing line:** 5 trades in almost five years.
+
+Under our rules, fewer than 30 trades means no figure is published, so we have none for either.
 
 ([How we test](/methods/).)
 
-So the honest answer to "which is stronger?" from our data is: the stronger-looking one showed no clear edge, and the weaker-looking one was too rare to measure on these markets. The comparison page for these two patterns covers shape and psychology; this count is the part it does not have.
+So the honest answer to "which is stronger?" from our data is: neither was common enough on these markets to measure. The engulfing appeared more than three times as often as the piercing line. The comparison page for these two patterns covers shape and psychology; this count is the part it does not have.
 
-One more detail: for the engulfing pattern, the stop just beyond the pattern did slightly better than the ATR stop. That is the reverse of what we saw on single-candle patterns. An engulfing pattern's low is the lower of two candles, so a stop under it is usually wider and sits outside the next day's noise; only 16% of those trades ended on the entry day.
+One more detail comes from the mirror pattern, the bearish engulfing, which did appear often enough (48 trades). With the stop just beyond the pattern, 23% of its trades ended on the entry day, against 31% with the one-ATR stop. That is the reverse of what we saw on the doji. An engulfing pattern's extreme is the farther of two candles, so a stop beyond it is usually wider and sits outside the next day's noise. Neither stop did better than random entries: -0.05R and -0.21R per trade, exploratory, on fewer than 100 trades.
 
 ## Worked example
 
@@ -66,4 +67,4 @@ The engulfing entry is higher and its risk larger, because the pattern itself al
 
 ## Verdict
 
-By definition the bullish engulfing is the stronger pattern: it erases all of the prior selling. In our tuning-period test it still showed no evidence of an edge over random entry with an ATR stop, and the piercing line was too rare on these 10 markets to measure. Choose between them on location and context, not on which name sounds stronger. If the second candle is small and sits inside the first, you have a different pattern: see [What is a harami and how do you trade it?](/answers/what-is-a-harami-and-how-do-you-trade-it/). The [candlestick patterns guide](/guide/candlestick-patterns/) covers all the two-candle patterns.
+By definition the bullish engulfing is the stronger pattern: it erases all of the prior selling. Under our strict detectors neither was common enough on these 10 markets to measure in our tuning-period test: 18 bullish engulfing trades and 5 piercing line trades in almost five years. Traders who use them choose on location and context, not on which name sounds stronger. If the second candle is small and sits inside the first, you have a different pattern: see [What is a harami and how do you trade it?](/answers/what-is-a-harami-and-how-do-you-trade-it/). The [candlestick patterns guide](/guide/candlestick-patterns/) covers all the two-candle patterns.

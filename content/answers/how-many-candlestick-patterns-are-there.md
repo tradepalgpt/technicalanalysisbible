@@ -39,25 +39,25 @@ That gives somewhere around 35 to 50 distinct ideas, which becomes 60 to 100 or 
 
 ## Our library
 
-Technical Analysis Bible's detector library has **45 candlestick detectors**. Each finds one pattern by fixed rules, never looking past the pattern's last bar (the hanging man and inverted hammer include one confirming bar). Four of them (doji, long-legged doji, mat hold and spinning top) give no direction on their own, so they cannot be tested as long or short trades. The other 42 were tested on both a stop just beyond the pattern and a stop one average range away, giving 110 test variants. See [how we test](/methods/).
+Technical Analysis Bible's detector library has **45 candlestick detectors**. Each finds one pattern by fixed rules, never looking past the pattern's last bar (the hanging man and inverted hammer include one confirming bar). Two of them (long-legged doji and spinning top) give no direction, so they cannot be tested as long or short trades. The plain doji gives no direction either; we tested it with a study rule of our own, trading against the prior 10-bar move. Eight found nothing at all in our test markets. The rest were tested on both a stop just beyond the pattern and a stop one average range away, giving 88 test variants. See [how we test](/methods/).
 
 ## How many actually show up
 
-This is the part a list of names does not tell you. On daily bars for 10 large US stocks and funds over almost five years (January 2021 to October 2025, tuning period), only **14 of the 42 directional patterns** (18 of 55 pattern-and-direction pairs) produced the 30 trades we need before reporting any figure. Many famous patterns barely appeared:
+This is the part a list of names does not tell you. On daily bars for 10 large US stocks and funds over almost five years (January 2021 to October 2025, tuning period), only **3 of the 35 patterns** that appeared and had a direction (bearish engulfing, doji and marubozu; 5 of 44 pattern-and-direction pairs) produced the 30 trades we need before reporting any figure. Many famous patterns barely appeared:
 
 | Pattern | Trades in almost five years, 10 markets |
 |---|---|
-| Doji (short side, stop 1 ATR) | 507 |
-| Bearish engulfing | 202 |
-| Hammer | 191 |
-| Morning star | 9 |
-| Three white soldiers | 5 |
-| Morning doji star | 3 |
+| Doji (short side, stop 1 ATR) | 148 |
+| Bearish engulfing | 48 |
+| Hammer | 13 |
+| Three white soldiers | 11 |
+| Morning star | 4 |
+| Morning doji star | 1 |
 | Abandoned baby | 0 |
 
-Trade counts undercount sightings slightly, because only one trade per pattern per market was open at a time. But the gap between the top and bottom of the list is huge. The patterns that fill candlestick books are not the ones that fill charts. For the full ranking, see [Which candlestick patterns are most common?](/answers/which-candlestick-patterns-are-most-common/).
+Our detectors require a real prior trend and an extreme, so they find fewer, cleaner examples than a loose definition; a chart scan with a looser rule would count more. Trade counts also undercount sightings slightly, because only one trade per pattern per market was open at a time. But the gap between the top and bottom of the list is huge. The patterns that fill candlestick books are not the ones that fill charts. For the full ranking, see [Which candlestick patterns are most common?](/answers/which-candlestick-patterns-are-most-common/).
 
-Among the patterns with enough trades, the best-known ones showed **no evidence of an edge** over random entries (hammer: 191 trades, edge +0.02R per trade; bearish engulfing: 202 trades, -0.06R).
+Among the patterns with enough trades, none did clearly better than random entries after adjusting for the number of variants tried. The bearish engulfing (48 trades) did worse: -0.21R per trade against random entries, labelled exploratory because it has fewer than 100 trades. The hammer, at 13 trades, was too rare to measure.
 
 ## How many you need to know
 
@@ -71,4 +71,4 @@ That is roughly a dozen names. Beyond them, most patterns are variants or are ra
 
 ## Verdict
 
-There is no official count: over 100 named patterns exist across the reference books, roughly 35 to 50 distinct ideas once mirrors and variants are merged, and 45 in our detector library. Far fewer matter in practice. On 10 large US markets over almost five years, only 14 directional patterns appeared often enough to measure at all. Learn the five shapes and a dozen patterns well, rather than a hundred names. The [candlestick patterns guide](/guide/candlestick-patterns/) walks through all the main ones.
+There is no official count: over 100 named patterns exist across the reference books, roughly 35 to 50 distinct ideas once mirrors and variants are merged, and 45 in our detector library. Far fewer matter in practice. On 10 large US markets over almost five years, only 3 patterns appeared often enough to measure at all under our strict definitions. Learn the five shapes and a dozen patterns well, rather than a hundred names. The [candlestick patterns guide](/guide/candlestick-patterns/) walks through all the main ones.
