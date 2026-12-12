@@ -44,14 +44,14 @@ It is a rare pattern. The name and description come from Japanese charting and a
 For the **bullish** mat hold:
 
 1. **Day 1:** a long bullish candle in an uptrend.
-2. **Day 2:** a small bearish candle that gaps up above day 1's close.
+2. **Day 2:** a small bearish candle that gaps up: both its open and its close stay above day 1's close.
 3. **Days 3 and 4:** two more small candles that drift lower.
 4. The small candles hold above the low of day 1 (many descriptions say they should stay within the upper half of the first body).
 5. **Day 5:** a long bullish candle that opens above day 4's close and closes above the highs of the small candles.
 
 The bearish form is the mirror image in a downtrend.
 
-**Worked example.** Day 1 opens at 100 and closes at 108. Day 2 gaps up, opening at 109 and closing at 107. Day 3 closes at 106, day 4 closes at 105. All stay above 100 (and above 104, the middle of the first body). Day 5 opens at 106 and closes at 111, above every earlier high. This is a bullish mat hold.
+**Worked example.** Day 1 opens at 100 and closes at 108. Day 2 gaps up, opening at 110 and closing at 109, above day 1's close. Day 3 closes at 108, day 4 closes at 107. All stay above 100 (and above 104, the middle of the first body). Day 5 opens at 108 and closes at 113, above every earlier high. This is a bullish mat hold.
 
 Platforms and books differ on how deep the small candles may go and whether the gap is required. Check the rule your software uses.
 

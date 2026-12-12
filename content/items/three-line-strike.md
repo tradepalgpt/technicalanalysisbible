@@ -29,26 +29,26 @@ A three line strike is a four-candle pattern. Three candles move in the same dir
 | Best uses | Entry (after confirmation) |
 | Rule | Three same-direction candles, then one long candle that erases all three |
 | Origin | Japanese candlestick charting; popularised in the West by Steve Nison, 1991 |
-| Variants | Bullish (three black candles, then a white one), bearish (three white, then a black one) |
+| Variants | Bearish (three black candles, then a white one), bullish (three white, then a black one) |
 
 ## What is a three line strike?
 
 The first three candles form a steady run, like [three white soldiers](/three-white-soldiers/) or [three black crows](/three-black-crows/). Each closes beyond the one before. The fourth candle then reverses the whole run in a single period.
 
-Nison describes the bullish version, with three black candles followed by a white candle that engulfs them, as a signal that can end a decline. The twist is that a trend with three steady candles is a strong trend, so a single large candle against it is a surprising event.
+Nison and Bulkowski call three black candles followed by a white candle that covers them the bearish three line strike. They call three white candles followed by a black candle the bullish version. The twist is that a trend with three steady candles is a strong trend, so a single large candle against it is a surprising event.
 
 Because of that, interpretations differ. Some sources read it as a reversal. Others read it as a continuation pattern, as in Nison's original description. Treat both readings as possible and test it on your own market.
 
 ## How it is identified
 
-For the **bullish** three line strike (after a decline):
+For the **bearish** three line strike (three black candles, then a white one):
 
 1. **Candles 1 to 3:** three bearish candles, each closing lower than the one before.
 2. **Candle 4:** a bullish candle that opens below candle 3's close and closes above candle 1's open.
 
-The **bearish** version is the mirror image: three bullish candles, then a bearish candle that opens above candle 3's close and closes below candle 1's open.
+The **bullish** version is the mirror image: three bullish candles, then a bearish candle that opens above candle 3's close and closes below candle 1's open.
 
-**Worked example.** Candle 1 opens at 100 and closes at 97. Candle 2 opens at 97 and closes at 94. Candle 3 opens at 94 and closes at 91. Candle 4 opens at 90.5 and closes at 101, above 100. This is a bullish three line strike.
+**Worked example.** Candle 1 opens at 100 and closes at 97. Candle 2 opens at 97 and closes at 94. Candle 3 opens at 94 and closes at 91. Candle 4 opens at 90.5 and closes at 101, above 100. This is a bearish three line strike by name.
 
 Software varies on whether the first three candles must open inside the prior body, so check your platform's rule.
 
@@ -103,7 +103,10 @@ The next candle gives a clue. Follow-through in the direction of candle 4 suppor
 Sources disagree. The traditional reading is a reversal. Some testing suggests the earlier trend often resumes. Treat the candle as a signal that needs a confirming candle and a level.
 
 **What is the bullish version?**
-Three bearish candles in a decline, followed by a long bullish candle that opens lower and closes above the first candle's open. The bearish version is the mirror image.
+Three bullish candles in an advance, followed by a long bearish candle that opens higher and closes below the first candle's open. The bearish version is the mirror image: three bearish candles, then a bullish one.
+
+**Why is the name the opposite of the reversal?**
+Nison and Bulkowski name the pattern by the three candles. Three black candles and a white strike is the bearish three line strike. Bulkowski's tests found it acts as a bullish reversal about 84% of the time.
 
 **How does it differ from an engulfing pattern?**
 An engulfing candle covers one candle. The strike candle covers three. That makes it larger and rarer.

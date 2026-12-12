@@ -45,14 +45,14 @@ For the **upside** tasuki gap in an uptrend:
 
 1. **Candle 1:** a bullish candle.
 2. **Candle 2:** a bullish candle that gaps up above candle 1's high.
-3. **Candle 3:** a bearish candle that opens inside candle 2's body and closes inside the gap, between candle 1's close and candle 2's open.
+3. **Candle 3:** a bearish candle that opens inside candle 2's body and closes inside the gap, between candle 1's high and candle 2's low.
 4. The gap is not fully closed.
 
 The **downside** version is a mirror image: two bearish candles with a gap down, followed by a bullish candle that closes inside the gap.
 
 In markets with few gaps, such as forex during the week, a true gap is rare, so the pattern appears seldom.
 
-**Worked example.** Candle 1 opens at 100 and closes at 104. Candle 2 gaps up, opening at 106 and closing at 109. Candle 3 opens at 108 and closes at 105. The gap runs from 104 to 106, and candle 3 closes at 105, inside it, without reaching 104. This is an upside tasuki gap.
+**Worked example.** Candle 1 opens at 100 and closes at 104, with a high of 104.5. Candle 2 gaps up, opening at 106 and closing at 109, with a low of 105.5. Candle 3 opens at 108 and closes at 105. The gap runs from 104.5 to 105.5, and candle 3 closes at 105, inside it, without reaching 104.5. This is an upside tasuki gap.
 
 ## How to read it
 

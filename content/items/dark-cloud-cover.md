@@ -46,7 +46,7 @@ Nison's description has these parts:
 3. **A bearish candle that opens above the high of the first candle** (above the first candle's upper wick, not only above its close).
 4. **A close below the midpoint of the first body**, but still above the first candle's open. If it closes below the open, the pair is a bearish engulfing instead.
 
-Many platforms and authors relax rule 3 and only require an open above the first candle's close, because true gaps are rare in markets that trade nearly around the clock, such as forex. Check which version your scanner uses.
+Many platforms and authors relax rule 3 and only require an open above the first candle's close, because true gaps are rare in markets that trade nearly around the clock, such as forex. This scanner uses the relaxed open by default. Setting `strict_gap=1` switches to the rule above. Check which version your own scanner uses.
 
 **Worked example.** Day one opens at 100 and closes at 110 with a high of 111. The midpoint of the body is 105. Day two opens at 112 (above the high), then closes at 104. That is below 105 and above 100, so it is dark cloud cover.
 
