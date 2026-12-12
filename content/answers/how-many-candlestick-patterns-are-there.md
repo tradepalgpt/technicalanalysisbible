@@ -39,7 +39,7 @@ That gives somewhere around 35 to 50 distinct ideas, which becomes 60 to 100 or 
 
 ## Our library
 
-Technical Analysis Bible's detector library has **45 candlestick detectors**. Each finds one pattern by fixed rules, using only the candle in question and the bars before it. Three of them (long-legged doji, mat hold and spinning top) give no direction, so they cannot be tested as long or short trades. The other 42 were tested on both a stop just beyond the pattern and a stop one average range away, giving 110 test variants. See [how we test](/methods/).
+Technical Analysis Bible's detector library has **45 candlestick detectors**. Each finds one pattern by fixed rules, never looking past the pattern's last bar (the hanging man and inverted hammer include one confirming bar). Four of them (doji, long-legged doji, mat hold and spinning top) give no direction on their own, so they cannot be tested as long or short trades. The other 42 were tested on both a stop just beyond the pattern and a stop one average range away, giving 110 test variants. See [how we test](/methods/).
 
 ## How many actually show up
 

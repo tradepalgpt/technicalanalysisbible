@@ -8,8 +8,7 @@ publish: 2026-12-21
 reviewed: 16 November 2026
 guides: [candlestick-chart, bullish-engulfing, morning-star, time-frames]
 siblings: [do-candlestick-patterns-work-in-forex, best-timeframe-for-candlestick-patterns]
-value: [data, table, example, verdict, chart]
-chart: candlestick-chart
+value: [data, table, example, verdict]
 ---
 
 Candlestick patterns form on crypto charts, but three things change how they behave: the market never closes, there are almost no gaps between candles, and the daily close is a convention set by each exchange. Patterns that need gaps rarely appear, and our data on crypto alone is far too thin to judge any pattern.
@@ -74,4 +73,4 @@ But check volume: it is 40% below the weekday average. And a second exchange sho
 
 ## Verdict
 
-Candlestick shapes work the same way on crypto as anywhere else, but the market's structure changes which patterns can form and how much a single wick means. Gap-based patterns are rare unless you relax the rules. We have no crypto-only test result with enough trades to report. Fix your daily close, stick to higher timeframes, and give stops room. For the closest comparison, see [Do candlestick patterns work in forex?](/answers/do-candlestick-patterns-work-in-forex/), and the market-by-market section of the [candlestick patterns guide](/guide/candlestick-patterns/).
+Candlestick shapes work the same way on crypto as anywhere else, but the market's structure changes which patterns can form and how much a single wick means. Gap-based patterns are rare unless you relax the rules. We have no crypto-only test result with enough trades to report. Traders often fix the daily close, stick to higher timeframes, and give stops room. For the closest comparison, see [Do candlestick patterns work in forex?](/answers/do-candlestick-patterns-work-in-forex/), and the market-by-market section of the [candlestick patterns guide](/guide/candlestick-patterns/).

@@ -24,14 +24,14 @@ But "possible" is doing a lot of work. Dojis are common. On a liquid daily chart
 Three things change how often a doji "works":
 
 - **The body limit.** There is no single definition of "almost equal". Many traders and platforms use a body under 5 to 10% of the candle's range. A looser limit finds more dojis and dilutes them.
-- **The direction you bet on.** A doji has no direction by itself. You have to decide whether to bet on a reversal (against the trend before it) or a pause. Our detector bets on a reversal, against the last 10 bars.
+- **The direction you bet on.** A doji has no direction by itself. You have to decide whether to bet on a reversal (against the trend before it) or a pause. Our detector gives a doji no direction. For this test we traded it against the prior 10-bar move.
 - **The type.** A [dragonfly doji](/dragonfly-doji/) (long lower shadow) and a [gravestone doji](/gravestone-doji/) (long upper shadow) carry a clear rejection; a plain doji or long-legged doji does not.
 
 A doji is also a close relative of the [spinning top](/spinning-top/): both have small bodies, but the spinning top has a visible body and is usually read as a weaker version of the same hesitation.
 
 ## What our test found
 
-We traded every doji against its prior 10-bar trend on daily bars for 10 US stocks and funds (SPY, QQQ, IWM, Apple, Microsoft, Nvidia, Tesla, Amazon, JPMorgan, Exxon), January 2021 to October 2025, the tuning period. Entry at the next open, target 2R, 20-day limit, spread paid both ways, compared with random entries in the same markets and quarters.
+We traded every doji against its prior 10-bar trend on daily bars for 10 US stocks and funds (SPY, QQQ, IWM, Apple, Microsoft, Nvidia, Tesla, Amazon, JPMorgan, Exxon), January 2021 to October 2025, the tuning period. Entry at the next open, target 2R, 20-day limit, spread paid both ways, compared with random entries in the same markets and quarters. When this test was run, the detectors used a simple rule: the direction of the last 10 bars. They have since been tightened. A fall now needs the close below its 10-bar average, a net drop of at least 3 average true ranges, and the candle's low at the lowest of those 10 bars. These figures have not been re-run under the new rule.
 
 | Doji trade | Stop | Trades | Edge over random entry, R per trade | 95% range | Same-day exits | Label |
 |---|---|---|---|---|---|---|
@@ -69,4 +69,4 @@ Without the run, without the level, and without the confirming close, the same d
 
 ## Verdict
 
-A doji is reliable as a description: buyers and sellers drew the period. It is not reliable as a signal. In our tuning-period test of more than 800 doji trades it showed no evidence of an edge over random entry, with either stop. Use it as a warning at levels you already watch, wait for the next candle, and keep the stop outside the day's noise. For whether that confirmation step is worth its cost, see [Do you need confirmation after a candlestick pattern?](/answers/do-you-need-confirmation-after-a-candlestick-pattern/), and for the full picture, the [candlestick patterns guide](/guide/candlestick-patterns/).
+A doji is reliable as a description: buyers and sellers drew the period. It is not reliable as a signal. In our tuning-period test of more than 800 doji trades it showed no evidence of an edge over random entry, with either stop. Traders read it as a warning at levels they already watch, wait for the next candle, and keep the stop outside the day's noise. For whether that confirmation step is worth its cost, see [Do you need confirmation after a candlestick pattern?](/answers/do-you-need-confirmation-after-a-candlestick-pattern/), and for the full picture, the [candlestick patterns guide](/guide/candlestick-patterns/).

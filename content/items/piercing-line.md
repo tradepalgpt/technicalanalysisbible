@@ -46,7 +46,7 @@ Nison's description has these parts:
 3. **A bullish candle that opens below the low of the first candle.**
 4. **A close above the midpoint of the first body**, but still below the first candle's open. If it closes above the open, the pair is a bullish engulfing instead.
 
-Many platforms relax rule 3 and only require an open below the first close, because true gaps are rare in markets that trade almost around the clock, such as forex. This scanner uses the relaxed open by default. Setting `strict_gap=1` switches to the rule above. Check which version your own scanner uses.
+Many platforms relax rule 3 and only require an open below the first close, because true gaps are rare in markets that trade almost around the clock, such as forex. Our scanner uses the relaxed open by default; the stricter textbook gap is available as an option. Check which version your own scanner uses.
 
 **Worked example.** Day one opens at 110 and closes at 100 with a low of 99. The midpoint of the body is 105. Day two opens at 98 (below the low) and closes at 106. That is above 105 and below 110, so it is a piercing line.
 

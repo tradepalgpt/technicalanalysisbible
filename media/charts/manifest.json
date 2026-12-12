@@ -514,15 +514,15 @@
   "slug": "candlestick-chart",
   "file": "candlestick-chart.svg",
   "title": "Anatomy of a candle",
-  "caption": "One candle: the body runs from open to close, and the wicks reach the high and the low. Found by our detector on Nvidia (NVDA), 19 August 2021.",
-  "alt": "Anatomy of a candle. One candle: the body runs from open to close, and the wicks reach the high and the low. Found by our detector on Nvidia (NVDA), 19 August 2021.",
+  "caption": "One candle: the body runs from open to close, and the wicks reach the high and the low. Nvidia (NVDA), 19 August 2021.",
+  "alt": "Anatomy of a candle. One candle: the body runs from open to close, and the wicks reach the high and the low. Nvidia (NVDA), 19 August 2021.",
   "symbol": "nvda",
   "start": "2021-08-19",
   "end": "2021-08-19",
   "indicator": null,
   "pattern": "candlestick-chart",
   "params": {},
-  "credit": "Nvidia (NVDA), daily, Jul 2021 to Sep 2021. Example found automatically by Technical Analysis Bible's own pattern detector.",
+  "credit": "Nvidia (NVDA), daily, Jul 2021 to Sep 2021. Example candle from Technical Analysis Bible's chart set.",
   "occurrences": 91
  },
  "cci": {

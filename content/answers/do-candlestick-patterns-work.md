@@ -11,7 +11,7 @@ siblings: [which-candlestick-patterns-are-most-common, do-you-need-confirmation-
 value: [data, table, verdict, example]
 ---
 
-Candlestick patterns work as a way of reading what buyers and sellers just did, but on their own they are weak predictions. In our test of 110 pattern variants against random entries, the best-known patterns showed no evidence of an edge; they earn their place as timing tools at levels that already matter.
+Candlestick patterns work as a way of reading what buyers and sellers just did, but on their own they are weak predictions. In our test of 110 pattern variants against random entries, the best-known patterns showed no evidence of an edge; traders use them as timing tools at levels that already matter, which our test did not measure.
 
 ## Two different questions
 
@@ -46,7 +46,7 @@ After adjusting for the number of variants tried, **no variant passed**. The inv
 
 Two more findings:
 
-- **Many famous patterns barely occur.** Strictly defined, our detectors found 9 morning star trades, 5 three white soldiers and no abandoned babies in almost five years on 10 markets.
+- **Many famous patterns barely occur.** Even with the gap rule relaxed, our detectors found 9 morning star trades, 5 three white soldiers and no abandoned babies in almost five years on 10 markets.
 - **Stop placement mattered as much as the pattern.** Stops right beyond the pattern were often hit on the entry day: 82% of the time for the hanging man.
 
 ## Why traders still use them
@@ -69,4 +69,4 @@ Trader B's rule is not tested here, so we cannot tell you it works. But it is a 
 
 ## Verdict
 
-Candlestick patterns do not work as stand-alone predictions: in our tuning-period test, the best-known ones did no better than random entry. They do work as a precise, readable language for what happened at a level you already care about. Use them for timing and stop placement, test any rule you rely on, and measure the results in R against random entry. The [candlestick patterns guide](/guide/candlestick-patterns/) sets out the full test, and [Which candlestick patterns are most common?](/answers/which-candlestick-patterns-are-most-common/) shows how often each one actually appears.
+Candlestick patterns do not work as stand-alone predictions: in our tuning-period test, the best-known ones did no better than random entry. They do work as a precise, readable language for what happened at a level you already care about. Traders use them for timing and stop placement. Any rule worth relying on can be tested, with the results measured in R against random entry. The [candlestick patterns guide](/guide/candlestick-patterns/) sets out the full test, and [Which candlestick patterns are most common?](/answers/which-candlestick-patterns-are-most-common/) shows how often each one actually appears.

@@ -50,7 +50,7 @@ Because the shape is identical, the whole difference comes down to the trend rul
 - the close is higher or lower than it was 5 or 10 candles ago;
 - the candle forms at a new high or low for the last 10 to 20 candles.
 
-A [moving average](/moving-average-crossover/) rule is the simplest to apply consistently. Our detectors use the direction of the last 10 bars. Two screeners with different trend rules will label the same candle differently, and one will call it a hammer while another calls it nothing at all.
+A [moving average](/moving-average-crossover/) rule is the simplest to apply consistently. When this test was run, the detectors used a simple rule: the direction of the last 10 bars. They have since been tightened. A fall now needs the close below its 10-bar average, a net drop of at least 3 average true ranges, and the candle's low at the lowest of those 10 bars. These figures have not been re-run under the new rule. Two screeners with different trend rules will label the same candle differently, and one will call it a hammer while another calls it nothing at all.
 
 ## What our test found
 

@@ -64,7 +64,7 @@ A [spinning top](/spinning-top/) has a small body roughly in the middle of the r
 
 ### 3. The doji: open and close almost equal
 
-A [doji](/doji/) is the extreme case of a small body: the open and close are equal or nearly so, leaving a line instead of a box. How "nearly" is not fixed. Many traders and many pieces of software use a body of 5 to 10% of the candle's range as the limit; our detector uses its own default, described in the guide. There are several types:
+A [doji](/doji/) is the extreme case of a small body: the open and close are equal or nearly so, leaving a line instead of a box. How "nearly" is not fixed. Many traders and many pieces of software use a body of 5 to 10% of the candle's range as the limit; our detector uses 10%. There are several types:
 
 - **Long-legged doji:** long shadows on both sides; a big fight and a draw. See [long-legged doji](/long-legged-doji/).
 - **Dragonfly doji:** open, close and high together at the top, with a long lower shadow. Sellers pushed price down; buyers took it all back. See [dragonfly doji](/dragonfly-doji/).
@@ -177,7 +177,7 @@ The [kicker pattern](/kicker-pattern/) is two candles of opposite colour with a 
 
 ### Homing pigeon
 
-A [homing pigeon](/homing-pigeon/) is two red candles in a downtrend, where the second body sits inside the first. It looks like a bearish harami's colours on a bullish pattern: the second candle is still red, but the shrinking range suggests selling is fading. It is usually classed as a bullish reversal with low reliability.
+A [homing pigeon](/homing-pigeon/) is two red candles in a downtrend, where the second body sits inside the first. It looks like a bullish harami whose second candle is also red: the second candle is still red, but the shrinking range suggests selling is fading. It is usually classed as a bullish reversal with low reliability.
 
 ### Two-candle patterns at a glance
 
@@ -227,7 +227,7 @@ Two related patterns describe the soldiers losing steam: the [advance block](/ad
 
 ### Rising and falling three methods
 
-[Rising three methods](/rising-three-methods/) is a continuation pattern: a long green candle, then three (sometimes two to five) small candles that drift lower but stay within the first candle's range, then another long green candle that closes at a new high. It describes a pause inside an uptrend. [Falling three methods](/falling-three-methods/) is the bearish version. The [mat hold](/mat-hold/) is a similar pattern where the small candles hold above the first candle's body.
+[Rising three methods](/rising-three-methods/) is a continuation pattern: a long green candle, then three (sometimes two to five) small candles that drift lower but stay within the first candle's range, then another long green candle that closes at a new high. It describes a pause inside an uptrend. [Falling three methods](/falling-three-methods/) is the bearish version. The [mat hold](/mat-hold/) is a similar pattern where the first small candle closes above the first candle's close and the rest stay above its low.
 
 ### Three-line strike
 
@@ -264,7 +264,7 @@ There is no standard answer. Common rules include:
 - the close lower than it was 5 or 10 candles ago;
 - a run of lower highs and lower lows (see [market structure](/market-structure/)).
 
-Our detectors use a simple version: the direction of the last 10 bars. That is a reasonable default, but it means many of the "hammers" in our tests came after shallow dips, not deep falls. A pattern that only matters after a deep fall would look weak under that rule. When you read any statistic about a candlestick pattern, including ours, ask how "after a trend" was defined.
+When this test was run, the detectors used a simple rule: the direction of the last 10 bars. They have since been tightened. A fall now needs the close below its 10-bar average, a net drop of at least 3 average true ranges, and the candle's low at the lowest of those 10 bars. These figures have not been re-run under the new rule. Under the old rule, many of the "hammers" in our tests came after shallow dips, not deep falls. A pattern that only matters after a deep fall would look weak under that rule. When you read any statistic about a candlestick pattern, including ours, ask how "after a trend" was defined.
 
 ### 2. Location: support, resistance and key levels
 
@@ -357,7 +357,7 @@ This section reports our own tests. Every figure here comes from the **tuning pe
 
 ### The method in brief
 
-- **Detectors:** 45 candlestick pattern detectors, each with its default settings, applied by code to every daily bar. Three (long-legged doji, mat hold and spinning top) give no direction and could not be tested as trades.
+- **Detectors:** 45 candlestick pattern detectors, each with its default settings, applied by code to every daily bar. Four (doji, long-legged doji, mat hold and spinning top) give no direction on their own and could not be tested as trades.
 - **Markets:** daily bars for 10 large US stocks and index funds: SPY, QQQ, IWM, Apple, Microsoft, Nvidia, Tesla, Amazon, JPMorgan and Exxon.
 - **Period:** trades from January 2021 to October 2025, the tuning period. The most recent 12 months were held back unseen.
 - **Trade rules:** entry at the next day's open; target twice the real risk at the fill (2R); out after 20 days if neither stop nor target is hit; spread paid on the way in and out. Every pattern was tested long or short in its usual direction, with two stop rules: just beyond the pattern, and one ATR from the signal close.
@@ -381,8 +381,8 @@ The most popular patterns did no better than random entries in this sample. Each
 | Bullish engulfing | Long | 132 | -0.05 | -0.30 to +0.21 | No evidence of an edge |
 | Bearish engulfing | Short | 202 | -0.06 | -0.25 to +0.14 | No evidence of an edge |
 | Shooting star | Short | 111 | +0.07 | -0.16 to +0.30 | No evidence of an edge |
-| Doji (long after a fall) | Long | 300 | -0.08 | -0.25 to +0.10 | No evidence of an edge |
-| Doji (short after a rise) | Short | 507 | +0.09 | -0.03 to +0.22 | No evidence of an edge |
+| Doji, traded long after a fall | Long | 300 | -0.08 | -0.25 to +0.10 | No evidence of an edge |
+| Doji, traded short after a rise | Short | 507 | +0.09 | -0.03 to +0.22 | No evidence of an edge |
 
 The "95% range" is the spread of plausible values for the edge given the sample. Every one of these ranges includes zero, which means the result is consistent with the pattern adding nothing over random entry. The doji short came closest, with a p of 0.047 before adjustment, but after adjusting for the 36 variants assessed its adjusted p was 0.54: easily explained by luck. ([How we test](/methods/).)
 
@@ -416,7 +416,7 @@ If you trade single-candle patterns on daily charts with a stop right under the 
 
 ### Too rare to test
 
-Many named patterns barely appeared. Over almost five years of daily bars on 10 markets, our detectors produced fewer than 30 trades for: the morning star (9), evening star (16), morning doji star (3), evening doji star (8), three white soldiers (5), three black crows (3), abandoned baby (0), kicker (7 long, 9 short), piercing line (27), dark cloud cover (23), dragonfly doji (8) and gravestone doji (18). Under our rules we publish no result for any of them. Some of these are among the most written-about patterns. On large, liquid US stocks, strictly defined, they are rare.
+Many named patterns barely appeared. Over almost five years of daily bars on 10 markets, our detectors, even with the gap rule relaxed, produced fewer than 30 trades for: the morning star (9), evening star (16), morning doji star (3), evening doji star (8), three white soldiers (5), three black crows (3), abandoned baby (0), kicker (7 long, 9 short), piercing line (27), dark cloud cover (23), dragonfly doji (8) and gravestone doji (18). Under our rules we publish no result for any of them. Some of these are among the most written-about patterns. On large, liquid US stocks they are rare.
 
 ### What to take from this
 
@@ -581,7 +581,7 @@ No pattern has shown a dependable edge in our tests so far, and published rankin
 
 **Do candlestick patterns work?**
 
-As descriptions of what buyers and sellers did, yes. As stand-alone predictions, the evidence is weak. In our test of 110 variants on 10 US stocks and funds from January 2021 to October 2025 (tuning period), the best-known patterns showed no evidence of an edge over random entries. Used at strong levels, with sensible stops, they are a useful timing tool. See [Do candlestick patterns work?](/answers/do-candlestick-patterns-work/).
+As descriptions of what buyers and sellers did, yes. As stand-alone predictions, the evidence is weak. In our test of 110 variants on 10 US stocks and funds from January 2021 to October 2025 (tuning period), the best-known patterns showed no evidence of an edge over random entries. Many traders use them as a timing tool at strong levels; our test did not measure that. See [Do candlestick patterns work?](/answers/do-candlestick-patterns-work/).
 
 **How many candlestick patterns are there?**
 

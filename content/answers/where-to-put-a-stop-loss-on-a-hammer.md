@@ -30,7 +30,7 @@ The second problem is the common one, because the hammer's low is often close to
 
 ## What our test found
 
-Daily bars for 10 US stocks and funds (SPY, QQQ, IWM, Apple, Microsoft, Nvidia, Tesla, Amazon, JPMorgan, Exxon), January 2021 to October 2025, tuning period. Every hammer after a 10-bar dip was bought at the next open, with a 2R target and a 20-day limit, compared with random entries. We ran two stops.
+Daily bars for 10 US stocks and funds (SPY, QQQ, IWM, Apple, Microsoft, Nvidia, Tesla, Amazon, JPMorgan, Exxon), January 2021 to October 2025, tuning period. Every hammer after a 10-bar dip was bought at the next open, with a 2R target and a 20-day limit, compared with random entries. We ran two stops. When this test was run, the detectors used a simple rule: the direction of the last 10 bars. They have since been tightened. A fall now needs the close below its 10-bar average, a net drop of at least 3 average true ranges, and the candle's low at the lowest of those 10 bars. These figures have not been re-run under the new rule.
 
 | Stop rule | Trades | Edge over random entry, R per trade | 95% range | Trades exited on the entry day | Label |
 |---|---|---|---|---|---|
@@ -70,4 +70,4 @@ With 200 at risk, the position is 200 / 1.60 = 125 shares. The 2R target is 40.6
 
 ## Verdict
 
-Put the stop where the hammer's idea fails, below its low, but make sure it is outside normal daily movement; on most daily charts that means at least one average range from the entry. In our tuning-period test, the tight stop under the low ended 40% of trades on day one, and neither stop gave the hammer an edge over random entry. A stop protects a trade; it cannot create an edge the pattern does not have. For timeframes and noise, see [What is the best timeframe for candlestick patterns?](/answers/best-timeframe-for-candlestick-patterns/), and for the full entry and stop section, the [candlestick patterns guide](/guide/candlestick-patterns/).
+The textbook stop sits where the hammer's idea fails, below its low. In our test it was outside normal daily movement only when at least one average range from entry. In our tuning-period test, the tight stop under the low ended 40% of trades on day one, and neither stop gave the hammer an edge over random entry. A stop protects a trade; it cannot create an edge the pattern does not have. For timeframes and noise, see [What is the best timeframe for candlestick patterns?](/answers/best-timeframe-for-candlestick-patterns/), and for the full entry and stop section, the [candlestick patterns guide](/guide/candlestick-patterns/).

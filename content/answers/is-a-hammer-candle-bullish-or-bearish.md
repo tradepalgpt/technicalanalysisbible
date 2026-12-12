@@ -44,7 +44,7 @@ Result: **191 trades, edge over random entry +0.02R per trade** (95% range -0.18
 
 That figure is what the guide does not tell you. Mechanically, "buy every hammer after a 10-bar dip" did about as well as buying on random days. The bullish reading of the hammer is a description of the candle, not a reliable prediction.
 
-Two cautions on that result. First, our "after a fall" rule was a simple 10-bar direction, so many test hammers came after shallow dips. Second, the test ignores location entirely. A hammer at a twice-tested support level is a different thing from a hammer in open space, and our detector cannot see the difference.
+Two cautions on that result. First, our "after a fall" rule was a simple 10-bar direction, so many test hammers came after shallow dips. When this test was run, the detectors used a simple rule: the direction of the last 10 bars. They have since been tightened. A fall now needs the close below its 10-bar average, a net drop of at least 3 average true ranges, and the candle's low at the lowest of those 10 bars. These figures have not been re-run under the new rule. Second, the test ignores location entirely. A hammer at a twice-tested support level is a different thing from a hammer in open space, and our detector cannot see the difference.
 
 ## What makes a hammer worth acting on
 
