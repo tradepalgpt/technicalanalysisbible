@@ -6,6 +6,7 @@ import path from 'node:path';
 
 export const SCAN_DIR = (root) => path.join(root, 'data', 'scanner');
 export const STALE_DAYS = 3;
+export const PRICE_STALE_DAYS = 5;
 // Words that must never appear in the scanner page text or its JavaScript.
 export const SCAN_BANNED = /\b(buy|buys|buying|sell|sells|selling|signals?|strong|strongly|stronger|bullish|bearish|opportunit(?:y|ies)|high-probability)\b/i;
 
@@ -20,10 +21,18 @@ export function loadScanner(dir) {
 }
 
 // Days between the scan's `generated` date and the build date; stale after STALE_DAYS.
-export function staleness(generated, today) {
+// With `asOfDates` (the markets' last price dates) it also marks the page stale when the oldest price date
+// is more than PRICE_STALE_DAYS before the build date.
+export function staleness(generated, today, asOfDates) {
   const g = String(generated || '').slice(0, 10);
-  const days = Math.round((Date.parse(today + 'T00:00:00Z') - Date.parse(g + 'T00:00:00Z')) / 86400000);
-  return { date: g, days, stale: !(days <= STALE_DAYS) };
+  const gap = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000);
+  const days = gap(g, today);
+  const scanStale = !(days <= STALE_DAYS);
+  const dates = (asOfDates || []).filter(Boolean).map((d) => String(d).slice(0, 10)).sort();
+  const priceDate = dates[0] || '';
+  const priceDays = priceDate ? gap(priceDate, today) : 0;
+  const pricesStale = !!priceDate && !(priceDays <= PRICE_STALE_DAYS);
+  return { date: g, days, scanStale, priceDate, priceDays, pricesStale, stale: scanStale || pricesStale };
 }
 
 // Catalogue names such as "Bullish Engulfing" read as directions on this page: "Engulfing (up)".
@@ -45,7 +54,7 @@ const STATUS = { new: 'new: first seen in the last 3 bars', recent: 'recent: fir
 export function scannerPage(ctx) {
   const { scan, bundles, today, pub, bySlug, answersByGuide, pillarsByGuide, esc, longDate, riskNote, render } = ctx;
   const problems = [];
-  const st = staleness(scan.generated, today);
+  const st = staleness(scan.generated, today, (scan.markets || []).map((m) => m.as_of));
   const clean = (t) => !SCAN_BANNED.test(t);
 
   // Link HTML per guide slug: the guide (plain text until published), live answers and the complete guide for that family.
@@ -53,7 +62,7 @@ export function scannerPage(ctx) {
   const addLinks = (slug) => {
     if (!slug || L[slug] != null) return;
     const name = neutralName(bySlug[slug]?.name || slug.replace(/-/g, ' '));
-    const parts = [pub[slug] ? `Guide: <a href="/${slug}/">${esc(name)}</a>` : `Guide: <span class="soon" title="Coming soon">${esc(name)}</span>`];
+    const parts = [pub[slug] ? `Guide: <a href="/${slug}/">${esc(name)}</a>` : `Guide: <span class="soon" title="Coming soon">${esc(name)} (coming soon)</span>`];
     const ans = (answersByGuide[slug] || []).filter((a) => clean(a.data.title));
     if (ans.length) parts.push(`Questions: ${ans.map((a) => `<a href="/answers/${a.data.slug}/">${esc(a.data.title)}</a>`).join('; ')}`);
     const pil = (pillarsByGuide[slug] || []).filter((x) => clean(x.data.title));
@@ -84,9 +93,9 @@ export function scannerPage(ctx) {
       p: (f.parts || []).map((p) => [p.id, neutralName(p.label), p.any_of || []]), x: f.conflicts || [] }])) })),
     m: markets.map((m) => ({ s: m.symbol, n: m.name, a: m.as_of,
       c: Object.fromEntries(Object.entries(m.conditions || {}).map(([id, v]) => [id, [v.state, v.state === 'na' ? v.why || 'Not available.' : v.detail || '', v.state === 'yes' ? v.since || '' : '']])),
-      p: (m.patterns || []).map((p) => [neutralName(p.name), p.slug, p.direction, p.first_seen, p.lag_bars ?? 0, STATUS[p.status] || p.status, p.note || '', p.start || '', p.end || '']),
-      r: Object.fromEntries(Object.entries(m.recipes || {}).map(([id, v]) => [id, Object.fromEntries(['long', 'short'].filter((k) => v[k]).map((k) => [k,
-        { met: v[k].met, judged: v[k].judged, of: v[k].of, parts: v[k].parts || {}, met_by: v[k].met_by || {}, against: v[k].against || [], match: v[k].match || '' }]))])) })),
+      p: [...(m.patterns || [])].sort((a, b) => String(b.first_seen || '').localeCompare(String(a.first_seen || ''))).map((p) => [neutralName(p.name), p.slug, p.direction, p.first_seen, p.lag_bars ?? 0, STATUS[p.status] || p.status, p.note || '', p.start || '', p.end || '']),
+      r: Object.fromEntries(Object.entries(m.recipes || {}).map(([id, v]) => [id, { ...Object.fromEntries(['long', 'short'].filter((k) => v[k]).map((k) => [k,
+        { met: v[k].met, judged: v[k].judged, of: v[k].of, parts: v[k].parts || {}, met_by: v[k].met_by || {}, against: v[k].against || [], match: v[k].match || '' }])), ...(v.mixed ? { mixed: true } : {}) }])) })),
   };
 
   // Server-rendered default: SPY (or the first market) with the first bundle ticked. JavaScript takes over from there.
@@ -111,15 +120,17 @@ export function scannerPage(ctx) {
   const json = JSON.stringify(D).replace(/</g, '\\u003c');
   const body = `<h1>Scanner: textbook checklists for 10 US stocks and funds</h1>
 <p class="lead">Pick a market and the conditions you want to check. The page shows the textbook checklists they belong to, how many boxes each one has ticked on the latest daily bar, what goes against it, and any candlestick patterns found recently.</p>
-${st.stale ? `<p class="scan-stale" role="status" data-stale="true"><strong>Data last updated ${esc(longDate(st.date))}.</strong> The nightly scan has not run since, so these results are out of date.</p>` : ''}
+${st.pricesStale ? `<p class="scan-stale" role="status" data-stale="true"><strong>Prices end ${esc(longDate(st.priceDate))}, ${st.priceDays} days before this page was built.</strong> These results describe that day, not today.</p>` : ''}
+${st.scanStale ? `<p class="scan-stale" role="status" data-stale="true"><strong>Data last updated ${esc(longDate(st.date))}.</strong> The nightly scan has not run since, so these results are out of date.</p>` : ''}
 <p class="count">Prices: daily bars to the close of ${latest ? esc(longDate(latest)) : 'an unknown date'}. Scan run ${esc(longDate(st.date))}. <a href="#how">How the checklists work</a>.</p>
 <div id="scan-form" class="scan">
+<p class="scan-skip"><a href="#choose">Choose conditions one by one</a></p>
 <p class="scan-pick"><label for="scan-market">Market</label> <select id="scan-market" name="m">${markets.map((m, i) => `<option value="${esc(m.symbol)}"${i === mi ? ' selected' : ''}>${esc(m.name)}</option>`).join('')}</select></p>
 <div id="scan-bundles" class="scan-bundles" hidden><p>Tick a group of conditions at once:</p>${bundles.map((b) => `<button type="button" data-bundle="${esc(b.id)}">${esc(b.name)}</button>`).join(' ')} <button type="button" data-clear>Clear all ticks</button></div>
 <noscript><p>JavaScript is off, so this shows ${esc(markets[mi]?.name || 'the first market')} with the ${esc(defBundle?.name || 'first')} group ticked. Turn JavaScript on to pick another market or other conditions.</p></noscript>
 <section class="scan-results" aria-labelledby="results">
 <h2 id="results">Results</h2>
-<p class="scan-risk"><strong>Risk note:</strong> ${esc(riskNote)} A ticked checklist describes the chart as it is now; it does not say what price will do next. <a href="/risk-warning/">Read the full risk warning</a>.</p>
+<p class="scan-risk"><strong>Risk note:</strong> ${esc(riskNote)} A ticked checklist describes the chart as it was at that close; it does not say what price will do next. <a href="/risk-warning/">Read the full risk warning</a>.</p>
 <p id="scan-status" class="scan-sr" aria-live="polite"></p>
 <div id="scan-out">${render(D, mi, on)}</div>
 </section>
@@ -130,7 +141,7 @@ ${boxes}
 <section class="scan-methods">
 <h2 id="how">How the checklists work</h2>
 <ul>
-<li>Each checklist is a set-up from the textbooks: Elder's triple screen, Murphy's trend and range rules, Nison's reversal candles at a level, Bollinger's squeeze and Donchian's channel break.</li>
+<li>Each checklist is a list of things one textbook looks for: Elder's triple screen, Murphy's trend and range rules, Nison's reversal candles at a level, Bollinger's squeeze and Donchian's channel break.</li>
 <li>The count is parts ticked out of parts in the list. A part counts once however many of its conditions are true. Nothing is weighted or blended into one score.</li>
 <li>Conditions that go against a checklist are listed beside it, always. They are never subtracted from the count.</li>
 <li>Everything here describes past prices: completed daily bars only, to the close of ${latest ? esc(longDate(latest)) : 'the latest bar'}, scanned on ${esc(longDate(st.date))}. Detector quality scores are not used.</li>

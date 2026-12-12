@@ -2,7 +2,7 @@
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { loadPosts, VALUE_ITEMS, PILLAR_MIN_WORDS, ANSWER_WORDS, ANSWERS_PER_WEEK_MAX, TODAY, isDate, isoWeek } from './posts.mjs';
-import { loadScanner, staleness, SCAN_DIR, STALE_DAYS } from './scanner.mjs';
+import { loadScanner, staleness, SCAN_DIR, STALE_DAYS, PRICE_STALE_DAYS } from './scanner.mjs';
 import { ROOT, loadCatalogue, loadItems, loadDir, COMPARE_SECTIONS, GLOSSARY_SECTIONS, REQUIRED_SECTIONS, BANNED_PHRASES, STATE_BY_SLUG, PURPOSE_BY_SLUG } from './lib.mjs';
 
 const cat = loadCatalogue();
@@ -180,12 +180,13 @@ for (const { file: f, data: d, body } of loadDir('glossary')) {
   const f = 'data/scanner/scanner.json';
   if (!s) W(f, 'missing: the /scanner/ page will not be built');
   else {
-    const st = staleness(s.scan.generated, TODAY);
-    if (st.stale) W(f, `generated ${st.date}, ${st.days} days before ${TODAY} (limit ${STALE_DAYS}): the page will say "Data last updated" and be marked stale`);
-    const old = (s.scan.markets || []).filter((m) => !(Math.round((Date.parse(st.date) - Date.parse(m.as_of)) / 86400000) <= 7));
-    if (old.length) W(f, `prices end more than 7 days before the scan ran (${st.date}) for ${old.map((m) => `${m.symbol} ${m.as_of}`).join(', ')}`);
+    const st = staleness(s.scan.generated, TODAY, (s.scan.markets || []).map((m) => m.as_of));
+    if (st.scanStale) W(f, `generated ${st.date}, ${st.days} days before ${TODAY} (limit ${STALE_DAYS}): the page will say "Data last updated" and be marked stale`);
+    if (st.pricesStale) W(f, `prices end ${st.priceDate}, ${st.priceDays} days before ${TODAY} (limit ${PRICE_STALE_DAYS}): the page will say "Prices end ..." and be marked stale`);
     const known = new Set((s.scan.conditions || []).map((c) => c.id));
     for (const b of s.bundles) for (const id of b.conditions || []) if (!known.has(id)) W('data/scanner/bundles.json', `bundle ${b.id}: unknown condition "${id}"`);
+    for (const r of s.scan.recipes || []) for (const g of r.guides || []) if (!bySlug[g]) W(f, `recipe ${r.id}: guide "${g}" is not in the catalogue`);
+    for (const m of s.scan.markets || []) for (const p of m.patterns || []) if (!bySlug[p.slug]) W(f, `${m.symbol} pattern "${p.name}": slug "${p.slug}" is not in the catalogue`);
     for (const c of s.scan.conditions || []) if (!bySlug[c.guide]) W(f, `condition ${c.id}: guide "${c.guide}" is not in the catalogue`);
   }
 }

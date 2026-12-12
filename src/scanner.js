@@ -6,7 +6,7 @@ function scanRender(D, mi, on) {
   var MO = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   D.c.forEach(function (c) { C[c.i] = c; });
   function e(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (x) { return '&#' + x.charCodeAt(0) + ';'; }); }
-  function day(iso) { var p = String(iso || '').split('-'); return p.length === 3 ? +p[2] + ' ' + MO[p[1] - 1] + ' ' + p[0] : 'date not available'; }
+  function day(iso) { var p = String(iso || '').split('-'); return p.length === 3 ? +p[2] + ' ' + MO[p[1] - 1] + ' ' + e(p[0]) : 'date not available'; }
   function lk(slug) { return D.L[slug] ? '<span class="scan-links">' + D.L[slug] + '</span>' : ''; }
   function lab(id) { return C[id] ? C[id].l : id; }
   function bars(n) { return n + (n === 1 ? ' bar' : ' bars'); }
@@ -43,17 +43,18 @@ function scanRender(D, mi, on) {
       if (!uses) return;
       shown++;
       var R = m.r[r.i] && m.r[r.i][k];
-      o.push('<div class="scan-check"><h4>' + e(F.n) + ' checklist: ' + (R ? R.met + ' of ' + R.of + ' ticked' : 'not available') + '</h4>');
-      o.push('<p class="scan-sub">' + (R && R.match ? e(R.match.charAt(0).toUpperCase() + R.match.slice(1)) + '. ' : '') + e(F.t) + '. From ' + e(r.s) + '.'
-        + (R && R.judged < R.of ? ' ' + (R.of - R.judged) + ' could not be judged.' : '') + '</p>' + r.g.map(lk).join(''));
+      o.push('<div class="scan-check"><h4>' + e(F.n) + ' checklist: ' + (R ? e(R.met) + ' of ' + e(R.of) + ' ticked' : 'not available') + '</h4>');
+      o.push('<p class="scan-sub">' + (R && R.match && !(R.met === 0 && R.match === 'partial') ? e(R.match.charAt(0).toUpperCase() + R.match.slice(1)) + '. ' : '') + e(F.t) + '. From ' + e(r.s) + '.'
+        + (R && R.judged < R.of ? ' ' + (R.of - R.judged) + ' could not be judged.' : '')
+        + (m.r[r.i] && m.r[r.i].mixed ? ' Mixed: the up and down forms both have 2 or more parts ticked.' : '') + '</p>' + r.g.map(lk).join(''));
       if (!R) { o.push('<p>This checklist is not available for this market.</p></div>'); return; }
       o.push('<ul class="scan-list">' + F.p.map(function (p) {
         var s = R.parts[p[0]] || 'na', st = ST[s] || ST.na, by = (R.met_by[p[0]] || []).map(lab);
         return '<li class="' + st[0] + '"><span class="scan-st">' + (s === 'yes' ? 'Ticked' : s === 'no' ? 'Not ticked' : 'Not judged') + '</span> ' + e(p[1])
           + (by.length ? ': ' + e(by.join('; ')) : '') + '</li>';
       }).join('') + '</ul>');
-      var ag = R.against || [];
-      o.push('<p class="scan-against"><b>Against (' + ag.length + ' of ' + F.x.length + ' checks true):</b> '
+      var ag = R.against || [], judgedX = F.x.filter(function (id) { return m.c[id] && m.c[id][0] !== 'na'; }), nj = F.x.length - judgedX.length;
+      o.push('<p class="scan-against"><b>Against (' + ag.length + ' of ' + judgedX.length + ' checks true' + (nj ? '; ' + nj + ' not judged' : '') + '):</b> '
         + (ag.length ? e(ag.map(lab).join('; ')) + '.' : 'none.') + '</p></div>');
     });
   });
@@ -64,7 +65,7 @@ function scanRender(D, mi, on) {
   o.push('<h3>Recent patterns</h3>');
   if (!m.p.length) o.push('<p>No patterns first seen in the last 10 bars.</p>');
   else o.push('<ul class="scan-list">' + m.p.map(function (p) {
-    return '<li><b>' + e(p[0]) + '</b> <small>(' + (p[2] > 0 ? 'points up' : p[2] < 0 ? 'points down' : 'no side') + ', ' + e(p[5]) + ')</small><br><small>First seen '
+    return '<li><b>' + e(p[0]) + '</b> <small>(' + (p[2] > 0 ? 'up' : p[2] < 0 ? 'down' : 'no side') + ', ' + e(p[5]) + ')</small><br><small>First seen '
       + day(p[3]) + ' (lag ' + bars(p[4]) + ' after it ended' + (p[7] && p[7] !== p[8] ? '; it formed from ' + day(p[7]) + ' to ' + day(p[8]) : '') + '). ' + e(p[6]) + '</small>' + lk(p[1]) + '</li>';
   }).join('') + '</ul>');
   return o.join('');

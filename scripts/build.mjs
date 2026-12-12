@@ -452,7 +452,8 @@ if (SCAN) {
   const scanRender = new Function(SCANNER_JS + '\nreturn scanRender;')();
   const s = scannerPage({ ...SCAN, today: TODAY, pub, bySlug, answersByGuide, pillarsByGuide, esc, longDate, riskNote: RISK_NOTE, render: scanRender });
   for (const pr of s.problems) console.warn(`scanner: ${pr}`);
-  if (s.stale.stale) console.warn(`scanner: data from ${s.stale.date} is ${s.stale.days} days old; page marked stale`);
+  if (s.stale.scanStale) console.warn(`scanner: scan from ${s.stale.date} is ${s.stale.days} days old; page marked stale`);
+  if (s.stale.pricesStale) console.warn(`scanner: prices end ${s.stale.priceDate}, ${s.stale.priceDays} days before the build; page marked stale`);
   const p = '/scanner/';
   const crumbs = [['Home', '/'], ['Scanner', p]];
   fs.mkdirSync(path.join(DIST, 'assets'), { recursive: true });

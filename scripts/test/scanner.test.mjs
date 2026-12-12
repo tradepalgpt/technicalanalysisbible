@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { SCAN_BANNED, loadScanner, staleness, neutralName } from '../scanner.mjs';
+import { SCAN_BANNED, loadScanner, staleness, neutralName, scannerPage } from '../scanner.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const DIST = path.join(ROOT, 'dist');
@@ -126,4 +126,81 @@ test('a build dated far ahead shows "Data last updated" and marks the page stale
   } finally {
     fs.rmSync(out, { recursive: true, force: true });
   }
+});
+
+// ---- review fixes (goal #45, 12 December) ----
+const mini = (over = {}) => ({
+  c: [{ i: 'a', l: 'A', s: 'up', g: 'g' }, { i: 'b', l: 'B', s: 'down', g: 'g' }, { i: 'x', l: 'X', s: 'down', g: 'g' }, { i: 'y', l: 'Y', s: 'down', g: 'g' }],
+  L: {}, b: {}, off: [],
+  r: [{ i: 'r1', s: 'Book', g: [], f: { long: { n: 'R one', t: 'R one form', p: [['p1', 'Part one', ['a']]], x: ['x', 'y', 'b'] } } }],
+  m: [{ s: 'm', n: 'Mkt', a: '2026-10-30',
+    c: { a: ['yes', 'ok', '2026-10-29'], b: ['no', ''], x: ['yes', ''], y: ['na', 'off'] }, p: [],
+    r: { r1: { long: { met: 0, judged: 1, of: 1, parts: { p1: 'no' }, met_by: {}, against: ['x'], match: 'partial' }, ...over } } }],
+});
+
+test('stale prices: more than 5 days before the build date, with the review notice and real dates', () => {
+  const a = ['2026-10-30', '2026-11-02'];
+  assert.equal(staleness('2026-12-12', '2026-12-12', a).pricesStale, true);
+  assert.equal(staleness('2026-12-12', '2026-12-12', a).priceDays, 43);
+  assert.equal(staleness('2026-12-12', '2026-12-12', ['2026-12-07']).pricesStale, false);
+  assert.equal(staleness('2026-12-12', '2026-12-12', ['2026-12-06']).pricesStale, true);
+  assert.equal(staleness('2026-12-12', '2026-12-12', ['2026-12-12', '2026-12-01']).priceDate, '2026-12-01');
+  const ctx = (today) => {
+    const { scan, bundles } = loadScanner(path.join(ROOT, 'data', 'scanner'));
+    const esc = (t) => String(t);
+    const longDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${new Date(Date.UTC(y, m - 1, d)).toLocaleString('en-GB', { month: 'long', timeZone: 'UTC' })} ${y}`; };
+    return scannerPage({ scan, bundles, today, pub: {}, bySlug: {}, answersByGuide: {}, pillarsByGuide: {}, esc, longDate, riskNote: 'Educational only.', render: scanRender });
+  };
+  const { scan } = loadScanner(path.join(ROOT, 'data', 'scanner'));
+  const oldest = scan.markets.map((m) => m.as_of).sort()[0];
+  const late = new Date(Date.parse(oldest) + 43 * 86400000).toISOString().slice(0, 10);
+  const r = ctx(late);
+  assert.equal(r.stale.pricesStale, true);
+  assert.match(r.body, /<strong>Prices end \d{1,2} [A-Z][a-z]+ \d{4}, 43 days before this page was built\.<\/strong> These results describe that day, not today\./);
+  assert.match(r.body, /as it was at that close/);
+  assert.doesNotMatch(r.body, /as it is now/);
+  const fresh = ctx(new Date(Date.parse(oldest) + 5 * 86400000).toISOString().slice(0, 10));
+  assert.doesNotMatch(fresh.body, /Prices end/);
+});
+
+test('"Mixed" is carried to the page and shown with the review sentence', () => {
+  const D = mini({ mixed: true });
+  assert.match(scanRender(D, 0, { a: 1 }), /Mixed: the up and down forms both have 2 or more parts ticked\./);
+  assert.doesNotMatch(scanRender(mini(), 0, { a: 1 }), /Mixed:/);
+  const h = fs.existsSync(file) ? data(read()) : null;
+  if (h) assert.ok(h.m.some((m) => Object.values(m.r).some((v) => v.mixed === true)), 'mixed never reaches the page data');
+});
+
+test('Against counts only conditions that can be judged, and says how many were not', () => {
+  const out = scanRender(mini(), 0, { a: 1 });
+  assert.match(out, /Against \(1 of 2 checks true; 1 not judged\):/);
+  assert.doesNotMatch(out, /Partial\./, 'no "Partial." when 0 are ticked');
+  const ok = mini(); ok.m[0].c.y = ['no', ''];
+  assert.match(scanRender(ok, 0, { a: 1 }), /Against \(1 of 3 checks true\):/);
+});
+
+test('recent patterns are newest first, and read "up"/"down" rather than "points up"', () => {
+  const h = read(), D = data(h);
+  for (const m of D.m) for (let i = 1; i < m.p.length; i++) assert.ok(m.p[i - 1][3] >= m.p[i][3], `${m.s}: patterns not newest first`);
+  const D2 = mini(); D2.m[0].p = [['Eng (up)', 's', 1, '2026-10-28', 0, 'new', '', '', ''], ['Doji', 'd', -1, '2026-10-29', 0, 'new', '', '', '']];
+  const out = scanRender(D2, 0, {});
+  assert.doesNotMatch(out, /points (up|down)/);
+  assert.match(out, /\(up, new\)/);
+});
+
+test('values that go into HTML are escaped: met, of and the year', () => {
+  const D = mini(); D.m[0].r.r1.long.met = '<i>1</i>'; D.m[0].r.r1.long.of = '<b>2</b>'; D.m[0].c.a = ['yes', 'ok', '<u>-01-02'];
+  D.m[0].a = '<s>-01-02';
+  const out = scanRender(D, 0, { a: 1 });
+  assert.doesNotMatch(out, /<[ius]>|<b>2/);
+  assert.match(out, /&#60;i&#62;1&#60;\/i&#62; of &#60;b&#62;2/);
+});
+
+test('page: skip link to the tick boxes, and visible "(coming soon)" beside unpublished guides', () => {
+  const h = noScripts(read());
+  assert.match(h, /<a href="#choose">Choose conditions one by one<\/a>/);
+  assert.ok(h.includes('id="choose"'));
+  assert.match(h, /Each checklist is a list of things one textbook looks for/);
+  assert.doesNotMatch(h, /set-up/i);
+  for (const l of Object.values(data(read()).L)) if (l.includes('class="soon"')) assert.match(l, /\(coming soon\)<\/span>/);
 });
