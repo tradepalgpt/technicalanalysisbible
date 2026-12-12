@@ -51,9 +51,9 @@ We tested the marubozu in its own direction (buy after a green one, sell after a
 
 | Marubozu trade | Stop | Trades | Edge over random entry, R per trade | 95% range | Same-day exits | Label |
 |---|---|---|---|---|---|---|
-| Long (green) | 1 ATR from close | 35 | -0.11 | -0.64 to +0.54 | 34% | No evidence of an edge |
+| Long (green) | 1 ATR from close | 35 | -0.11 | -0.64 to +0.54 | 34% | Exploratory |
 | Long (green) | Beyond the candle | 35 | +0.10 | -0.36 to +0.65 | 6% | Exploratory, not a tested result |
-| Short (red) | 1 ATR from close | 33 | 0.00 | -0.60 to +0.57 | 21% | No evidence of an edge |
+| Short (red) | 1 ATR from close | 33 | 0.00 | -0.60 to +0.57 | 21% | Exploratory |
 | Short (red) | Beyond the candle | 30 | +0.20 | -0.41 to +0.71 | 0% | Exploratory, not a tested result |
 
 ([How we test](/methods/).)
